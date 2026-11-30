@@ -7,7 +7,10 @@ authors = [
     { name = "Pierre Fabier", email = "pierre.fabier@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "requests>=2.34.2",
+    "streamlit>=1.67.0",
+]
 
 [project.scripts]
 bechdel-front = "bechdel_front:main"
