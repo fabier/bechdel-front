@@ -228,3 +228,6 @@ raw_data
 *.csv
 *.zip
 *.gz
+
+# Downloaded images
+*:Zone.Identifier
