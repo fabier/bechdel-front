@@ -2,45 +2,56 @@ import streamlit as st
 from pathlib import Path
 import base64
 
+# Define the project root directory to access local image files
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Bannière
+# -------------------- CINEMA BANNER --------------------
+
 st.image(
     str(BASE_DIR / "images" / "cinema.png"),
     width="stretch"
 )
 
-# Chargement du GIF animé
+# -------------------- ANIMATED TITLE --------------------
+
+# Load the animated camera GIF
 gif_path = BASE_DIR / "images" / "camera.gif"
 
+# Encode the GIF in base64 to embed it directly in HTML
+# This preserves the animation, unlike st.image()
 with open(gif_path, "rb") as f:
     gif_base64 = base64.b64encode(f.read()).decode("utf-8")
 
-# Titre avec caméra animée
+# Display the animated camera next to the page title
 st.markdown(
     f"""
     <div style="display: flex; align-items: center; gap: 15px;">
         <img src="data:image/gif;base64,{gif_base64}" width="65">
-        <h1 style="margin: 0;">Le test de Bechdel</h1>
+        <h1 style="margin: 0;">The Bechdel Test</h1>
     </div>
     """,
     unsafe_allow_html=True
 )
 
-st.markdown("""
-### Qu'est-ce que le test de Bechdel ?
+# -------------------- INTRODUCTION --------------------
 
-Le test de Bechdel est un outil permettant d'évaluer
-la représentation des femmes dans les œuvres de fiction,
-notamment au cinéma.
+st.markdown("""
+### What is the Bechdel Test?
+
+The Bechdel Test is a tool used to assess the representation
+of women in works of fiction, particularly in film.
 """)
 
 st.divider()
 
-st.subheader("Les origines du test")
+# -------------------- HISTORICAL BACKGROUND --------------------
 
+st.subheader("Origins of the Test")
+
+# Create a two-column layout for the portrait and historical context
 col1, col2 = st.columns([1, 2], gap="medium")
 
+# Left column: Alison Bechdel's portrait and image credits
 with col1:
     st.image(
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Alison_Bechdel_8.jpg/1280px-Alison_Bechdel_8.jpg",
@@ -53,52 +64,61 @@ with col1:
         "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
     )
 
+# Right column: origins and literary inspiration
 with col2:
     st.markdown("""
-    Le test apparaît en 1985 dans *La Règle*, une planche
-    de la bande dessinée *Dykes to Watch Out For*
-    d'Alison Bechdel, inspirée d'une idée de son amie
-    Liz Wallace, elle-même inspirée par Virginia Woolf
-    et son essai *Une chambre à soi*.
+    The test first appeared in 1985 in *The Rule*, a comic strip
+    from Alison Bechdel's *Dykes to Watch Out For*.
+    It was based on an idea by her friend Liz Wallace,
+    whose inspiration came from Virginia Woolf's essay
+    *A Room of One's Own*.
     """)
 
 st.divider()
 
-st.subheader("Les trois critères")
+# -------------------- THE THREE CRITERIA --------------------
+
+st.subheader("Three Criteria")
 
 st.write(
-    "Pour réussir le test, un film doit remplir trois conditions."
+    "To pass the test, a film must meet three criteria."
 )
 
+# Display the three criteria in equally sized columns
 col1, col2, col3 = st.columns(3)
 
+# Criterion 1: female characters
 with col1:
     with st.container(border=True):
-        st.caption("CRITÈRE 01")
-        st.markdown("### Deux femmes")
-        st.write("Au moins deux personnages féminins nommés.")
+        st.caption("CRITERION 01")
+        st.markdown("### Two Women")
+        st.write("At least two named female characters.")
 
+# Criterion 2: interaction between female characters
 with col2:
     with st.container(border=True):
-        st.caption("CRITÈRE 02")
-        st.markdown("### Un dialogue")
-        st.write("Ces personnages se parlent.")
+        st.caption("CRITERION 02")
+        st.markdown("### A Conversation")
+        st.write("These characters talk to each other.")
 
+# Criterion 3: subject of the conversation
 with col3:
     with st.container(border=True):
-        st.caption("CRITÈRE 03")
-        st.markdown("### Un autre sujet")
-        st.write("Elles parlent d'autre chose que d'un homme.")
+        st.caption("CRITERION 03")
+        st.markdown("### Another Topic")
+        st.write("They talk about something other than a man.")
 
 st.divider()
 
+# -------------------- LIMITATIONS --------------------
+
 st.markdown("""
-### Les limites du test
+### Limitations of the Test
 
-Réussir le test ne signifie pas nécessairement qu'un film
-est féministe, tout comme échouer ne signifie pas
-qu'il est sexiste.
+Passing the test does not necessarily mean that a film
+is feminist, just as failing it does not mean that
+a film is sexist.
 
-Le test constitue néanmoins un indicateur intéressant
-pour étudier la représentation des femmes au cinéma.
+Nevertheless, the test provides a useful indicator
+for studying the representation of women in cinema.
 """)
