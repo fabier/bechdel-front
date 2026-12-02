@@ -7,10 +7,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # -------------------- CINEMA BANNER --------------------
 
-st.image(
-    str(BASE_DIR / "images" / "cinema.png"),
-    width="stretch"
-)
+st.image("images/alice_guy.jpg", use_container_width=True)
+st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
+
+st.markdown('<div style="height: 30px;"></div>', unsafe_allow_html=True)
 
 # -------------------- ANIMATED TITLE --------------------
 
@@ -113,7 +113,15 @@ st.divider()
 # -------------------- LIMITATIONS --------------------
 
 st.markdown("""
-### Limitations of the Test
+<h3 style="display: flex; align-items: center; gap: 12px;">
+    <svg width="26" height="26" viewBox="0 0 24 24"
+         fill="none" stroke="#A3223D" stroke-width="1.8"
+         stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="5" y1="5" x2="19" y2="19"/>
+    </svg>
+    Limitations of the Test
+</h3>
 
 Passing the test does not necessarily mean that a film
 is feminist, just as failing it does not mean that
@@ -121,4 +129,4 @@ a film is sexist.
 
 Nevertheless, the test provides a useful indicator
 for studying the representation of women in cinema.
-""")
+""", unsafe_allow_html=True)
