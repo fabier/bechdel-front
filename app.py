@@ -17,6 +17,7 @@ pg = st.navigation(
             "pages/2.analytics.py", title="Analytics", icon="📈", url_path="/analytics"
         ),
         st.Page("pages/3.predict.py", title="Predict", icon="⚙️", url_path="/predict"),
+        st.Page("pages/4.fun_facts.py", title="Fun facts", icon="🍿", url_path="/fun-facts"),
     ]
 )
 
