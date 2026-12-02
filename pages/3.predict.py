@@ -19,9 +19,7 @@ def fetch_from_api(title: str) -> list[str]:
     if len(title) == 0:
         movies = []
     else:
-        response = requests.get(
-            f"{base_url}/findMoviesByTitle", params={"title": title}, timeout=5
-        )
+        response = requests.get(f"{base_url}/findMoviesByTitle", params={"title": title}, timeout=5)
         response.raise_for_status()
         movies = response.json()
         # st.text(movies)
@@ -30,14 +28,17 @@ def fetch_from_api(title: str) -> list[str]:
 
 st.markdown("# Predict ⚙️")
 st.markdown("## Please select movie")
-selected_value = st_searchbox(
-    fetch_from_api, placeholder="Type to search...", debounce=400
-)
+selected_value = st_searchbox(fetch_from_api, placeholder="Type to search...", debounce=400)
 
 if selected_value:
     movie_year = selected_value.get("year")
-    movie_imdbid = selected_value.get("imdb_id")
-    params = {"year": movie_year, "imdb_id": movie_imdbid}
+    movie_imdb_id = selected_value.get("imdb_id")
+    movie_poster_url = selected_value.get("poster_url")
+
+    if movie_poster_url:
+        st.image(movie_poster_url, width=200)
+
+    params = {"imdb_id": movie_imdb_id}
 
     response = requests.get(f"{base_url}/predict", params=params)
     result = dict(response.json())
