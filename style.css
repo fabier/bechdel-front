@@ -1,0 +1,58 @@
+/* Global typography */
+html, body, .stApp, p, label, button, input, textarea {
+    font-family: "Avenir Next", Avenir, sans-serif !important;
+}
+
+/* Screenplay-inspired headings */
+h1, h2, h3, h4 {
+    font-family: "Courier New", monospace !important;
+    font-weight: 400 !important;
+    letter-spacing: normal;
+}
+
+/* Screenplay-inspired captions */
+[data-testid="stCaptionContainer"] p {
+    font-family: "Courier New", monospace !important;
+    color: #A3223D;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+/* Sidebar navigation */
+[data-testid="stSidebarNav"] a,
+[data-testid="stSidebarNav"] a *,
+[data-testid="stSidebarNavLink"],
+[data-testid="stSidebarNavLink"] * {
+    font-family: "Courier New", monospace !important;
+    font-weight: 400 !important;
+    font-size: 15px !important;
+}
+
+/* Vintage screenplay paper */
+[data-testid="stColumn"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] h3#two-women),
+[data-testid="stColumn"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] h3#a-conversation),
+[data-testid="stColumn"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] h3#another-topic) {
+    background: radial-gradient(
+        ellipse at center,
+        #FAF5EA 20%,
+        #F4EDDF 75%,
+        #E3D4BC 100%
+    ) !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 15px rgba(139, 110, 70, 0.12);
+}
+
+/* Criterion card headings */
+h3#two-women,
+h3#a-conversation,
+h3#another-topic {
+    font-size: 20px !important;
+    letter-spacing: -0.5px;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}
+
+/* Sidebar captions */
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #FAF8F5 !important;
+}
