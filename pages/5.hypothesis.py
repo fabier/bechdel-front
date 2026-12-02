@@ -1,4 +1,4 @@
 import streamlit as st
 
-st.title("Hypotheses")
+st.title("Hypothesis")
 st.info("Coming soon!")
