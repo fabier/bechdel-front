@@ -44,7 +44,7 @@ cards = [
         "pass",
     ),
     (
-        "🇰🇷",
+        "🌎",
         "96% vs 30%",
         "Best and worst countries",
         "South Korea has the best pass rate of all countries: 96% of its movies pass "
