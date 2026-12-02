@@ -1,53 +1,13 @@
 import streamlit as st
 
-# -------------------- STYLE --------------------
-
-st.markdown(
-    """
-    <style>
-    .fact-card {
-        border-radius: 16px;
-        padding: 22px 24px;
-        margin-bottom: 18px;
-        min-height: 230px;
-        background: #ffffff;
-        border: 1px solid #e6e6e6;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    }
-    .fact-card.pass { border-top: 6px solid #2e8b57; }
-    .fact-card.fail { border-top: 6px solid #cd5c5c; }
-    .fact-card.mixed { border-top: 6px solid #e0a526; }
-    .fact-emoji { font-size: 2.2rem; line-height: 1; }
-    .fact-stat {
-        font-size: 2.4rem;
-        font-weight: 800;
-        margin: 10px 0 2px 0;
-        line-height: 1.1;
-    }
-    .pass .fact-stat { color: #2e8b57; }
-    .fail .fact-stat { color: #cd5c5c; }
-    .mixed .fact-stat { color: #c48a12; }
-    .fact-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: #222; }
-    .fact-text { font-size: 0.95rem; color: #555; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 
 def fact_card(emoji: str, stat: str, title: str, text: str, kind: str) -> None:
-    """Display one fun fact as a colored card. kind = 'pass', 'fail' or 'mixed'."""
-    st.markdown(
-        f"""
-        <div class="fact-card {kind}">
-            <div class="fact-emoji">{emoji}</div>
-            <div class="fact-stat">{stat}</div>
-            <div class="fact-title">{title}</div>
-            <div class="fact-text">{text}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    """Display one fun fact in a bordered box, like the criteria on the home page."""
+    color = {"pass": "green", "fail": "red", "mixed": "orange"}[kind]
+    with st.container(border=True):
+        st.markdown(f"## :{color}[{stat}]")
+        st.markdown(f"**{emoji} {title}**")
+        st.markdown(text, unsafe_allow_html=True)
 
 
 # -------------------- PAGE --------------------
