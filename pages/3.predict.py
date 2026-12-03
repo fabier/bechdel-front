@@ -31,7 +31,9 @@ st.markdown("""
     padding: 15px;
 }
 .movie-ranking { text-align: center; }
-.criterion { min-height: 190px; }
+.criterion { min-height: 150px; margin-bottom: 5px; }
+.criterion h3 { font-size: 20px; margin: 5px 0; }
+.criterion p { font-size: 14px; margin-bottom: 8px; }
 [data-testid="stImage"] img {
     border-radius: 5px;
     box-shadow: 0 4px 12px #0002;
@@ -82,19 +84,16 @@ def show_field(label, value):
 """, unsafe_allow_html=True)
 
 
-def show_bechdel(score, predicted=False):
-    for index, (column, (title, description)) in enumerate(
-        zip(st.columns(3), CRITERIA), start=1
-    ):
-        status = "❔ Unknown" if score is None else (
-            "✓ Passed" if score >= index else "✕ Not passed"
-        )
-        color = "#685D59" if score is None else (
-            "#326448" if score >= index else "#A3223D"
-        )
+def show_criterion(index, title, description, score, predicted=False):
+    if score is None:
+        status = "? Unavailable" if predicted else "? Not evaluated"
+        color = "#685D59"
+    elif score >= index:
+        status, color = "✓ Passed", "#326448"
+    else:
+        status, color = "✕ Not passed", "#A3223D"
 
-        with column:
-            st.markdown(f"""
+    st.markdown(f"""
 <div class="criterion">
     <div class="movie-label">Criterion {index:02d}</div>
     <h3>{title}</h3>
@@ -103,15 +102,18 @@ def show_bechdel(score, predicted=False):
 </div>
 """, unsafe_allow_html=True)
 
-    source = "The model predicts that this film" if predicted else "This film"
 
+def show_result(score, predicted=False):
     if score is None:
-        st.info("This film has no recorded Bechdel score in our catalog.")
-        st.link_button("Evaluate this film", "https://bechdeltest.com/")
+        if predicted:
+            st.warning("Prediction unavailable.")
+        else:
+            st.info("This film has no recorded Bechdel score in our catalog.")
+            st.link_button("Evaluate this film", "https://bechdeltest.com/")
     elif score == 3:
-        st.success(f"3/3 — {source} passes the Bechdel test.")
+        st.success("3/3 — Predicted pass." if predicted else "3/3 — Passed the Bechdel test.")
     else:
-        st.error(f"{score}/3 — {source} does not pass the Bechdel test.")
+        st.error(f"{score}/3 — Predicted fail." if predicted else f"{score}/3 — Failed the Bechdel test.")
 
 
 # Main page
@@ -159,9 +161,10 @@ if selected:
     <div class="movie-label">Average rating</div>
     <h3 style="color:#721D32">★ {rating}</h3>
     <hr>
-    <div class="movie-label">Global ranking</div>
+    <div class="movie-label">Weighted ranking</div>
     <h3>{ranking}</h3>
     <small>{total}</small>
+    <div><small>Adjusted by vote count</small></div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -185,37 +188,55 @@ if selected:
         show_field("Starring", movie.get("top5_cast"))
         show_field("Synopsis", movie.get("description"))
 
-    # Recorded Bechdel score
+    # Compare recorded and predicted scores criterion by criterion.
 
     st.divider()
-    st.caption("01 / RECORDED RESULT")
-    st.subheader("The Bechdel Test — Known Score")
+    st.caption("01 / BECHDEL TEST COMPARISON")
+    st.subheader("The Bechdel Test")
 
-    show_bechdel(movie.get("bechdel_rating"))
-
-    if movie.get("dubious") == 1:
-        st.warning("The recorded rating has been flagged as disputed.")
-
-    # Predicted Bechdel score
-
-    st.divider()
-    st.caption("02 / MACHINE LEARNING")
-    st.subheader("The Bechdel Test — Predicted Score")
+    known_score = movie.get("bechdel_rating")
+    predicted_score, confidence = None, None
+    prediction_error = None
 
     try:
         result = fetch("predict", {"imdb_id": imdb_id})
-        score = result.get("bechdel_score_predicted")
+        predicted_score = result.get("bechdel_score_predicted")
         confidence = result.get("probability_prediction")
-
-        if score in range(4):
-            show_bechdel(score, predicted=True)
-
-            if confidence is not None and 0 <= confidence <= 1:
-                st.metric("Model confidence", f"{confidence:.1%}")
-                st.progress(float(confidence))
-                st.caption("Estimated probability of the predicted score.")
+        if predicted_score not in range(4):
+            predicted_score = None
+    except requests.HTTPError as error:
+        if error.response is not None and error.response.status_code == 422:
+            prediction_error = "The model cannot predict this movie with the available data."
         else:
-            st.warning("Prediction unavailable.")
-
+            prediction_error = "Prediction service temporarily unavailable."
     except (requests.RequestException, ValueError):
-        st.warning("Prediction service temporarily unavailable.")
+        prediction_error = "Prediction service temporarily unavailable."
+
+    left, right = st.columns(2)
+    left.subheader("Bechdel Test")
+    right.subheader("Our Prediction")
+
+    for index, (title, description) in enumerate(CRITERIA, start=1):
+        left, right = st.columns(2)
+        with left:
+            show_criterion(index, title, description, known_score)
+        with right:
+            show_criterion(index, title, description, predicted_score, predicted=True)
+
+    left, right = st.columns(2)
+    with left:
+        show_result(known_score)
+        if movie.get("dubious") == 1:
+            st.warning("The recorded rating has been flagged as disputed.")
+
+    with right:
+        if prediction_error:
+            st.warning(prediction_error)
+        else:
+            show_result(predicted_score, predicted=True)
+        if predicted_score is not None and isinstance(confidence, (int, float)) and 0 <= confidence <= 1:
+            st.metric("Model confidence", f"{confidence:.1%}")
+            st.progress(float(confidence))
+            st.caption("Estimated probability of the predicted score.")
+
+    st.caption("Criterion statuses are derived from the overall Bechdel score, not independent criterion predictions.")
