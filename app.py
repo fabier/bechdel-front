@@ -18,7 +18,12 @@ pg = st.navigation(
         ),
         st.Page("pages/3.predict.py", title="Predict", icon="⚙️", url_path="/predict"),
         st.Page("pages/4.fun_facts.py", title="Fun facts", icon="🍿", url_path="/fun-facts"),
+        st.Page("pages/5.hypothesis.py", title="Hypothesis", icon="🔎", url_path="/hypothesis"),
     ]
 )
+
+# Apply global typography
+with open("style.css") as f:
+    st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 pg.run()
