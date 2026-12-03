@@ -18,7 +18,7 @@ pg = st.navigation(
         ),
         st.Page("pages/3.predict.py", title="Predict", icon="⚙️", url_path="/predict"),
         st.Page("pages/4.fun_facts.py", title="Fun facts", icon="🍿", url_path="/fun-facts"),
-        st.Page("pages/5.hypothesis.py", title="Hypothesis", icon="🔎", url_path="/hypothesis"),
+        st.Page("pages/5.hypotheses.py", title="Hypotheses", icon="🔎", url_path="/hypotheses"),
     ]
 )
 
