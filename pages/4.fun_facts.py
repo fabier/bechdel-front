@@ -5,7 +5,6 @@ import streamlit as st
 
 STYLE = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;900&display=swap');
 
 /* use the whole width of the screen on this page */
 .block-container, [data-testid="stMainBlockContainer"] {
@@ -21,7 +20,7 @@ STYLE = """
     overflow: hidden;
     background: radial-gradient(ellipse at 50% 0%, #3a3a3a 0%, #111 55%, #000 100%);
     perspective: 1400px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Avenir Next', Avenir, sans-serif;
 }
 
 /* the radio buttons are invisible but still usable with the keyboard */
@@ -153,17 +152,22 @@ STYLE = """
 }
 .stage:has(.fact-radio:not(.none):checked) .close { display: flex; }
 
+/* screenplay font, like the titles of the app (style.css) */
+.stat, .title, .tag, .more summary, .group-name, .close {
+    font-family: "Courier New", monospace;
+}
+
 .stat {
     color: #fff;
     font-size: clamp(1.1rem, 2.6vh, 1.7rem);
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
 }
 .title {
     margin: 6px 0 4px 0;
     font-size: clamp(0.6rem, 1.3vh, 0.78rem);
-    font-weight: 900;
+    font-weight: 700;
     text-transform: uppercase;
 }
 .text {
@@ -241,7 +245,7 @@ STYLE = """
 # Numbers checked on df_clean_with_3genre.csv (11,030 movies).
 cards = [
     (
-        "🎥",
+        "",
         "FAIL",
         "“Les Femmes” fails the test",
         "A 1969 movie literally called <i>The Women</i>, starring Brigitte Bardot… "
@@ -541,7 +545,7 @@ ICONS = {"pass": "✅", "fail": "❌", "mixed": "⚖️"}
 with st.expander("📝 All fun facts as text"):
     for emoji, stat, title, text, kind, details in cards:
         with st.container(border=True):
-            st.markdown(f"#### {emoji} {title}")
+            st.subheader(f"{emoji} {title}", anchor = False)
             number = "" if stat == "FAIL" else f"**{stat}** · "
             st.markdown(f"{number}{ICONS[kind]} {LABELS[kind]}")
             st.markdown(text.replace("<i>", "*").replace("</i>", "*"))
