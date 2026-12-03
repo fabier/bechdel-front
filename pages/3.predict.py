@@ -63,7 +63,7 @@ if selected_value:
 
     st.divider()
     st.subheader("Real Bechdel Score 🎬")
-    if bechdel_score:
+    if bechdel_score >= 0:
         st.markdown(f"{'✅' if bechdel_score > 0 else '❌'} At least two [named] women in it")
         st.markdown(f"{'✅' if bechdel_score > 1 else '❌'} Who talk to each other")
         st.markdown(f"{'✅' if bechdel_score > 2 else '❌'} About something besides a man")
