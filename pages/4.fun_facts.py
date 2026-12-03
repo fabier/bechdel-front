@@ -295,8 +295,8 @@ cards = [
         "🌍",
         "18% vs 72%",
         "Best- and worst-performing countries",
-        "Hungary ranks last: only 6 of its 33 films pass the test. "
-        "Argentina ranks first: 23 of 32.",
+        "Hungary ranks last: only 6 out of its 33 films pass the test. "
+        "Argentina ranks first: 23 out of 32.",
         "mixed",
         [
             ("Hungary, fails", ["Kontroll", "A torinói ló"]),
