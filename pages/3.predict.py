@@ -1,76 +1,221 @@
 import streamlit as st
 import requests
+
+from html import escape
 from streamlit_searchbox import st_searchbox
 
-base_url = f"{st.secrets["API_URL"]}"
+BASE_URL = st.secrets["API_URL"].rstrip("/")
 
-movies = None
+CRITERIA = [
+    ("Two Women", "At least two named female characters."),
+    ("A Conversation", "These characters talk to each other."),
+    ("Another Topic", "They talk about something other than a man."),
+]
+
+# Page styling
+
+st.markdown("""
+<style>
+.movie-label {
+    color: #A3223D;
+    font: 12px "Courier New", monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 12px;
+}
+.movie-value { font-size: 15px; line-height: 1.5; }
+.movie-ranking, .criterion {
+    background: radial-gradient(ellipse, #FAF5EA, #F4EDDF, #E3D4BC);
+    border: 1px solid #E3D4BC;
+    border-radius: 5px;
+    padding: 15px;
+}
+.movie-ranking { text-align: center; }
+.criterion { min-height: 190px; }
+[data-testid="stImage"] img {
+    border-radius: 5px;
+    box-shadow: 0 4px 12px #0002;
+}
+</style>
+""", unsafe_allow_html=True)
 
 
-def formatMovie(movie):
-    title = movie.get("title")
-    year = movie.get("year", 0)
-    return title if year == 0 else f"{title} ({int(year)})"
+# API requests
+
+@st.cache_data(ttl=300, show_spinner=False)
+def fetch(endpoint, params=None):
+    response = requests.get(
+        f"{BASE_URL}/{endpoint}", params=params, timeout=30
+    )
+    response.raise_for_status()
+    return response.json()
 
 
-# Optional: cache identical search queries for 5 minutes to reduce API load
-@st.cache_data(ttl=300)
-def fetch_from_api(title: str) -> list[str]:
-    if len(title) == 0:
-        movies = []
+def search_movies(query):
+    if not query.strip():
+        return []
+
+    options = []
+
+    for movie in fetch("findMoviesByTitle", {"title": query}):
+        original = movie.get("original_title") or movie["title"]
+        title = movie.get("title") or original
+        label = f"{original} ({movie['year']})"
+
+        if title.casefold() != original.casefold():
+            label += f" — {title}"
+
+        options.append((label, movie))
+
+    return options
+
+
+# Display helpers
+
+def show_field(label, value):
+    if isinstance(value, list):
+        value = ", ".join(value)
+
+    st.markdown(f"""
+<div class="movie-label">{escape(label)}</div>
+<div class="movie-value">{escape(str(value or "Unknown"))}</div>
+""", unsafe_allow_html=True)
+
+
+def show_bechdel(score, predicted=False):
+    for index, (column, (title, description)) in enumerate(
+        zip(st.columns(3), CRITERIA), start=1
+    ):
+        status = "❔ Unknown" if score is None else (
+            "✓ Passed" if score >= index else "✕ Not passed"
+        )
+        color = "#685D59" if score is None else (
+            "#326448" if score >= index else "#A3223D"
+        )
+
+        with column:
+            st.markdown(f"""
+<div class="criterion">
+    <div class="movie-label">Criterion {index:02d}</div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <strong style="color:{color}">{status}</strong>
+</div>
+""", unsafe_allow_html=True)
+
+    source = "The model predicts that this film" if predicted else "This film"
+
+    if score is None:
+        st.info("This film has no recorded Bechdel score in our catalog.")
+        st.link_button("Evaluate this film", "https://bechdeltest.com/")
+    elif score == 3:
+        st.success(f"3/3 — {source} passes the Bechdel test.")
     else:
-        response = requests.get(f"{base_url}/findMoviesByTitle", params={"title": title}, timeout=5)
-        response.raise_for_status()
-        movies = response.json()
-        # st.text(movies)
-    return sorted([(formatMovie(movie), movie) for movie in movies])
+        st.error(f"{score}/3 — {source} does not pass the Bechdel test.")
 
 
-st.markdown("# Predict ⚙️")
-st.markdown("## Please select movie")
-selected_value = st_searchbox(fetch_from_api, placeholder="Type to search...", debounce=400)
+# Main page
 
-if selected_value:
-    movie_year = selected_value.get("year")
-    movie_imdb_id = selected_value.get("imdb_id")
-    movie_poster_url = selected_value.get("poster_url")
+st.caption("MOVIE EXPLORER / BECHDEL PREDICTION")
+st.title("Predict")
+st.write("Explore a movie and discover its known and predicted Bechdel score.")
 
-    if movie_poster_url:
-        st.image(movie_poster_url, width=200)
+selected = st_searchbox(
+    search_movies,
+    placeholder="Search by movie title or IMDb ID...",
+    debounce=400
+)
 
-    params = {"imdb_id": movie_imdb_id}
+if selected:
+    imdb_id = selected["imdb_id"]
 
-    response = requests.get(f"{base_url}/predict", params=params)
-    result = dict(response.json())
+    try:
+        movie = fetch(f"movie/{imdb_id}")
+    except (requests.RequestException, ValueError):
+        st.error("Movie details are currently unavailable.")
+        st.stop()
 
-    bechdel_score = result.get("bechdel_real_score", None)
-    bechdel_score = int(bechdel_score) if bechdel_score is not None else None
-    bechdel_score_predict = int(result.get("bechdel_score_predicted", None))
-    probability = result.get("probability_prediction", None)
-
-    st.subheader("Model Prediction 🤖")
-    if bechdel_score_predict is not None:
-        proba_text = f" (Confidence of the model: {probability:.0%})" if probability is not None else ""
-
-        st.markdown(f"{'✅' if bechdel_score_predict > 0 else '❌'} At least two [named] women in it")
-        st.markdown(f"{'✅' if bechdel_score_predict > 1 else '❌'} Who talk to each other")
-        st.markdown(f"{'✅' if bechdel_score_predict > 2 else '❌'} About something besides a man")
-
-        if bechdel_score_predict == 3:
-            st.success(f"✅ Bechdel test predicted as successful! 👍{proba_text}")
-        else:
-            st.error(f"‼️ Bechdel test predicted as failing! (Score: {bechdel_score_predict}/3){proba_text}")
+    # Movie details
 
     st.divider()
-    st.subheader("Real Bechdel Score 🎬")
-    if bechdel_score:
-        st.markdown(f"{'✅' if bechdel_score > 0 else '❌'} At least two [named] women in it")
-        st.markdown(f"{'✅' if bechdel_score > 1 else '❌'} Who talk to each other")
-        st.markdown(f"{'✅' if bechdel_score > 2 else '❌'} About something besides a man")
+    left, right = st.columns([1, 2.2])
 
-        if bechdel_score == 3:
-            st.success("✅ Real Bechdel test is successful! 👍")
+    with left:
+        if movie.get("poster_url"):
+            st.image(movie["poster_url"], use_container_width=True)
         else:
-            st.error(f"‼️ Real Bechdel test is failing!")
-    else:
-        st.info("❓ Real Bechdel test is unknown at the moment...")
+            st.info("Poster unavailable.")
+
+        rating = movie.get("rating_global")
+        rank = movie.get("movie_rank")
+        total = movie.get("ranked_movies_total")
+
+        rating = f"{rating:.2f} / 10" if rating is not None else "Not rated"
+        ranking = f"#{rank:,}" if rank is not None else "Not ranked"
+        total = f"out of {total:,} movies" if rank is not None and total else ""
+
+        st.markdown(f"""
+<div class="movie-ranking">
+    <div class="movie-label">Average rating</div>
+    <h3 style="color:#721D32">★ {rating}</h3>
+    <hr>
+    <div class="movie-label">Global ranking</div>
+    <h3>{ranking}</h3>
+    <small>{total}</small>
+</div>
+""", unsafe_allow_html=True)
+
+    with right:
+        original = movie.get("original_title") or selected["title"]
+        title = selected.get("title") or original
+
+        st.header(original)
+
+        if title.casefold() != original.casefold():
+            st.markdown(f"*{title}*")
+
+        countries = movie.get("country_origin") or []
+        if isinstance(countries, list):
+            countries = ", ".join(countries)
+
+        st.caption(f"{movie['year']} • {countries}")
+
+        show_field("Director", movie.get("directors"))
+        show_field("Production", movie.get("productions"))
+        show_field("Starring", movie.get("top5_cast"))
+        show_field("Synopsis", movie.get("description"))
+
+    # Recorded Bechdel score
+
+    st.divider()
+    st.caption("01 / RECORDED RESULT")
+    st.subheader("The Bechdel Test — Known Score")
+
+    show_bechdel(movie.get("bechdel_rating"))
+
+    if movie.get("dubious") == 1:
+        st.warning("The recorded rating has been flagged as disputed.")
+
+    # Predicted Bechdel score
+
+    st.divider()
+    st.caption("02 / MACHINE LEARNING")
+    st.subheader("The Bechdel Test — Predicted Score")
+
+    try:
+        result = fetch("predict", {"imdb_id": imdb_id})
+        score = result.get("bechdel_score_predicted")
+        confidence = result.get("probability_prediction")
+
+        if score in range(4):
+            show_bechdel(score, predicted=True)
+
+            if confidence is not None and 0 <= confidence <= 1:
+                st.metric("Model confidence", f"{confidence:.1%}")
+                st.progress(float(confidence))
+                st.caption("Estimated probability of the predicted score.")
+        else:
+            st.warning("Prediction unavailable.")
+
+    except (requests.RequestException, ValueError):
+        st.warning("Prediction service temporarily unavailable.")
