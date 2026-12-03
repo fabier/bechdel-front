@@ -248,32 +248,32 @@ cards = [
         "",
         "FAIL",
         "“Les Femmes” fails the test",
-        "A 1969 movie literally called <i>The Women</i>, starring Brigitte Bardot… "
-        "and it still doesn't pass.",
+        "Despite its title, the 1969 film <i>The Women</i>, starring Brigitte Bardot… "
+        "fails the test.",
         "fail",
         [],
     ),
     (
         "🎬",
         "2 / 14",
-        "Joel Schumacher, last of the class",
-        "Only 2 of his 14 movies pass the test. Brian De Palma does barely better: "
+        "Joel Schumacher, at the bottom of the class",
+        "Only 2 out of his 14 films pass the test. Brian De Palma barely competes: "
         "5 out of 15 (<i>Scarface</i> fails).",
         "fail",
         [
-            ("Schumacher passes", ["Flatliners", "The Client"]),
-            ("Schumacher fails", ["The Lost Boys", "Falling Down", "Batman Forever",
+            ("Schumacher's passing films", ["Flatliners", "The Client"]),
+            ("Schumacher's failing films", ["The Lost Boys", "Falling Down", "Batman Forever",
                                   "Batman & Robin", "Phone Booth", "The Number 23"]),
-            ("De Palma passes", ["Sisters", "Carrie", "Blow Out", "Femme Fatale", "Passion"]),
-            ("De Palma fails", ["Scarface", "The Untouchables", "Mission: Impossible",
+            ("De Palma's passing films", ["Sisters", "Carrie", "Blow Out", "Femme Fatale", "Passion"]),
+            ("De Palma's failing films", ["Scarface", "The Untouchables", "Mission: Impossible",
                                 "The Black Dahlia"]),
         ],
     ),
     (
         "🔪",
         "14 / 16",
-        "Wes Craven, the horror surprise",
-        "14 of his 16 movies pass the test, including all four <i>Scream</i>.",
+        "Wes Craven, a surprising horror success",
+        "14 out of his 16 films pass the test, including all four <i>Scream</i> films.",
         "pass",
         [
             ("Passes", ["A Nightmare on Elm Street", "The Hills Have Eyes", "Scream 1 to 4", "Red Eye"]),
@@ -282,21 +282,21 @@ cards = [
     ),
     (
         "🏳️‍🌈",
-        "6 movies",
-        "Lesbian-themed… and still failing",
-        "6 of the 176 movies with a “lesbian” keyword do not pass the test.",
+        "6 films",
+        "Lesbian-themed… and yet a fail",
+        "6 out of the 176 films tagged with the keyword “lesbian” fail the test.",
         "fail",
         [
-            ("The 6 movies", ["She Hate Me (2004)", "Poultrygeist (2006)", "Summerland (2020)",
+            ("The 6 films", ["She Hate Me (2004)", "Poultrygeist (2006)", "Summerland (2020)",
                               "Christmas at the Ranch (2021)", "Kanojo (2021)", "Crush (2022)"]),
         ],
     ),
     (
         "🌍",
         "18% vs 72%",
-        "Best and worst countries",
-        "Hungary is the worst country: only 6 of its 33 movies pass. "
-        "Argentina is the best: 23 of 32.",
+        "Best- and worst-performing countries",
+        "Hungary ranks last: only 6 of its 33 films pass the test. "
+        "Argentina ranks first: 23 of 32.",
         "mixed",
         [
             ("Hungary, fails", ["Kontroll", "A torinói ló"]),
@@ -306,8 +306,8 @@ cards = [
     (
         "🎞️",
         "1899",
-        "The oldest passing movie",
-        "The oldest movie passing the test is <i>Cendrillon</i> (1899), by Georges Méliès.",
+        "A pioneer of early cinema",
+        "The earliest film to pass the test is <i>Cendrillon</i> (1899), by Georges Méliès.",
         "pass",
         [],
     ),
@@ -315,8 +315,8 @@ cards = [
         "🧪",
         "FAIL",
         "The Substance fails the test",
-        "Demi Moore stands alone on the poster and the movie is tagged "
-        "“female protagonist”… yet its women never talk to each other.",
+        "Demi Moore stands alone on the poster and the film is tagged "
+        "“female protagonist”… and no two distinct female characters speak to each other.",
         "fail",
         [],
     ),
@@ -324,27 +324,27 @@ cards = [
         "🔐",
         "0 / 3",
         "The Shawshank Redemption",
-        "The most voted movie failing the test (3.3M votes on IMDb) "
-        "doesn't even have two named women.",
+        "The film with the most IMDb votes (3.3M) among those failing the test "
+        "doesn't even feature two named female characters.",
         "fail",
         [],
     ),
     (
         "🚢",
         "9 / 9",
-        "James Cameron passes every time",
-        "All 9 James Cameron movies in our data pass the test.",
+        "James Cameron: top of the class",
+        "All 9 James Cameron films in our dataset pass the test.",
         "pass",
         [
-            ("The 9 movies", ["The Terminator", "Aliens", "The Abyss", "Terminator 2", "True Lies",
+            ("The 9 films", ["The Terminator", "Aliens", "The Abyss", "Terminator 2", "True Lies",
                               "Titanic", "Avatar", "Avatar: The Way of Water", "Avatar: Fire and Ash"]),
         ],
     ),
     (
         "📈",
         "2% → 68%",
-        "A century of progress",
-        "In the 1890s, only 2% of movies passed the test. In the 2020s, 68% do.",
+        "Over a century of progress",
+        "In the 1890s, only 2% of films passed the test. In the 2020s, 68% do.",
         "mixed",
         [],
     ),
@@ -352,7 +352,7 @@ cards = [
         "🗣️",
         "10%",
         "Women talking… about a man",
-        "In 10% of movies, two women do talk to each other, "
+        "In about 10% of films, two women do talk to each other, "
         "but only about a man.",
         "fail",
         [
@@ -363,12 +363,12 @@ cards = [
     (
         "🦸‍♀️",
         "FAIL",
-        "“Strong woman”… really?",
-        "<i>The Fantastic Four: First Steps</i> is tagged “strong woman” and still fails. "
-        "It is one of 4 such movies (out of 35).",
+        "“Strong woman”… but weak Bechdel score",
+        "<i>The Fantastic Four: First Steps</i> is tagged “strong woman” yet fails the test. "
+        "It is one of 4 out of 35 films with this keyword to fail.",
         "fail",
         [
-            ("The 4 “strong woman” movies that fail", ["Forty Guns (1957)", "Blue Steel (1990)", "Bikur Ha-Tizmoret (2007)",
+            ("The 4 “strong woman” films that fail", ["Forty Guns (1957)", "Blue Steel (1990)", "Bikur Ha-Tizmoret (2007)",
                               "The Fantastic Four: First Steps (2025)"]),
         ],
     ),
@@ -376,7 +376,7 @@ cards = [
         "💵",
         "71%",
         "Blockbusters",
-        "Only 71 of the 100 highest grossing movies pass the test.",
+        "Only 71 out of the 100 highest-grossing films pass the test.",
         "mixed",
         [
             ("Some that fail", ["The Lion King", "Finding Nemo", "The Avengers", "The Dark Knight Rises",
@@ -387,7 +387,8 @@ cards = [
         "🤠",
         "21% vs 73%",
         "Westerns vs romance",
-        "Western is the worst genre (15 of 72 pass), romance the best (160 of 219).",
+        "The Western genre has the lowest pass rate (15 out of 72 films), "
+        "while romance has the highest pass rate (160 out of 219).",
         "mixed",
         [
             ("Westerns that fail", ["Brokeback Mountain", "Sicario"]),
@@ -398,10 +399,10 @@ cards = [
         "🤔",
         "6.6%",
         "Disputed ratings",
-        "727 of the 11,030 ratings (6.6%) are marked “dubious” by bechdeltest.com users.",
+        "727 out of the 11,030 ratings (6.6%) are marked as “dubious” by bechdeltest.com users.",
         "mixed",
         [
-            ("Famous disputed movies", ["The Dark Knight", "Inception", "Inglourious Basterds",
+            ("Famous disputed films", ["The Dark Knight", "Inception", "Inglourious Basterds",
                                         "Joker", "GoodFellas", "Terminator 2"]),
         ],
     ),
@@ -409,7 +410,7 @@ cards = [
         "👭",
         "13 / 13",
         "Sisterhood",
-        "All 13 movies tagged “sisterhood” pass the test.",
+        "All 13 films tagged “sisterhood” pass the test.",
         "pass",
         [],
     ),
@@ -513,8 +514,8 @@ def arrows_html(n: int) -> str:
 
 st.markdown("# Fun facts 🍿")
 st.caption(
-    "Click a card to bring it to the center, then use the arrows to browse. "
-    "Keyboard: Tab to reach the cards, then the arrow keys."
+    "Click on a card to center it, then use the arrows to browse. "
+    "Keyboard: Press Tab to reach the cards, then use the arrow keys to browse."
 )
 
 n = len(cards)
