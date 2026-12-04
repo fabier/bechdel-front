@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-12-01 14:01",
+    "name": "Year-only baseline",
+    "model_type": "Logistic Regression · multiclass Bechdel rating",
+    "input_data": "Movie release year from the cleaned movie dataset; predicts the 0–3 Bechdel rating.",
+    "performance": [
+      [
+        "5-fold CV accuracy",
+        "58.96%"
+      ],
+      [
+        "Test accuracy",
+        "58.42%"
+      ]
+    ],
+    "comments": "First simple baseline; the target is the Bechdel rating, not pass/fail."
+  },
+  {
+    "date": "2026-12-02 16:56",
+    "name": "Feature-rich exploratory model",
+    "model_type": "Random Forest · binary pass/fail",
+    "input_data": "Year, duration, ratings and vote counts, budget, gross and ROI, plus encoded genres, keywords, country, language, studio, and MPA rating.",
+    "performance": [
+      [
+        "Holdout accuracy",
+        "67%"
+      ],
+      [
+        "Holdout ROC AUC",
+        "0.71"
+      ]
+    ],
+    "comments": "Evaluated on a stratified 20% holdout set; permutation importance was used to inspect feature contributions."
+  },
+  {
+    "date": "2026-12-03 12:37",
+    "name": "Structured-feature baseline",
+    "model_type": "Logistic Regression · binary pass/fail",
+    "input_data": "Year, IMDb/TMDb ratings and vote counts, cast size and gender ratios, female count in the top five, female lead, and director/writer gender ratios.",
+    "performance": [
+      [
+        "5-fold CV accuracy",
+        "Not recorded"
+      ]
+    ],
+    "comments": "The training script calculates cross-validation accuracy, but the result is not saved in the repository."
+  },
+  {
+    "date": "2026-12-03 17:18",
+    "name": "Expanded structured model",
+    "model_type": "Random Forest · Bechdel rating",
+    "input_data": "Movie metadata and ratings, including year, popularity, budget and box office, plus engineered cast and crew features. The training pipeline selects numeric inputs.",
+    "performance": [
+      [
+        "5-fold CV accuracy",
+        "Not recorded"
+      ]
+    ],
+    "comments": "The script calculates cross-validation accuracy, but no score is stored with the model."
+  }
+]
