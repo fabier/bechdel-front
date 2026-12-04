@@ -1,0 +1,44 @@
+[
+  {
+    "date": "2026-12-01 14:01",
+    "name": "Year-only baseline",
+    "model_type": "Logistic Regression",
+    "output_type": "Multiclass (0–3 Bechdel rating)",
+    "input_data": "Movie release year from the cleaned movie dataset; predicts the 0–3 Bechdel rating.",
+    "performance": [
+      [
+        "Accuracy",
+        "56.85%"
+      ]
+    ],
+    "comments": "First simple baseline; the target is the Bechdel rating, and always outputs the most common class (0). Evaluated using cross-validation, results are expected to be low due to the simplicity of the model and the limited input data."
+  },
+  {
+    "date": "2026-12-02 16:56",
+    "name": "Scaled numeric features",
+    "model_type": "Logistic Regression",
+    "output_type": "Multiclass (0–3 Bechdel rating)",
+    "input_data": "Year, imdb_votes_total, imdb_rating_mean, tmdb_votes_total, tmdb_rating_mean, cast_count, cast_female_ratio, female_count_top5, lead_female, director_female_ratio, writer_female_ratio",
+    "performance": [
+      [
+        "Accuracy",
+        "73.07%"
+      ]
+    ],
+    "comments": "Evaluated using cross-validation, results are already significantly better than the year-only baseline. The model is able to capture more information from the numeric features, leading to improved predictions."
+  },
+  {
+    "date": "2026-12-03 17:18",
+    "name": "Numeric and categorical features",
+    "model_type": "Random Forest",
+    "output_type": "Multiclass (0–3 Bechdel rating)",
+    "input_data": "All available structured features from the cleaned movie dataset, including year, ratings, votes, cast and crew information, and more. It also includes engineered features such as cast count, female ratios, and lead female presence.",
+    "performance": [
+      [
+        "Accuracy",
+        "63.41%"
+      ]
+    ],
+    "comments": "Evaluated using cross-validation, results are lower than the previous model due to the inclusion of categorical features that may not generalize well. Further feature engineering and selection may improve performance."
+  }
+]
