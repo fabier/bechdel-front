@@ -26,7 +26,6 @@ def normalize_performance(performance):
 st.set_page_config(page_title="Model History - Bechdel Project", layout="wide")
 
 # read json from data/model_history.json
-
 with open("data/model_history.json", "r") as f:
     MODEL_HISTORY = json.load(f)
 
@@ -105,7 +104,6 @@ for first_index in range(0, len(FILTERED_MODELS), 3):
                         """),
                         unsafe_allow_html=True,
                     )
-                st.caption(f"{model['model_type']} · {model['date']}  \n{model['output_type']}")
 
                 details = [f"**Input data:**", greyed_out_text(f"{model['input_data']}")]
                 details.append(f"**Comments:**")
