@@ -42,49 +42,16 @@ st.write(
     "to models using richer movie and cast data."
 )
 
-# st.markdown(
-#     dedent("""\
-#     <style>
-#     div[data-testid="stRadio"] {
-#         width: 100%;
-#     }
-#     div[data-testid="stRadio"] div[role="radiogroup"] {
-#         display: flex;
-#         justify-content: center;
-#         gap: 0.5rem;
-#         width: 100%;
-#     }
-#     div[data-testid="stRadio"] div[role="radiogroup"] label {
-#         border: 1px solid #A3223D;
-#         border-radius: 999px;
-#         padding: 0.35rem 1rem;
-#         background: #FAF8F5;
-#         color: #A3223D;
-#         cursor: pointer;
-#         font-family: 'Courier New', monospace;
-#         font-weight: 700;
-#     }
-#     div[data-testid="stRadio"] div[role="radiogroup"] label > div:first-child {
-#         display: none;
-#     }
-#     div[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
-#         background: #A3223D;
-#         color: #FAF8F5;
-#     }
-#     </style>
-#     """),
-#     unsafe_allow_html=True,
-# )
+with st.container(horizontal=True, horizontal_alignment="center"):
+    model_type = st.radio(
+        "Model type",
+        options=["Binary", "Multiclass"],
+        index=0,
+        horizontal=True,
+        label_visibility="collapsed",
+    )
 
-model_type = st.radio(
-    "Model type",
-    options=["Binary (does the bechdel test pass?)", "Multiclass (what is the bechdel test result? 0, 1, 2 or 3)"],
-    index=0,
-    horizontal=True,
-    label_visibility="collapsed",
-)
-
-accuracy_key = "binary_accuracy" if model_type == "Binary (does the bechdel test pass?)" else "multiclass_accuracy"
+accuracy_key = "binary_accuracy" if model_type == "Binary" else "multiclass_accuracy"
 accuracy_label = "Accuracy"
 FILTERED_MODELS = [
     model for model in MODEL_HISTORY if isinstance(model["performance"], dict) and accuracy_key in model["performance"]
@@ -143,5 +110,4 @@ for first_index in range(0, len(FILTERED_MODELS), 3):
                 details = [f"**Input data:**", greyed_out_text(f"{model['input_data']}")]
                 details.append(f"**Comments:**")
                 details.append(greyed_out_text(model["comments"]))
-                details.append(f"**Author:** {greyed_out_text(model.get('author', 'Not specified'))}")
                 st.markdown("  \n".join(details), unsafe_allow_html=True)
