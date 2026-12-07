@@ -73,7 +73,7 @@ for first_index in range(0, len(MODEL_HISTORY), 3):
                                     text-transform:uppercase;">
                                     {escape(accuracy_label)}
                                 </span>
-                                <strong>{escape(accuracy_value)}</strong>
+                                <strong>{accuracy_value:.1f}%</strong>
                             </div>
                         </div>
                         """),
