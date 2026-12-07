@@ -1,0 +1,1 @@
+[{"range":"< $1M","rate":56.7,"movies":875},{"range":"$1-5M","rate":53.8,"movies":1304},{"range":"$5-20M","rate":59.6,"movies":1947},{"range":"$20-50M","rate":54.1,"movies":1389},{"range":"$50-100M","rate":45.7,"movies":744},{"range":"> $100M","rate":54.5,"movies":492}]

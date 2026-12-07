@@ -63,11 +63,12 @@ themes = [
             ),
             (
                 "Horror, sci-fi, fantasy",
-                "Sci-fi and fantasy movies pass quite well, especially the recent ones. "
-                "We also wondered where horror stands compared with the average.",
-                "Recent sci-fi and fantasy movies put more heroines forward. "
-                "In horror, the girl who survives (the “final girl”) and her friends are often at the center of the story.",
-                "We compute the pass rate of horror, and of sci-fi and fantasy over time.",
+                "Horror movies don't pass the test much. "
+                "Sci-fi and fantasy movies pass quite well, especially the recent ones.",
+                "In horror, there is little conversation: the characters run, hide and scream more than they talk. "
+                "Recent sci-fi and fantasy movies put more heroines forward.",
+                "We look at where horror movies stop in the test, "
+                "and compute the pass rate of sci-fi and fantasy over time.",
             ),
             (
                 "Animation and Disney",
@@ -216,6 +217,26 @@ ANSWERS = {
     "Pass rate over the years": "supported",
     "Big events (WWII, Hays Code, Netflix, #MeToo)": "inconclusive",
     "Remakes vs originals": "rejected",
+    "History, war, biopics": "supported",
+    "Action, adventure, thriller, crime": "supported",
+    "Romcoms and drama": "rejected",
+    "Horror, sci-fi, fantasy": "rejected",
+    "Animation and Disney": "rejected",
+    "Westerns and sport": "supported",
+    "Documentaries": "supported",
+    "Countries and languages": "supported",
+    "Filming location": "supported",
+    "Production companies": "supported",
+    "Budget and box office": "supported",
+    "Ratings": "supported",
+    "Popularity (number of votes)": "supported",
+    "Age rating (MPA)": "rejected",
+    "Women directors and writers": "rejected",
+    "Women in the cast": "supported",
+    "Actors and actresses": "supported",
+    "Synopsis and keywords": "supported",
+    "Book adaptations": "rejected",
+    "Duration": "rejected",
 }
 
 # What the visitor clicked, kept between reruns
@@ -402,6 +423,482 @@ def chart_remakes(pairs):
     )
     return fig
 
+# The main genres of IMDb (the dataset also has many sub-genres, like "War Epic" or "Teen Horror")
+MAIN_GENRES = [
+    "Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama",
+    "Family", "Fantasy", "Film-Noir", "History", "Horror", "Music", "Musical", "Mystery",
+    "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western",
+]
+
+
+def chart_genres(genres, highlight, average):
+    """Pass rate of each genre. The genres in highlight (the genres of the hypothesis) are in red."""
+    shown = genres[genres["genre"].isin(MAIN_GENRES + highlight)].sort_values("rate")
+    is_highlight = shown["genre"].isin(highlight)
+
+    fig = go.Figure()
+
+    # One bar per genre: in red for the hypothesis, in pink for the others
+    for part, name, color in [
+        (shown[~is_highlight], "Other genres", PINK),
+        (shown[is_highlight], "Genres of the hypothesis", RED),
+    ]:
+        fig.add_trace(go.Bar(
+            x=part["rate"],
+            y=part["genre"],
+            orientation="h",                      # horizontal bars: the genre names are easier to read
+            name=name,                            # text in the legend
+            marker_color=color,
+            text=[f"{rate:.0f}%" for rate in part["rate"]],
+            textposition="outside",
+            customdata=part["movies"],
+            hovertemplate="<b>%{y}</b><br>%{x:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+        ))
+
+    # The average of all movies (dashed line) + its line in the legend
+    fig.add_vline(x=average, line_dash="dash", line_color=GREY)
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"Average of all movies: {average:.0f}%",
+                             line=dict(color=GREY, dash="dash")))
+
+    fig.update_layout(
+        title=dict(text="Share of movies passing the test, by genre", y=0.98),
+        xaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        # keep the order of the bars (from the lowest to the highest rate)
+        yaxis=dict(categoryorder="array", categoryarray=shown["genre"].tolist()),
+        barmode="overlay",
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=750,
+        margin=dict(t=110, l=160),
+    )
+    return fig
+
+# One bar per genre, cut in 4 parts: where the movies stop in the test.
+# Click an item of the legend to hide or show a part.
+STEPS = [
+    ("score_0", "Fewer than 2 named women", GREY),
+    ("score_1", "2 women, but they don't talk to each other", PINK),
+    ("score_2", "They only talk about a man", "#C4697B"),
+    ("score_3", "Passes the test", RED),
+]
+
+
+def chart_stops(stops):
+    """For a few genres, where the movies stop in the test (one bar per genre, cut in 4 parts)."""
+    fig = go.Figure()
+    for column, name, color in STEPS:
+        fig.add_trace(go.Bar(
+            x=stops[column],
+            y=stops["genre"],
+            orientation="h",
+            name=name,                                  # text in the legend
+            marker_color=color,
+            text=[f"{value:.0f}%" for value in stops[column]],
+            textposition="inside",
+            insidetextanchor="middle",
+            customdata=stops["movies"],
+            hovertemplate="<b>%{y}</b> (%{customdata} movies)<br>" + name + ": %{x:.0f}%<extra></extra>",
+        ))
+
+    fig.update_layout(
+        title=dict(text="Where the movies stop in the test", y=0.98),
+        barmode="stack",                                # the 4 parts one after the other, 100% in total
+        xaxis=dict(title="Share of the movies", range=[0, 100], ticksuffix="%"),
+        yaxis=dict(categoryorder="array", categoryarray=stops["genre"].tolist()[::-1]),   # same order as the table
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom", traceorder="normal"),
+        height=480,
+        margin=dict(t=140, l=160),
+        )
+    return fig
+
+def chart_romcom_decades(romcom_decades):
+    """2.3 Romantic comedies: pass rate of each decade (bars), compared with all movies (line)."""
+    fig = go.Figure()
+
+    # Bars: the romantic comedies of each decade
+    fig.add_trace(go.Bar(
+        x=romcom_decades["decade"],
+        y=romcom_decades["rate"],
+        name="Romantic comedies",                       # text in the legend
+        marker_color=RED,
+        text=[f"{rate:.0f}%" for rate in romcom_decades["rate"]],
+        textposition="outside",
+        customdata=romcom_decades["movies"],
+        hovertemplate="<b>%{x}s</b><br>%{y:.0f}% of romantic comedies pass<br>%{customdata} movies<extra></extra>",
+    ))
+
+    # Line: all the movies of each decade, to compare
+    fig.add_trace(go.Scatter(
+        x=romcom_decades["decade"],
+        y=romcom_decades["all_rate"],
+        mode="lines+markers",
+        name="All movies",
+        line=dict(color=GREY, width=2, dash="dash"),
+        marker=dict(color=GREY, size=7),
+        hovertemplate="<b>%{x}s</b><br>%{y:.0f}% of all movies pass<extra></extra>",
+    ))
+
+    fig.update_layout(
+        title=dict(text="Romantic comedies passing the test, by decade", y=0.98),
+        xaxis=dict(title="Decade", tickvals=romcom_decades["decade"],
+                   ticktext=[f"{d}s" for d in romcom_decades["decade"]]),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=500,
+        margin=dict(t=110),
+    )
+    return fig
+
+
+# One line per genre. Click an item of the legend to hide or show a line.
+LINE_COLORS = {"Horror": RED, "Sci-Fi": "#C4697B", "Fantasy": PINK, "All movies": GREY}
+
+
+def chart_genre_decades(genre_decades):
+    """2.4 One line per genre: pass rate for each decade since 1950."""
+    fig = go.Figure()
+    for genre, color in LINE_COLORS.items():
+        part = genre_decades[genre_decades["genre"] == genre]
+        fig.add_trace(go.Scatter(
+            x=part["decade"],
+            y=part["rate"],
+            mode="lines+markers",
+            name=genre,                                       # text in the legend
+            line=dict(color=color, width=3, dash="dash" if genre == "All movies" else "solid"),
+            marker=dict(color=color, size=8),
+            customdata=part["movies"],
+            hovertemplate="<b>" + genre + ", %{x}s</b><br>%{y:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+        ))
+
+    decades = sorted(genre_decades["decade"].unique())
+    fig.update_layout(
+        title=dict(text="Horror, sci-fi and fantasy over the decades", y=0.98),
+        xaxis=dict(title="Decade", tickvals=decades, ticktext=[f"{d}s" for d in decades]),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        hovermode="x unified",                                # hover a decade = the 4 values at once
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=500,
+        margin=dict(t=110),
+    )
+    return fig
+
+# One dot per Disney movie: its year (x) and the last criterion it passes (y).
+# Red = passes the test, grey = fails. Hover a dot to see the title.
+SCORE_NAMES = {
+    0: "Fewer than 2 named women",
+    1: "2 women, but no talk",
+    2: "They only talk about a man",
+    3: "Passes the test",
+}
+
+
+def chart_disney(disney):
+    """2.5 One dot per Disney animated movie: its year and the last criterion it passes."""
+    fig = go.Figure()
+    for passes, name, color in [(0, "Fails the test", GREY), (1, "Passes the test", RED)]:
+        part = disney[disney["bechdel_pass"] == passes]
+        fig.add_trace(go.Scatter(
+            x=part["year"],
+            y=part["score"],
+            mode="markers",
+            name=name,                                     # text in the legend
+            marker=dict(color=color, size=13, line=dict(color="white", width=1)),
+            text=part["title"],
+            hovertemplate="<b>%{text}</b> (%{x})<extra></extra>",
+        ))
+
+    fig.update_layout(
+        title=dict(text="Disney animated movies and the test", y=0.98),
+        xaxis=dict(title="Release year", gridcolor="#E6E0D8"),
+        yaxis=dict(title="", tickvals=list(SCORE_NAMES), ticktext=list(SCORE_NAMES.values()),
+                   range=[-0.5, 3.5], gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=450,
+        margin=dict(t=110, l=200),          # l = room on the left for the names of the criteria
+    )
+
+    # Menu to choose a movie: an arrow points to its dot
+    buttons = [dict(label="Choose a movie...", method="relayout", args=[{"annotations": []}])]
+    for _, movie in disney.sort_values("title").iterrows():
+        arrow = dict(
+            x=movie["year"], y=movie["score"],
+            text=f"<b>{movie['title']}</b> ({movie['year']})<br>{SCORE_NAMES[movie['score']]}",
+            showarrow=True, arrowhead=2, arrowcolor=TEXT,
+            ax=0, ay=45 if movie["score"] == 3 else -45,      # below the top row, above the others
+            bgcolor="white", bordercolor=RED, borderpad=4,
+        )
+        buttons.append(dict(label=f"{movie['title']} ({movie['year']})", method="relayout",
+                            args=[{"annotations": [arrow]}]))
+    fig.update_layout(updatemenus=[dict(
+        type="dropdown", buttons=buttons, x=1, y=1.02, xanchor="right", yanchor="bottom",
+        bgcolor="white", font=dict(family="Courier New"),
+    )])
+    return fig
+
+
+def chart_doc_compare(doc_compare):
+    """2.7 Pass rate of documentaries and all movies, with and without the movies lacking 2 named women."""
+    fig = go.Figure()
+    for group, color in [("Documentaries", RED), ("All movies", GREY)]:
+        part = doc_compare[doc_compare["group"] == group]
+        fig.add_trace(go.Bar(
+            x=part["which"],
+            y=part["rate"],
+            name=group,                                   # text in the legend
+            marker_color=color,
+            text=[f"{rate:.0f}%" for rate in part["rate"]],
+            textposition="outside",
+            customdata=part["movies"],
+            hovertemplate="<b>" + group + "</b><br>%{y:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+        ))
+
+    fig.update_layout(
+        title=dict(text="Documentaries: once there are 2 named women, they pass", y=0.98),
+        barmode="group",                                  # the bars side by side
+        xaxis=dict(title=""),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=450,
+        margin=dict(t=110),
+    )
+    return fig
+
+
+def chart_ranking(table, column, highlight, title, highlight_name, others_name="Others"):
+    table = table.sort_values("rate")
+    is_highlight = table[column].isin(highlight)
+
+    fig = go.Figure()
+    for part, name, color in [(table[~is_highlight], others_name, PINK),
+                              (table[is_highlight], highlight_name, RED)]:
+        fig.add_trace(go.Bar(
+            x=part["rate"],
+            y=part[column],
+            orientation="h",
+            name=name,                                # text in the legend
+            marker_color=color,
+            text=[f"{rate:.0f}%" for rate in part["rate"]],
+            textposition="outside",
+            customdata=part["movies"],
+            hovertemplate="<b>%{y}</b><br>%{x:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+        ))
+
+    # The average of all movies (dashed line) + its line in the legend
+    fig.add_vline(x=AVERAGE, line_dash="dash", line_color=GREY)
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"All movies: {AVERAGE:.0f}%",
+                             line=dict(color=GREY, dash="dash")))
+
+    fig.update_layout(
+        title=dict(text=title, y=0.98),
+        xaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(categoryorder="array", categoryarray=table[column].tolist()),
+        barmode="overlay",
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=max(400, 32 * len(table) + 150),
+        margin=dict(t=110, l=180),          # l = room on the left for the names of the bars
+    )
+    return fig
+
+
+def chart_country_language(country_language):
+    fig = go.Figure()
+    for column, movies, name, color in [("country_rate", "country_movies", "Country of origin", RED),
+                                        ("language_rate", "language_movies", "Original language", PINK)]:
+        fig.add_trace(go.Bar(
+            x=country_language["pair"],
+            y=country_language[column],
+            name=name,                                # text in the legend
+            marker_color=color,
+            text=[f"{rate:.0f}%" for rate in country_language[column]],
+            textposition="outside",
+            customdata=country_language[movies],
+            hovertemplate="<b>%{x}</b><br>" + name + ": %{y:.0f}% pass<br>%{customdata} movies<extra></extra>",
+        ))
+
+    fig.update_layout(
+        title=dict(text="Each country next to its language", y=0.98),
+        barmode="group",                              # the 2 bars side by side
+        xaxis=dict(title="", tickangle=-30),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=500,
+        margin=dict(t=110, b=120, l=90),
+    )
+    return fig
+
+
+
+def chart_location(location):
+    fig = go.Figure()
+    for place, color in [("Shot in the US", RED), ("Shot elsewhere", PINK)]:
+        part = location[location["place"] == place]
+        fig.add_trace(go.Bar(
+            x=part["group"],
+            y=part["rate"],
+            name=place,                               # text in the legend
+            marker_color=color,
+            text=[f"{rate:.0f}%" for rate in part["rate"]],
+            textposition="outside",
+            customdata=part["movies"],
+            hovertemplate="<b>%{x}</b><br>" + place + ": %{y:.0f}% pass<br>%{customdata} movies<extra></extra>",
+        ))
+
+    fig.update_layout(
+        title=dict(text="Movies shot in the United States or elsewhere", y=0.98),
+        barmode="group",
+        xaxis=dict(title=""),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=450,
+        margin=dict(t=110),
+    )
+    return fig
+
+
+def chart_money(table, title, xtitle):
+    fig = go.Figure()
+    fig.add_trace(go.Bar(
+        x=table["range"].astype(str),
+        y=table["rate"],
+        name="Movies of this range",                  # text in the legend
+        marker_color=RED,
+        text=[f"{rate:.0f}%" for rate in table["rate"]],
+        textposition="outside",
+        customdata=table["movies"],
+        hovertemplate="<b>%{x}</b><br>%{y:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+    ))
+    fig.add_hline(y=AVERAGE, line_dash="dash", line_color=GREY)
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"All movies: {AVERAGE:.0f}%",
+                             line=dict(color=GREY, dash="dash")))
+
+    fig.update_layout(
+        title=dict(text=title, y=0.98),
+        xaxis=dict(title=xtitle),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=450,
+        margin=dict(t=110),
+    )
+    return fig
+
+def chart_crew(crew_rates):
+    fig = go.Figure()
+    for who, color in [("At least one woman", RED), ("Only men", PINK)]:
+        part = crew_rates[crew_rates["who"] == who]
+        fig.add_trace(go.Bar(
+            x=part["job"],
+            y=part["rate"],
+            name=who,                                 # text in the legend
+            marker_color=color,
+            text=[f"{rate:.0f}%" for rate in part["rate"]],
+            textposition="outside",
+            customdata=part["movies"],
+            hovertemplate="<b>%{x}</b>: " + who + "<br>%{y:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+        ))
+    fig.add_hline(y=AVERAGE, line_dash="dash", line_color=GREY)
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"All movies: {AVERAGE:.0f}%",
+                             line=dict(color=GREY, dash="dash")))
+
+    fig.update_layout(
+        title=dict(text="Movies made by women or by men only", y=0.98),
+        barmode="group",
+        xaxis=dict(title=""),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=450,
+        margin=dict(t=110),
+    )
+    return fig
+
+def chart_decade_lines(table, colors, title):
+    fig = go.Figure()
+    for group, color in colors.items():
+        part = table[table["group"] == group]
+        fig.add_trace(go.Scatter(
+            x=part["decade"],
+            y=part["rate"],
+            mode="lines+markers",
+            name=group,                               # text in the legend
+            line=dict(color=color, width=3),
+            marker=dict(color=color, size=8),
+            customdata=part["movies"],
+            hovertemplate="<b>" + group + ", %{x}s</b><br>%{y:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
+        ))
+
+    decades = sorted(table["decade"].unique())
+    fig.update_layout(
+        title=dict(text=title, y=0.98),
+        xaxis=dict(title="Decade", tickvals=decades, ticktext=[f"{d}s" for d in decades]),
+        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        hovermode="x unified",
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=450,
+        margin=dict(t=110),
+    )
+    return fig
+
+
+CREW_COLORS = {"Directed by a woman": RED, "Directed by men only": PINK}
+
 @st.cache_data
 def load_pass_rate_per_year():
     """Pass rate and number of movies of each year since 1920 (made in the notebook)."""
@@ -418,27 +915,270 @@ def load_remakes():
 
 pairs = load_remakes()
 
+@st.cache_data
+def load_genres():
+    """Pass rate and number of movies of each genre (made in the notebook)."""
+    return pd.read_json("data/genres.json")
+
+
+genres = load_genres()
+AVERAGE = 57.5      # share of all the movies of the dataset passing the test (%)
+
+@st.cache_data
+def load_stops(file):
+    """Where the movies of a few genres stop in the test (made in the notebook)."""
+    return pd.read_json(f"data/{file}")
+
+
+stops_action_crime = load_stops("stops_action_crime.json")
+
+stops_romcom_drama = load_stops("stops_romcom_drama.json")
+
+
+@st.cache_data
+def load_romcom_decades():
+    """Pass rate of romantic comedies and of all movies, for each decade (made in the notebook)."""
+    return pd.read_json("data/romcom_decades.json")
+
+
+romcom_decades = load_romcom_decades()
+
+stops_horror_scifi = load_stops("stops_horror_scifi.json")
+
+stops_westerns_sport = load_stops("stops_westerns_sport.json")
+
+stops_documentaries = load_stops("stops_documentaries.json")
+
+@st.cache_data
+def load_genre_decades():
+    """Pass rate of horror, sci-fi, fantasy and all movies, for each decade (made in the notebook)."""
+    return pd.read_json("data/horror_scifi_decades.json")
+
+
+genre_decades = load_genre_decades()
+
+@st.cache_data
+def load_disney():
+    """Disney animated movies: title, year, score and result (made in the notebook)."""
+    return pd.read_json("data/disney.json")
+
+
+disney = load_disney()
+
+@st.cache_data
+def load_doc_compare():
+    """Pass rate of documentaries and all movies, with or without 2 named women (made in the notebook)."""
+    return pd.read_json("data/documentaries.json")
+
+
+doc_compare = load_doc_compare()
+
+@st.cache_data
+def load_table(file):
+    """A small table made in the notebook (theme Country)."""
+    return pd.read_json(f"data/{file}")
+
+
+countries = load_table("countries.json")
+country_language = load_table("country_language.json")
+location = load_table("location.json")
+studios = load_table("studios.json")
+budget_rates = load_table("budget.json")
+box_office = load_table("box_office.json")
+ratings = load_table("ratings.json")
+imdb_votes = load_table("votes.json")
+mpa = load_table("mpa.json")
+crew_rates = load_table("crew.json")
+crew_decades = load_table("crew_decades.json")
+cast_women = load_table("cast_women.json")
+actors = load_table("actors.json")
+synopsis_rates = load_table("synopsis.json")
+top_keywords = load_table("keywords.json")
+adaptations = load_table("adaptations.json")
+duration = load_table("duration.json")
+
+
 # -------------------- EVIDENCE --------------------
-EVIDENCE = {
-    "Pass rate over the years": (
-        "Supported, but slowly. From the 1930s to the 1970s, the pass rate stays around 45 to 50%. "
-        "It only starts to rise in the 1980s: 52% in the 1980s, 59% in the 2000s and 68% in the 2020s.",
-        [chart_pass_rate(per_year)],
-    ),
-    "Big events (WWII, Hays Code, Netflix, #MeToo)": (
-        "Only partly. WWII does create a peak: 71% of the movies of 1945 pass, then only 41% in 1946. "
-        "The end of the Hays Code in 1968 changes nothing (48% during the code, 45% from 1968 to 1980). "
-        "After #MeToo, the rate goes from 62% (2010–2016) to 68% (2018–2026), but it was already going up. "
-        "And with only 58 Netflix movies in our data, we can't conclude for Netflix.",
-        [chart_big_events(per_year)],
-    ),
+@st.cache_resource(show_spinner=False)
+def build_evidence():
+    """All the charts of the page, made only once (not at every click)."""
+    evidence = {
+        "Pass rate over the years": (
+            "Supported, but slowly. From the 1930s to the 1970s, the pass rate stays around 45 to 50%. "
+            "It only starts to rise in the 1980s: 52% in the 1980s, 59% in the 2000s and 68% in the 2020s.",
+            [chart_pass_rate(per_year)],
+        ),
+        "Big events (WWII, Hays Code, Netflix, #MeToo)": (
+            "Only partly. WWII does create a peak: 71% of the movies of 1945 pass, then only 41% in 1946. "
+            "The end of the Hays Code in 1968 changes nothing (48% during the code, 45% from 1968 to 1980). "
+            "After #MeToo, the rate goes from 62% (2010–2016) to 68% (2018–2026), but it was already going up. "
+            "And with only 58 Netflix movies in our data, we can't conclude for Netflix.",
+            [chart_big_events(per_year)],
+        ),
         "Remakes vs originals": (
-        "Not really. In 56 of the 77 pairs, the remake keeps the result of its original. "
-        "12 remakes pass where the original failed, but 9 do the opposite: "
-        "in the end, 66% of the remakes pass, against 62% of the originals.",
-        [chart_remakes(pairs)],
-    ),
-}
+            "Not really. In 56 of the 77 pairs, the remake keeps the result of its original. "
+            "12 remakes pass where the original failed, but 9 do the opposite: "
+            "in the end, 66% of the remakes pass, against 62% of the originals.",
+            [chart_remakes(pairs)],
+        ),
+        "History, war, biopics": (
+            "Supported. The three genres pass less than the average of all movies (58%): "
+            "biopics 54%, history movies 48% and war movies 37%. "
+            "War epics are among the worst of all genres: only 16% of them pass.",
+            [chart_genres(genres, ["History", "War", "War Epic", "Biography"], AVERAGE)],
+        ),
+        "Action, adventure, thriller, crime": (
+            "Supported, but less than we thought. The four genres pass less than the average (58%): "
+            "action 45%, crime 46%, adventure 50% and thriller 52%. "
+            "But 55% of action movies fail, not 70 to 80%. "
+            "Crime movies don't stop where we expected: they often have two named women, "
+            "but in 31% of them the women never talk to each other (21% for all movies).",
+            [chart_genres(genres, ["Action", "Adventure", "Thriller", "Crime"], AVERAGE),
+             chart_stops(stops_action_crime)],
+        ),
+        "Romcoms and drama": (
+            "Mostly wrong. Romantic comedies were never bad: they pass more than the average in every decade "
+            "(62% before 2000), and even more since 2000 (74%). "
+            "Their weak point is the one we expected: when they fail, it is often because the women only talk "
+            "about a man (17% of romcoms before 2000, against 10% of all movies). "
+            "Dramas pass 59%, just like the average (58%), not 65%.",
+            [chart_romcom_decades(romcom_decades), chart_stops(stops_romcom_drama)],
+        ),
+        "Horror, sci-fi, fantasy": (
+            "Rejected. Horror is in fact one of the genres that pass the most: 67%, against 58% for all movies. "
+            "And its women talk to each other more than in other movies: only 16% of horror movies have "
+            "two named women who never talk, against 21% of all movies. "
+            "Sci-fi and fantasy do improve a lot (sci-fi: 38% before 2000, 57% since; fantasy: 46%, then 64%), "
+            "but they only catch up with the average: sci-fi still passes less than most movies.",
+            [chart_stops(stops_horror_scifi), chart_genre_decades(genre_decades)],
+        ),
+        "Animation and Disney": (
+            "Rejected. Animation passes 59%, just like the average (58%), "
+            "and so do the 74 Disney animated movies of our data (58%). "
+            "The classic princesses do pass: Snow White, Cinderella, Sleeping Beauty, The Little Mermaid, "
+            "Beauty and the Beast, Pocahontas, Mulan. The Disney movies that fail are rather stories of boys "
+            "and animals: Pinocchio, Bambi, The Jungle Book, The Lion King, Aladdin. "
+            "Since 2008, 21 of the 23 Disney movies pass.",
+            [chart_genres(genres, ["Animation", "Hand-Drawn Animation", "Computer Animation"], AVERAGE),
+             chart_disney(disney)],
+        ),
+        "Westerns and sport": (
+            "Supported. Westerns are the worst of the main genres: only 25% pass, against 58% for all movies. "
+            "Sport movies are not far behind, with 37%, like war movies. "
+            "Spaghetti westerns are even worse: only 1 of our 21 spaghetti westerns passes. "
+            "These are very male worlds: 22% of westerns and 48% of spaghetti westerns "
+            "don't even have two named women, against 11% of all movies.",
+            [chart_genres(genres, ["Western", "Sport"], AVERAGE), chart_stops(stops_westerns_sport)],
+        ),
+        "Documentaries": (
+            "Supported. Documentaries pass less than the average: 41%, against 58% for all movies. "
+            "But that's because 43% of them don't even have two named women, against 11% of all movies: "
+            "people talk to the camera, and they are often not named. "
+            "Once a documentary has two named women, it passes more than other movies: 72%, against 64%. "
+            "Docudramas, which are acted like fiction, almost always have two named women (93%).",
+            [chart_stops(stops_documentaries), chart_doc_compare(doc_compare)],
+        ),
+        "Countries and languages": (
+            "Supported. Our data is mostly American: 57% of the movies come from the United States "
+            "(73% if we count co-productions), and 77% are in English. "
+            "A country and its language do follow the same trend: France 52% and French 54%, "
+            "Italy 46% and Italian 43%, Japan 61% and Japanese 61%. "
+            "Hong Kong, Italian, Chinese and French movies pass the least; Australian, Irish and Canadian movies pass the most.",
+            [chart_ranking(countries, "country", ["United States"],
+                           "Share of movies passing the test, by country (at least 50 movies)", "United States"),
+             chart_country_language(country_language)],
+        ),
+        "Filming location": (
+            "Supported. The filming location changes nothing: 57% of the movies shot in the United States pass, "
+            "against 56% of the movies shot elsewhere. It's the same for American movies only (57% and 56%).",
+            [chart_location(location)],
+        ),
+        "Production companies": (
+            "Supported. Big studios pass less: 53% of their movies pass, against 60% for the other companies, "
+            "and 61% for the small companies (3 movies or less in our data). "
+            "Warner, MGM and Columbia are the lowest (about 50%); Disney is the only big studio above the average (60%). "
+            "Small companies are well represented: 66% of the 15,105 companies made only one movie of our data.",
+            [chart_ranking(studios, "studio", ["All big studios", "All other companies", "Small companies only"],
+                           "Big studios and smaller companies",
+                           "Groups of companies", "Each big studio")],
+        ),
+        "Budget and box office": (
+            "Supported, especially for the box office. Compared with the movies of the same year, the bigger the "
+            "success, the less the movie passes: 61% for the bottom 25%, 51% for the top 10%. "
+            "For the budget it is less clear: the movies from $50M to $100M pass the least (46%), "
+            "but the biggest budgets (over $100M) are back to 54%.",
+            [chart_money(budget_rates, "Pass rate by budget", "Budget of the movie"),
+             chart_money(box_office, "Pass rate by box office, compared with the movies of the same year",
+                         "Box office rank in its year")],
+        ),
+        "Ratings": (
+            "Supported. The better the IMDb rating, the less the movie passes: 66% of the movies rated under 5 "
+            "pass, against 54% of those rated 7 to 8, and only 46% of those rated 8 or more. "
+            "The link is steady but weak (correlation of -0.08): the rating alone doesn't decide the test.",
+            [chart_money(ratings, "Pass rate by IMDb rating", "IMDb rating (out of 10)")],
+        ),
+        "Popularity (number of votes)": (
+            "Supported. The more votes, the less the movie passes: 62% of the movies with under 1,000 votes pass, "
+            "against 52% from 100,000 votes, and 49% for the most famous ones (500,000 votes or more).",
+            [chart_money(imdb_votes, "Pass rate by number of IMDb votes", "Number of IMDb votes")],
+        ),
+        "Age rating (MPA)": (
+            "Rejected. R-rated movies (under 17 with an adult) pass just like the average: 57%, against 58%. "
+            "The 32 NC-17 movies (18+) even pass the most (66%). "
+            "PG-13 movies pass a bit more than the others (61%): there is no real link between the age rating and the test.",
+            [chart_money(mpa, "Pass rate by age rating (MPA)", "Age rating, from all ages (G) to 18+ (NC-17)")],
+        ),
+                "Women directors and writers": (
+            "Rejected. The first half is true: only 12% of our movies are directed by at least one woman "
+            "(and 30% are written by at least one woman). But the pass rate is not the same at all: "
+            "85% of the movies directed by a woman pass, against 54% of those directed by men only. "
+            "Same thing for the writers: 77% against 50%. The gap is there in every decade since the 1980s.",
+            [chart_crew(crew_rates),
+             chart_decade_lines(crew_decades, CREW_COLORS, "Movies directed by women or by men only, by decade")],
+        ),
+        "Women in the cast": (
+            "Supported, and it is the strongest link we found. With less than 10% of women in the top 10 actors, "
+            "only 13% of the movies pass; with 50% of women or more, 89% pass. "
+            "The pass rate goes up at every step (correlation of 0.47).",
+            [chart_money(cast_women, "Pass rate by share of women in the cast", "Share of women among the top 10 actors")],
+        ),
+        "Actors and actresses": (
+            "Supported, except for Isabelle Huppert. Among the 430 names with 15 movies or more (top 5 billed), "
+            "the movies of actresses pass 73% of the time on average, against 47% for actors. "
+            "Brad Pitt is on the failing side (30% of his 40 movies pass) and Kate Winslet on the passing side (79%). "
+            "But Isabelle Huppert's movies pass a lot: 81% of her 21 movies.",
+            [chart_ranking(actors, "name", ["Brad Pitt", "Kate Winslet", "Isabelle Huppert"],
+                           "Actors and actresses (15 movies or more, top 5 billed)", "Our examples", "The most extreme")],
+        ),
+        "Synopsis and keywords": (
+            "Supported. 79% of the movies whose synopsis says “she” or “her” pass, against 45% of the others. "
+            "When the synopsis only says “she” or “her” (and never “he” or “his”), 89% pass; "
+            "when it only says “he” or “his”, 35% pass. The keywords tell the same story: "
+            "“female friendship” passes 97% of the time, “male friendship” only 26%.",
+            [chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
+             chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
+                           "The keywords that pass the most and the least (80 movies or more)",
+                           "Pass the most", "Pass the least")],
+        ),
+        "Book adaptations": (
+            "Rejected. The 1,221 movies with the keyword “based on novel or book” pass 54% of the time, "
+            "a bit less than the average (58%). Other adaptations pass much more: "
+            "young adult novels (80%), children's books (70%), plays and musicals (67%).",
+            [chart_ranking(adaptations, "keyword", ["based on novel or book"], "Adaptations: based on…",
+                           "Book adaptations", "Other adaptations")],
+        ),
+        "Duration": (
+            "Rejected. A longer movie doesn't pass more: the movies from 80 to 110 minutes pass the most (60%), "
+            "then the longer the movie, the less it passes (51% from 140 minutes). "
+            "Only the very short movies (under 80 minutes, often old silent movies) pass less (48%). "
+            "There is almost no link (correlation of 0.04).",
+            [chart_money(duration, "Pass rate by duration", "Duration of the movie (minutes)")],
+        ),
+    }
+    return evidence
+
+
+EVIDENCE = build_evidence()
 
 # -------------------- STYLE --------------------
 MAROON = "#6B2A33"

@@ -1,0 +1,1 @@
+[{"range":"< 80","rate":47.8,"movies":1068},{"range":"80-90","rate":60.0,"movies":1747},{"range":"90-100","rate":60.1,"movies":2636},{"range":"100-110","rate":60.3,"movies":2156},{"range":"110-120","rate":57.4,"movies":1463},{"range":"120-140","rate":55.0,"movies":1339},{"range":"140+","rate":51.4,"movies":588}]
