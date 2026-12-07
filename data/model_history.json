@@ -155,5 +155,24 @@
       ]
     ],
     "comments": "An SVM using standardized numeric features and encoded categorical features reached 60.3% accuracy."
+  },
+  {
+    "date": "2026-12-08",
+    "name": "Logistic Regression — TF-IDF",
+    "model_type": "Logistic Regression with TF-IDF",
+    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
+    "input_data": "Cast and writer gender counts plus a 10,000-feature TF-IDF vector of each movie synopsis.",
+    "performance": [
+      [
+        "Multiclass Accuracy",
+        64.5
+      ],
+      [
+        "Binary Accuracy",
+        74.3
+      ]
+    ],
+    "comments": "Logistic regression combines numeric gender counts with TF-IDF descriptions for multiclass prediction.",
+    "author": "HJ"
   }
 ]
