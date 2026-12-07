@@ -146,5 +146,27 @@
     },
     "comments": "Engineered cast, text, keyword, genre, director, and writer features yield 64.4% multiclass accuracy.",
     "author": "AV"
+  },
+    {
+    "date": "2026-12-07 12:00",
+    "name": "Ordinal Regression",
+    "model_type": "HistGradientBoostingRegressor",
+    "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
+    "performance": {
+      "multiclass_accuracy": 64.82
+    },
+    "comments": "Predicts a continuous score with a HistGradientBoostingRregressor and optimizes decision thresholds in post-processing to convert outputs into ordered classes.",
+    "author": "JW"
+  },
+  {
+    "date": "2026-12-07 16:00",
+    "name": "Ordinal Cascade Classifier",
+    "model_type": "Ordinal Cascade Classifier (HistGradientBoostingClassifier)",
+    "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
+    "performance": {
+      "multiclass_accuracy": 66.68
+    },
+    "comments": "Applies (Frank & Hall, 2001) ordinal classification using 3 sequential binary classifiers (HistGradientBoostingClassifier) to estimate P(y > k) and derive class probabilities.",
+    "author": "JW"
   }
 ]
