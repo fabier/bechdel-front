@@ -174,5 +174,19 @@
     ],
     "comments": "Logistic regression combines numeric gender counts with TF-IDF descriptions for multiclass prediction.",
     "author": "HJ"
+  },
+  {
+    "date": "2026-12-08",
+    "name": "MLP Classifier — Hugging Face embeddings",
+    "model_type": "MLP Classifier (sentence-transformers/all-MiniLM-L6-v2)",
+    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
+    "input_data": "Synopsis embeddings from MiniLM with 384 dimensions plus five numeric cast and writer features.",
+    "performance": [
+      [
+        "Multiclass Accuracy",
+        63.7
+      ]
+    ],
+    "comments": "A two-layer MLP (128, 64) uses text embeddings and numeric features; binary accuracy was not tested."
   }
 ]
