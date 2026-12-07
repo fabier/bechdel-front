@@ -109,7 +109,7 @@ def show_result(score, predicted=False):
             st.warning("Prediction unavailable.")
         else:
             st.info("This film has no recorded Bechdel score in our catalog.")
-            st.link_button("Evaluate this film", "https://bechdeltest.com/")
+            st.link_button("Evaluate this film", "https://bechdeltest.com/add/")
     elif score == 3:
         st.success("3/3 — Predicted pass." if predicted else "3/3 — Passed the Bechdel test.")
     else:
