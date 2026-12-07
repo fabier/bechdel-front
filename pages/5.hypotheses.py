@@ -178,6 +178,15 @@ themes = [
                 "Actors and actresses often choose the same kind of roles throughout their career.",
                 "For each name, we compute the pass rate of the movies where they are among the top 5 billed.",
             ),
+            (
+                "Directors",
+                "Some directors almost always make movies that pass the test, and others almost never.",
+                "A director often tells the same kind of stories, with the same kind of characters, "
+                "throughout their career.",
+                "For each director with 5 movies or more, we compute the pass rate, "
+                "then show the 10 whose movies pass the most and the 10 whose movies pass the least "
+                "(one button for men, one for women).",
+            ),
         ],
     ),
     (
@@ -234,6 +243,7 @@ ANSWERS = {
     "Women directors and writers": "rejected",
     "Women in the cast": "supported",
     "Actors and actresses": "supported",
+    "Directors": "supported",
     "Synopsis and keywords": "supported",
     "Book adaptations": "rejected",
     "Duration": "rejected",
@@ -830,6 +840,8 @@ def chart_money(table, title, xtitle):
     )
     return fig
 
+# Used for 5.1 (directors and writers).
+# Two groups of bars (directors, writers). Red = at least one woman, pink = only men.
 def chart_crew(crew_rates):
     fig = go.Figure()
     for who, color in [("At least one woman", RED), ("Only men", PINK)]:
@@ -864,6 +876,8 @@ def chart_crew(crew_rates):
     )
     return fig
 
+
+# One line per group, for each decade. "colors" = {group: color}.
 def chart_decade_lines(table, colors, title):
     fig = go.Figure()
     for group, color in colors.items():
@@ -898,6 +912,113 @@ def chart_decade_lines(table, colors, title):
 
 
 CREW_COLORS = {"Directed by a woman": RED, "Directed by men only": PINK}
+
+
+def directors_frame(table, group_name):
+    """The data of the chart for one group (men or women): 5 traces, always in the same order."""
+    # From the bottom to the top: by pass rate, then by number of movies.
+    # So when 2 directors have the same rate, the one with the most movies is higher.
+    table = table.sort_values(["rate", "movies"])
+    places = list(range(1, len(table) + 1))
+    group_average = table["group_average"].iloc[0]
+    colors = [RED if side == "best" else PINK for side in table["side"]]
+    return [
+        # 0. Light bars up to 100%, with the hover box
+        go.Bar(x=[100] * len(table), y=places, orientation="h", marker_color=LIGHT,
+               customdata=table[["name", "rate", "movies"]],
+               hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]:.0f}% pass the test"
+                             "<br>%{customdata[2]} movies<extra></extra>",
+               showlegend=False),
+        # 1. The pass rate of each director
+        go.Bar(x=table["rate"], y=places, orientation="h", marker_color=colors,
+               text=[f"{rate:.0f}%" for rate in table["rate"]], textposition="outside",
+               cliponaxis=False, hoverinfo="skip", showlegend=False),
+        # 2. The names, written at x = 0 towards the left, so in the left margin (fixed width).
+        # The spaces after each name leave a small gap before the bar.
+        go.Scatter(x=[0] * len(table), y=places, mode="text", text=[f"{name}   " for name in table["name"]],
+                   textposition="middle left", cliponaxis=False, hoverinfo="skip", showlegend=False),
+        # 3. The average of the group (black dotted line), with its value on top
+        go.Scatter(x=[group_average, group_average], y=[0.5, len(table) + 0.5], mode="lines+text",
+                   text=["", f"{group_name}: {group_average:.0f}%"], textposition="top center",
+                   line=dict(color=TEXT, dash="dot", width=2), name="Average of the group",
+                   cliponaxis=False, hoverinfo="skip"),
+        # 4. The average of all movies (grey dashed line)
+        go.Scatter(x=[AVERAGE, AVERAGE], y=[0.5, len(table) + 0.5], mode="lines",
+                   line=dict(color=GREY, dash="dash"), name=f"All movies: {AVERAGE:.0f}%",
+                   hoverinfo="skip"),
+    ]
+
+
+def chart_directors(men_ranking, women_ranking):
+    groups = {"Men directors": directors_frame(men_ranking, "All men directors"),
+              "Women directors": directors_frame(women_ranking, "All women directors")}
+    rows = max(len(men_ranking), len(women_ranking))
+
+    # The chart starts with the men; each button plays the animation to its group
+    fig = go.Figure(data=groups["Men directors"],
+                    frames=[go.Frame(name=name, data=data) for name, data in reversed(groups.items())])
+    # Squares of color in the legend (the bars have no legend of their own)
+    for name, color in [("The 10 whose movies pass the most", RED), ("The 10 whose movies pass the least", PINK)]:
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
+                                 marker=dict(size=12, symbol="square", color=color)))
+
+    animation = {"frame": {"duration": 900, "redraw": False},
+                 "transition": {"duration": 900, "easing": "cubic-in-out"},
+                 "mode": "immediate"}
+    fig.update_layout(
+        title=dict(text="Directors with 5 movies or more: how often their movies pass the test", y=0.98),
+        updatemenus=[dict(
+            type="buttons",
+            direction="right",
+            x=0, y=1.19, xanchor="left", yanchor="bottom",
+            showactive=True,
+            bgcolor="white",
+            bordercolor=GREY,
+            font=dict(family="Courier New", color=TEXT),
+            buttons=[dict(label=name, method="animate", args=[[name], animation]) for name in groups],
+        )],
+        xaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8",
+                   zeroline=False),
+        yaxis=dict(range=[0.5, rows + 1.2], visible=False),
+        barmode="overlay",
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        showlegend=True,
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
+        height=max(450, 32 * rows + 220),
+        margin=dict(t=200, l=210, r=60),     # l = room for the names (always 210 pixels), r = room for "100%"
+    )
+    return fig
+
+
+
+from PIL import Image
+
+
+def chart_word_cloud(folder="images"):
+    """folder = where the 2 images are (in the page: "images", in the notebook: "../../bechdel-front/images")."""
+    fig = go.Figure()
+    for x, file, title, color in [(0, "wordcloud_pass.png", "Keywords of movies that pass the test most", RED),
+                                  (1.05, "wordcloud_fail.png", "Keywords of movies that fail the test most", TEXT)]:
+        fig.add_layout_image(source=Image.open(f"{folder}/{file}"), x=x, y=1, sizex=1, sizey=2 / 3,
+                             xref="x", yref="y", xanchor="left", yanchor="top", layer="below")
+        fig.add_annotation(text=f"<b>{title}</b>", x=x + 0.5, y=1.02, xref="x", yref="y", yanchor="bottom",
+                           showarrow=False, font=dict(size=14, color=color, family="Courier New"))
+    fig.update_layout(
+        title=dict(text="Keywords: the bigger the word, the further from the average", y=0.98),
+        xaxis=dict(range=[0, 2.05], visible=False, fixedrange=True),
+        yaxis=dict(range=[0.32, 1.08], visible=False, scaleanchor="x", fixedrange=True),   # scaleanchor: the images keep their shape
+        plot_bgcolor=PAPER,
+        paper_bgcolor=PAPER,
+        font=dict(family="Courier New", color=TEXT),
+        height=450,
+        margin=dict(t=50, l=10, r=10, b=10),
+    )
+    return fig
+
+
 
 @st.cache_data
 def load_pass_rate_per_year():
@@ -996,6 +1117,8 @@ synopsis_rates = load_table("synopsis.json")
 top_keywords = load_table("keywords.json")
 adaptations = load_table("adaptations.json")
 duration = load_table("duration.json")
+men_ranking = load_table("men_directors.json")
+women_ranking = load_table("women_directors.json")
 
 
 # -------------------- EVIDENCE --------------------
@@ -1128,7 +1251,7 @@ def build_evidence():
             "PG-13 movies pass a bit more than the others (61%): there is no real link between the age rating and the test.",
             [chart_money(mpa, "Pass rate by age rating (MPA)", "Age rating, from all ages (G) to 18+ (NC-17)")],
         ),
-                "Women directors and writers": (
+        "Women directors and writers": (
             "Rejected. The first half is true: only 12% of our movies are directed by at least one woman "
             "(and 30% are written by at least one woman). But the pass rate is not the same at all: "
             "85% of the movies directed by a woman pass, against 54% of those directed by men only. "
@@ -1150,15 +1273,24 @@ def build_evidence():
             [chart_ranking(actors, "name", ["Brad Pitt", "Kate Winslet", "Isabelle Huppert"],
                            "Actors and actresses (15 movies or more, top 5 billed)", "Our examples", "The most extreme")],
         ),
+         "Directors": (
+            "Supported. Among the 497 men directors with 5 movies or more, 23 always pass the test "
+            "(James Cameron, Robert Altman, Yorgos Lanthimos…) and 23 never pass "
+            "(Michael Mann, Sylvester Stallone, and pioneers of the 1890s like Louis Lumière). "
+            "Women directors are rarer: only 27 have 5 movies or more, and none has 10. "
+            "They are almost all on the passing side (84% on average): only Kathryn Bigelow is under the average (29%).",
+            [chart_directors(men_ranking, women_ranking)],
+        ),
         "Synopsis and keywords": (
             "Supported. 79% of the movies whose synopsis says “she” or “her” pass, against 45% of the others. "
             "When the synopsis only says “she” or “her” (and never “he” or “his”), 89% pass; "
             "when it only says “he” or “his”, 35% pass. The keywords tell the same story: "
             "“female friendship” passes 97% of the time, “male friendship” only 26%.",
-            [chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
+                        [chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
              chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
                            "The keywords that pass the most and the least (80 movies or more)",
-                           "Pass the most", "Pass the least")],
+                           "Pass the most", "Pass the least"),
+             chart_word_cloud()],
         ),
         "Book adaptations": (
             "Rejected. The 1,221 movies with the keyword “based on novel or book” pass 54% of the time, "
