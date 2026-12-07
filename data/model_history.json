@@ -141,5 +141,19 @@
     ],
     "comments": "A two-stage model predicts success or failure, then assigns levels 0–2 for failed cases.",
     "author": "AV"
+  },
+  {
+    "date": "2026-12-07",
+    "name": "SVM",
+    "model_type": "Support Vector Machine (SVM)",
+    "output_type": "Multiclass (0–3 Bechdel rating)",
+    "input_data": "Scaled numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
+    "performance": [
+      [
+        "Multiclass Accuracy",
+        60.3
+      ]
+    ],
+    "comments": "An SVM using standardized numeric features and encoded categorical features reached 60.3% accuracy."
   }
 ]
