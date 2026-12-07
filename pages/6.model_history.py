@@ -82,9 +82,9 @@ for first_index in range(0, len(MODEL_HISTORY), 3):
                 st.caption(f"{model['model_type']} · {model['date']}  \n{model['output_type']}")
 
                 details = [f"**Input data:**", greyed_out_text(f"{model['input_data']}")]
-                if additional_metrics:
-                    other_performance = " · ".join(f"{label}: **{value}**" for label, value in additional_metrics)
-                    details.append(f"**Other metrics:** {other_performance}")
+                # if additional_metrics:
+                #     other_performance = " · ".join(f"{label}: **{value}**" for label, value in additional_metrics)
+                #     details.append(f"**Other metrics:** {other_performance}")
                 details.append(f"**Comments:**")
                 details.append(greyed_out_text(model["comments"]))
                 # details.append(f"**Author:** {greyed_out_text(model.get('author', 'Not specified'))}")
