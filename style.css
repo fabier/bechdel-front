@@ -56,3 +56,93 @@ h3#another-topic {
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
     color: #FAF8F5 !important;
 }
+
+/* Model history radio selector rendered as buttons */
+div[data-testid="stRadio"] {
+  width: 100%;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] label {
+  border: 1px solid #A3223D;
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  background: #FAF8F5;
+  color: #A3223D;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] label>div:first-child {
+  display: none;
+}
+
+div[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
+  background: #A3223D;
+  color: #FAF8F5;
+}
+
+/* Model history cards */
+.model-history-muted {
+    color: #777;
+    font-size: 0.9em;
+}
+
+.model-history-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.model-history-number {
+    display: inline-flex;
+    flex: 0 0 1.8rem;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: #A3223D;
+    color: #FAF8F5;
+    font-weight: 700;
+}
+
+.model-history-name {
+    font-family: "Courier New", monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.model-history-accuracy-wrap {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.model-history-accuracy {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid #A3223D;
+    border-radius: 999px;
+    background: #F4EDDF;
+    color: #A3223D;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.model-history-accuracy-label {
+    font-family: "Courier New", monospace;
+    font-size: 0.52rem;
+    text-transform: uppercase;
+}
