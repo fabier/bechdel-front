@@ -1,0 +1,1 @@
+[{"range":"< 1K","rate":62.3,"movies":995},{"range":"1K-10K","rate":61.1,"movies":2905},{"range":"10K-100K","rate":57.5,"movies":4486},{"range":"100K-500K","rate":52.2,"movies":2202},{"range":"500K+","rate":48.9,"movies":397}]
