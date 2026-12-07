@@ -5,12 +5,9 @@
     "model_type": "Logistic Regression",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Cleaned movie release year only; used to predict the 0–3 Bechdel rating.",
-    "performance": [
-      [
-        "Accuracy",
-        56.85
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 56.85
+    },
     "comments": "Simple baseline using cross-validation. It always predicts the most common Bechdel rating (0).",
     "author": "JW"
   },
@@ -20,12 +17,9 @@
     "model_type": "Logistic Regression",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Year and numeric movie, rating, vote, cast, and crew-gender features.",
-    "performance": [
-      [
-        "Accuracy",
-        65.60
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 65.60
+    },
     "comments": "Cross-validation shows a strong improvement over the year-only baseline by using richer numeric features.",
     "author": "PF"
   },
@@ -35,12 +29,9 @@
     "model_type": "Random Forest",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Structured movie, rating, vote, cast, and crew features, plus engineered cast counts and gender ratios.",
-    "performance": [
-      [
-        "Accuracy",
-        59.95
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 59.95
+    },
     "comments": "Cross-validation underperforms the previous model, likely because categorical features generalize poorly.",
     "author": "PF"
   },
@@ -50,12 +41,9 @@
     "model_type": "Logistic Regression with PCA",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
-    "performance": [
-      [
-        "Accuracy",
-        52.5
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 52.5
+    },
     "comments": "PCA retained components explaining 85% of variance, with 52.5% multiclass accuracy.",
     "author": "JW"
   },
@@ -65,16 +53,10 @@
     "model_type": "XGBoost Classifier",
     "output_type": "Multiclass and binary classification",
     "input_data": "Numeric cast, crew, rating, budget, and duration features; categorical genres 2 and 3.",
-    "performance": [
-      [
-        "Multiclass Accuracy",
-        62
-      ],
-      [
-        "Binary Accuracy",
-        74
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 62,
+      "binary_accuracy": 74
+    },
     "comments": "Cross-validation achieved 62% multiclass accuracy and 74% binary accuracy.",
     "author": "AF"
   },
@@ -84,12 +66,9 @@
     "model_type": "Deep Learning (Dense neural network)",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
-    "performance": [
-      [
-        "Accuracy",
-        64.48
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 64.48
+    },
     "comments": "A dense neural network with ReLU layers, dropout, softmax output, Adam optimizer, and sparse categorical loss.",
     "author": "JW"
   },
@@ -99,12 +78,9 @@
     "model_type": "Multinomial Naive Bayes (CountVectorizer)",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Combined movie title and description, vectorized with CountVectorizer.",
-    "performance": [
-      [
-        "Accuracy",
-        59.17
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 59.17
+    },
     "comments": "Uses concatenated title and description as text features for multiclass classification.",
     "author": "JW"
   },
@@ -114,12 +90,9 @@
     "model_type": "Multinomial Naive Bayes (TfidfVectorizer)",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Combined movie title and description, vectorized with TfidfVectorizer.",
-    "performance": [
-      [
-        "Accuracy",
-        59.18
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 59.18
+    },
     "comments": "Uses concatenated title and description as TF-IDF text features for classification.",
     "author": "JW"
   },
@@ -129,16 +102,10 @@
     "model_type": "Two-Step Random Forest",
     "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
-    "performance": [
-      [
-        "Multiclass Accuracy",
-        62.0
-      ],
-      [
-        "Binary Accuracy",
-        74.2
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 62.0,
+      "binary_accuracy": 74.2
+    },
     "comments": "A two-stage model predicts success or failure, then assigns levels 0–2 for failed cases.",
     "author": "AV"
   },
@@ -148,12 +115,9 @@
     "model_type": "Support Vector Machine (SVM)",
     "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Scaled numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
-    "performance": [
-      [
-        "Multiclass Accuracy",
-        60.3
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 60.3
+    },
     "comments": "An SVM using standardized numeric features and encoded categorical features reached 60.3% accuracy.",
     "author": "AV"
   },
@@ -163,16 +127,10 @@
     "model_type": "Logistic Regression with TF-IDF",
     "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Cast and writer gender counts plus a 10,000-feature TF-IDF vector of each movie synopsis.",
-    "performance": [
-      [
-        "Multiclass Accuracy",
-        64.5
-      ],
-      [
-        "Binary Accuracy",
-        74.3
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 64.5,
+      "binary_accuracy": 74.3
+    },
     "comments": "Logistic regression combines numeric gender counts with TF-IDF descriptions for multiclass prediction.",
     "author": "HJ"
   },
@@ -182,14 +140,11 @@
     "model_type": "MLP Classifier (sentence-transformers/all-MiniLM-L6-v2)",
     "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Synopsis embeddings from MiniLM with 384 dimensions plus five numeric cast and writer features.",
-    "performance": [
-      [
-        "Multiclass Accuracy",
-        63.7
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 63.7
+    },
     "comments": "A two-layer MLP (128, 64) uses text embeddings and numeric features; binary accuracy was not tested.",
-    "author": "AV"
+    "author": "HJ"
   },
   {
     "date": "2026-12-04 20:14",
@@ -197,16 +152,10 @@
     "model_type": "Two-Step Random Forest",
     "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Movie metadata, encoded language and maturity ratings, engineered cast gender features, text and keyword indicators, genre flags, and director-writer success rates.",
-    "performance": [
-      [
-        "Multiclass Accuracy",
-        64.4
-      ],
-      [
-        "Binary Accuracy",
-        76.6
-      ]
-    ],
+    "performance": {
+      "multiclass_accuracy": 64.4,
+      "binary_accuracy": 76.6
+    },
     "comments": "Engineered cast, text, keyword, genre, director, and writer features yield 64.4% multiclass accuracy.",
     "author": "AV"
   }
