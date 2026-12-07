@@ -16,7 +16,8 @@
     "model_type": "Logistic Regression",
     "input_data": "Year and numeric movie, rating, vote, cast, and crew-gender features.",
     "performance": {
-      "multiclass_accuracy": 65.60
+      "binary_accuracy": 72.14,
+      "multiclass_accuracy": 59.92
     },
     "comments": "Cross-validation shows a strong improvement over the year-only baseline by using richer numeric features.",
     "author": "PF"
