@@ -8,7 +8,7 @@ import streamlit as st
 
 def greyed_out_text(text: str) -> str:
     """Return text wrapped in a span with greyed-out styling."""
-    return f'<span style="color:#777;font-size:0.9em">{escape(text)}</span>'
+    return f'<span class="model-history-muted">{escape(text)}</span>'
 
 
 def normalize_performance(performance):
@@ -72,14 +72,11 @@ for first_index in range(0, len(FILTERED_MODELS), 3):
                 with title_column:
                     st.markdown(
                         dedent(f"""\
-                        <div style="display:flex;align-items:center;gap:0.45rem;">
-                            <span style="display:inline-flex;align-items:center;justify-content:center;
-                                flex:0 0 1.8rem;width:1.8rem;height:1.8rem;border-radius:50%;
-                                background:#A3223D;color:#FAF8F5;font-weight:700;">
+                        <div class="model-history-title">
+                            <span class="model-history-number">
                                 {model_number:02d}
                             </span>
-                            <span style="font-family:'Courier New',monospace;font-size:1rem;
-                                font-weight:700;line-height:1.2;">
+                            <span class="model-history-name">
                                 {escape(model['name'])}
                             </span>
                         </div>
@@ -89,13 +86,9 @@ for first_index in range(0, len(FILTERED_MODELS), 3):
                 with accuracy_column:
                     st.markdown(
                         dedent(f"""\
-                        <div style="display:flex;justify-content:flex-end;">
-                            <div style="display:inline-flex;flex-direction:column;align-items:center;
-                                justify-content:center;max-width:100%;padding:0.25rem 0.4rem;
-                                border:1px solid #A3223D;border-radius:999px;background:#F4EDDF;
-                                color:#A3223D;text-align:center;line-height:1.15;">
-                                <span style="font-family:'Courier New',monospace;font-size:0.52rem;
-                                    text-transform:uppercase;">
+                        <div class="model-history-accuracy-wrap">
+                            <div class="model-history-accuracy">
+                                <span class="model-history-accuracy-label">
                                     {escape(accuracy_label)}
                                 </span>
                                 <strong>{accuracy_value:.1f}%</strong>
