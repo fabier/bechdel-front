@@ -58,5 +58,24 @@
     ],
     "comments": "PCA retained components explaining 85% of variance, with 52.5% multiclass accuracy.",
     "author": "JW"
+  },
+  {
+    "date": "2026-12-04 16:32",
+    "name": "Xgboost classifier simple",
+    "model_type": "XGBoost Classifier",
+    "output_type": "Multiclass and binary classification",
+    "input_data": "Numeric cast, crew, rating, budget, and duration features; categorical genres 2 and 3.",
+    "performance": [
+      [
+        "Multiclass Accuracy",
+        62
+      ],
+      [
+        "Binary Accuracy",
+        74
+      ]
+    ],
+    "comments": "Cross-validation achieved 62% multiclass accuracy and 74% binary accuracy.",
+    "author": "AF"
   }
 ]
