@@ -87,5 +87,5 @@ for first_index in range(0, len(MODEL_HISTORY), 3):
                     details.append(f"**Other metrics:** {other_performance}")
                 details.append(f"**Comments:**")
                 details.append(greyed_out_text(model["comments"]))
-                details.append(f"**Author:** {greyed_out_text(model.get('author', 'Not specified'))}")
+                # details.append(f"**Author:** {greyed_out_text(model.get('author', 'Not specified'))}")
                 st.markdown("  \n".join(details), unsafe_allow_html=True)
