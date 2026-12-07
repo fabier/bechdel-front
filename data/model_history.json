@@ -122,5 +122,24 @@
     ],
     "comments": "Uses concatenated title and description as TF-IDF text features for classification.",
     "author": "JW"
+  },
+  {
+    "date": "2026-12-06",
+    "name": "Two-Step Random Forest",
+    "model_type": "Two-Step Random Forest",
+    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
+    "input_data": "Numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
+    "performance": [
+      [
+        "Multiclass Accuracy",
+        62.0
+      ],
+      [
+        "Binary Accuracy",
+        74.2
+      ]
+    ],
+    "comments": "A two-stage model predicts success or failure, then assigns levels 0–2 for failed cases.",
+    "author": "AV"
   }
 ]
