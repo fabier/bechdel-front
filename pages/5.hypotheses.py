@@ -10,21 +10,21 @@ themes = [
         "Time",
         [
             (
-                "Pass rate over the years",
-                "The share of movies passing the test goes up over the years.",
-                "Women are more and more present in front of and behind the camera, "
-                "and their representation is more and more discussed.",
+                "Pass rate over time",
+                "The proportion of films passing the test increases over time.",
+                "Women are increasingly present in front of and behind the camera, "
+                "and their representation on screen is receiving greater attention.",
                 "We compute the pass rate for each decade.",
             ),
             (
                 "Big events (WWII, Hays Code, Netflix, #MeToo)",
                 "Some big events create peaks in the pass rate.",
-                "World War II: men are at the front, so movies talk more about the women who stayed home. "
+                "World War II: men are at the front, so films portray more women who stayed home. "
                 "End of the Hays Code (1968): more freedom in the scripts. "
                 "Netflix: new producers, maybe more open to diversity. "
-                "#MeToo (2017): a strong awakening in the movie industry.",
-                "We compare the pass rate before, during and after each period, "
-                "and Netflix movies with other recent movies.",
+                "#MeToo (2017): a strong awakening in the film industry.",
+                "We examine how pass rates vary before, during and after each period. "
+                "We also compare Netflix films with other recent films.",
             ),
             (
                 "Remakes vs originals",
@@ -40,44 +40,45 @@ themes = [
         [
             (
                 "History, war, biopics",
-                "History movies, war movies and biopics don't pass the test much.",
-                "They often tell the life of kings, generals, soldiers or great men.",
-                "We compute the pass rate of each genre and compare it with the average.",
+                "Historical films, war films and biopics don't pass the test very often.",
+                "They are usually about the lives of kings, generals, soldiers or male historical figures.",
+                "We calculate the pass rate of each genre and compare it with the average.",
             ),
             (
                 "Action, adventure, thriller, crime",
-                "Action, adventure, thriller and crime movies don't pass the test much "
-                "(70 to 80% of action movies fail).",
-                "The heroes are mostly men. These movies are easily seen as “movies for men”.",
-                "We compute the pass rate of each genre, and for crime movies, "
-                "we look at which criterion they stop at.",
+                "Action, adventure, thriller and crime films don't pass the test very often "
+                "(70 to 80% of action films fail).",
+                "The heroes are mostly men. These films are easily seen as “masculine”.",
+                "We calculate the pass rate of each genre. For crime films, "
+                "we also examine which of the Bechdel Test criteria "
+                "they most frequently fail to meet.",
             ),
             (
                 "Romcoms and drama",
-                "Romantic comedies had bad results in the past and are better since the 2000s. "
-                "Drama is one of the genres that passes the most (around 65%).",
+                "Romantic comedies used to perform poorly but have improved since the 2000s. "
+                "Drama is one of the genres that passes the test the most often (around 65%).",
                 "Romcoms have many female characters, but their conversations are often about a man. "
                 "Dramas leave more room for the relationships between characters.",
-                "We compute the pass rate of romcoms for each decade, look at which criterion they fail, "
-                "and compute the pass rate of dramas.",
+                "We calculate the pass rate of romcoms for each decade, look at which criterion they fail, "
+                "and calculate the pass rate of dramas.",
             ),
             (
                 "Horror, sci-fi, fantasy",
-                "Horror movies don't pass the test much. "
-                "Sci-fi and fantasy movies pass quite well, especially the recent ones.",
-                "In horror, there is little conversation: the characters run, hide and scream more than they talk. "
-                "Recent sci-fi and fantasy movies put more heroines forward.",
-                "We look at where horror movies stop in the test, "
-                "and compute the pass rate of sci-fi and fantasy over time.",
+                "Horror films don't pass the test very often. "
+                "Sci-fi and fantasy films tend to perform well on the test, particularly in recent years.",
+                "In horror, dialogue is often limited: characters spend more time running, hiding and screaming than talking."
+                "Recent sci-fi and fantasy films feature more female protagonists.",
+                "We examine which Bechdel Test criteria horror films fail to meet "
+                "and track how pass rates for sci-fi and fantasy films have evolved over time.",
             ),
             (
                 "Animation and Disney",
                 "Animation is an interesting genre to dig into, "
-                "and classic Disney movies probably don't pass the test very well.",
-                "In classic Disney movies, the heroine is often the only important woman among male characters, "
-                "and her story is about the prince.",
-                "We compute the pass rate of animated movies, then of Disney movies, "
-                "and compare them with the average.",
+                "as classic Disney films are likely to have low pass rates.",
+                "In classic Disney movies, the heroine is often surrounded by male characters, "
+                "and her storyline tends to revolve around the prince.",
+                "We calculate the pass rates for animated films in general and Disney films in particular, "
+                "then compare both with the overall average.",
             ),
             (
                 "Westerns and sport",
@@ -87,11 +88,12 @@ themes = [
             ),
             (
                 "Documentaries",
-                "Documentaries are a special case.",
-                "The test was made for fiction. A documentary doesn't always have named characters "
-                "talking to each other: most of the time, people talk to the camera (interviews).",
-                "We compute their pass rate and the share of documentaries "
-                "with at least two named women (criterion 1).",
+                "Documentaries pose a unique challenge for the Bechdel Test.",
+                "The Bechdel Test was originally designed for fictional narratives. "
+                "Documentaries do not always feature named individuals interacting with one another, "
+                "as they often rely on interviews and direct-to-camera accounts.",
+                "We calculate the pass rate for documentaries and the proportion that meet "
+                "the first criterion: featuring at least two named women.",
             ),
         ],
     ),
@@ -100,11 +102,11 @@ themes = [
         [
             (
                 "Countries and languages",
-                "Our data is mostly American, and the spoken language follows the same trends as the country.",
-                "The bechdeltest.com website is mostly used by English speakers. "
-                "A country and its language share the same movie culture.",
-                "We compute the share of American movies, then the pass rate by country and by language "
-                "(keeping only those with enough movies).",
+                "Our dataset consists predominantly of US films, and we expect similar patterns in pass rates by country of origin and original language.",
+                "The bechdeltest.com website is likely to attract a predominantly English-speaking audience. "
+                "We also expect pass rates to reflect the cultural context in which films are produced.",
+                "We calculate the proportion of US films in our dataset, then compare pass rates by country and original language, "
+                "excluding categories with too few films to draw meaningful conclusions.",
             ),
             (
                 "Filming location",
@@ -116,16 +118,17 @@ themes = [
             (
                 "Production companies",
                 "The size of the production company changes the result of the test.",
-                "Big studios bet on “safe” movies for a wide audience, often with a male hero. "
-                "Small companies take more risks and tell other stories.",
-                "We compare the pass rate of big studios (Warner, Universal, Disney…) with other companies.",
+                "Major studios bet on “safe” films for a wide audience, often with a male hero. "
+                "Small production companies take more risks and tell other stories.",
+                "We compare the pass rate of major studios (Warner, Universal, Disney…) with those of smaller production companies.",
             ),
             (
                 "Budget and box office",
-                "Big budget movies and box office hits pass the test less.",
-                "Blockbusters are often action or superhero movies, with a male hero.",
-                "We compute the pass rate by budget range. For the box office, we compare each movie "
-                "with the movies released the same year, so inflation doesn't get in the way.",
+                "Big-budget films and box office hits are less likely to pass the test.",
+                "Blockbusters are often action or superhero films featuring male protagonists.",
+                "We calculate the pass rate by budget range."
+                "To account for inflation, we compare each film's box office performance "
+                "with that of other films released in the same year.",
             ),
         ],
     ),
@@ -134,7 +137,7 @@ themes = [
         [
             (
                 "Ratings",
-                "The higher a movie's rating, the less it passes the test.",
+                "The higher a film's rating, the less it passes the test.",
                 "Many highly rated “great classics” are centered on men.",
                 "We compute the pass rate by IMDb rating range, and the correlation between the rating and the test.",
             ),
@@ -249,7 +252,7 @@ votes = st.session_state["votes"]
 
 # -------------------- CHARTS --------------------
 # Colors of the app (.streamlit/config.toml)
-RED = "#A3223D"         # main color
+RED = "#843449"         # main color
 PINK = "#D4A0AA"        # light red
 LIGHT = "#F2E5E8"       # very light red
 PAPER = "#FAF8F5"       # page background
@@ -728,7 +731,7 @@ def chart_ranking(table, column, highlight, title, highlight_name, others_name="
         hoverlabel=dict(bgcolor="white", font_family="Courier New"),
         showlegend=True,
         legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
-        height=max(400, 32 * len(table) + 150),
+        height=max(700, 32 * len(table) + 150),
         margin=dict(t=110, l=180),          # l = room on the left for the names of the bars
     )
     return fig
@@ -1181,7 +1184,7 @@ def build_evidence():
 EVIDENCE = build_evidence()
 
 # -------------------- STYLE --------------------
-MAROON = "#6B2A33"
+MAROON = "#843449"
 KRAFT = "#C9B48E"
 
 STYLE = """
@@ -1209,7 +1212,7 @@ STYLE = """
     font-size: 4.2rem;
     line-height: 1.05;
     text-transform: uppercase;
-    color: #6B2A33;
+    color: #843449;
 }
 .files-header .subtitle {
     margin-top: 10px;
@@ -1303,7 +1306,7 @@ STYLE = """
     font-size: 2.7rem;
     line-height: 1.1;
     text-transform: uppercase;
-    color: #6B2A33;
+    color: #843449;
 }
 
 /* THE HYPOTHESIS, THE MOTIVE, THE INVESTIGATION, THE EVIDENCE */
@@ -1313,7 +1316,7 @@ STYLE = """
     font-size: 0.95rem;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #6B2A33;
+    color: #843449;
 }
 .case-rule { margin: 24px 0 10px 0; border-top: 1px solid #C9B48E; }
 
@@ -1345,6 +1348,16 @@ STYLE = """
     font-family: "Courier New", monospace;
     font-weight: 700;
     color: #8B7355;
+}
+
+/* Filet vertical des titres de dossiers */
+.case-head > div {
+    border-left: 3px solid #843449;
+    padding-left: 16px;
+}
+
+.case-head {
+    border-bottom: 1px solid #C9B48E;
 }
 </style>
 """
@@ -1420,6 +1433,9 @@ def case_file(title: str, hypothesis: str, why: str, how: str, number: str, them
 # -------------------- PAGE --------------------
 
 st.markdown(STYLE, unsafe_allow_html=True)
+st.image("images/phantom_lady.png", width="stretch")
+st.caption("Phantom Lady (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
+st.space("medium")
 st.markdown(
     '<div class="files-header">'
     '<div class="department">Department of Cinematic Investigations</div>'
