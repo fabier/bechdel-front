@@ -92,5 +92,20 @@
     ],
     "comments": "A dense neural network with ReLU layers, dropout, softmax output, Adam optimizer, and sparse categorical loss.",
     "author": "JW"
+  },
+  {
+    "date": "2026-12-05 10:53",
+    "name": "MultinomialNB with CountVectorizer",
+    "model_type": "Multinomial Naive Bayes (CountVectorizer)",
+    "output_type": "Multiclass (0–3 Bechdel rating)",
+    "input_data": "Combined movie title and description, vectorized with CountVectorizer.",
+    "performance": [
+      [
+        "Accuracy",
+        59.17
+      ]
+    ],
+    "comments": "Uses concatenated title and description as text features for multiclass classification.",
+    "author": "JW"
   }
 ]
