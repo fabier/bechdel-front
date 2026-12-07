@@ -1,0 +1,150 @@
+[
+  {
+    "date": "2026-12-01 14:01",
+    "name": "Year-only baseline",
+    "model_type": "Logistic Regression",
+    "input_data": "Cleaned movie release year only; used to predict the 0–3 Bechdel rating.",
+    "performance": {
+      "multiclass_accuracy": 56.85
+    },
+    "comments": "Simple baseline using cross-validation. It always predicts the most common Bechdel rating (0).",
+    "author": "JW"
+  },
+  {
+    "date": "2026-12-02 16:56",
+    "name": "Scaled numeric features",
+    "model_type": "Logistic Regression",
+    "input_data": "Year and numeric movie, rating, vote, cast, and crew-gender features.",
+    "performance": {
+      "binary_accuracy": 72.14,
+      "multiclass_accuracy": 59.92
+    },
+    "comments": "Cross-validation shows a strong improvement over the year-only baseline by using richer numeric features.",
+    "author": "PF"
+  },
+  {
+    "date": "2026-12-03 17:18",
+    "name": "Numeric and categorical features",
+    "model_type": "Random Forest",
+    "input_data": "Structured movie, rating, vote, cast, and crew features, plus engineered cast counts and gender ratios.",
+    "performance": {
+      "multiclass_accuracy": 59.95
+    },
+    "comments": "Cross-validation underperforms the previous model, likely because categorical features generalize poorly.",
+    "author": "PF"
+  },
+  {
+    "date": "2026-12-04 09:17",
+    "name": "PCA with Logistic Regression",
+    "model_type": "Logistic Regression with PCA",
+    "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
+    "performance": {
+      "multiclass_accuracy": 52.5
+    },
+    "comments": "PCA retained components explaining 85% of variance, with 52.5% multiclass accuracy.",
+    "author": "JW"
+  },
+  {
+    "date": "2026-12-04 10:48",
+    "name": "Xgboost classifier simple",
+    "model_type": "XGBoost Classifier",
+    "input_data": "Numeric cast, crew, rating, budget, and duration features; categorical genres 2 and 3.",
+    "performance": {
+      "multiclass_accuracy": 62,
+      "binary_accuracy": 74
+    },
+    "comments": "Cross-validation achieved 62% multiclass accuracy and 74% binary accuracy.",
+    "author": "AF"
+  },
+  {
+    "date": "2026-12-05 10:52",
+    "name": "Simple Deep Learning (text)",
+    "model_type": "Deep Learning (Dense neural network)",
+    "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
+    "performance": {
+      "multiclass_accuracy": 64.48
+    },
+    "comments": "A dense neural network with ReLU layers, dropout, softmax output, Adam optimizer, and sparse categorical loss.",
+    "author": "JW"
+  },
+  {
+    "date": "2026-12-04 12:31",
+    "name": "MultinomialNB with CountVectorizer",
+    "model_type": "Multinomial Naive Bayes (CountVectorizer)",
+    "input_data": "Combined movie title and description, vectorized with CountVectorizer.",
+    "performance": {
+      "multiclass_accuracy": 59.17
+    },
+    "comments": "Uses concatenated title and description as text features for multiclass classification.",
+    "author": "JW"
+  },
+  {
+    "date": "2026-12-04 13:47",
+    "name": "MultinomialNB with TfidfVectorizer",
+    "model_type": "Multinomial Naive Bayes (TfidfVectorizer)",
+    "input_data": "Combined movie title and description, vectorized with TfidfVectorizer.",
+    "performance": {
+      "multiclass_accuracy": 59.18
+    },
+    "comments": "Uses concatenated title and description as TF-IDF text features for classification.",
+    "author": "JW"
+  },
+  {
+    "date": "2026-12-04 15:03",
+    "name": "Two-Step Random Forest",
+    "model_type": "Two-Step Random Forest",
+    "input_data": "Numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
+    "performance": {
+      "multiclass_accuracy": 62.0,
+      "binary_accuracy": 74.2
+    },
+    "comments": "A two-stage model predicts success or failure, then assigns levels 0–2 for failed cases.",
+    "author": "AV"
+  },
+  {
+    "date": "2026-12-04 16:22",
+    "name": "SVM",
+    "model_type": "Support Vector Machine (SVM)",
+    "input_data": "Scaled numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
+    "performance": {
+      "multiclass_accuracy": 60.3
+    },
+    "comments": "An SVM using standardized numeric features and encoded categorical features reached 60.3% accuracy.",
+    "author": "AV"
+  },
+  {
+    "date": "2026-12-04 17:38",
+    "name": "Logistic Regression — TF-IDF",
+    "model_type": "Logistic Regression with TF-IDF",
+    "input_data": "Cast and writer gender counts plus a 10,000-feature TF-IDF vector of each movie synopsis.",
+    "performance": {
+      "multiclass_accuracy": 64.5,
+      "binary_accuracy": 74.3
+    },
+    "comments": "Logistic regression combines numeric gender counts with TF-IDF descriptions for multiclass prediction.",
+    "author": "HJ"
+  },
+  {
+    "date": "2026-12-04 18:51",
+    "name": "MLP Classifier — Hugging Face embeddings",
+    "model_type": "MLP Classifier (sentence-transformers/all-MiniLM-L6-v2)",
+    "input_data": "Synopsis embeddings from MiniLM with 384 dimensions plus five numeric cast and writer features.",
+    "performance": {
+      "multiclass_accuracy": 63.7
+    },
+    "comments": "A two-layer MLP (128, 64) uses text embeddings and numeric features; binary accuracy was not tested.",
+    "author": "HJ"
+  },
+  {
+    "date": "2026-12-04 20:14",
+    "name": "Two-Step Random Forest + engineered features",
+    "model_type": "Two-Step Random Forest",
+    "input_data": "Movie metadata, encoded language and maturity ratings, engineered cast gender features, text and keyword indicators, genre flags, and director-writer success rates.",
+    "performance": {
+      "multiclass_accuracy": 64.4,
+      "binary_accuracy": 76.6
+    },
+    "comments": "Engineered cast, text, keyword, genre, director, and writer features yield 64.4% multiclass accuracy.",
+    "author": "AV"
+  }
+]
