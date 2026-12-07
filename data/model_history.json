@@ -188,5 +188,23 @@
       ]
     ],
     "comments": "A two-layer MLP (128, 64) uses text embeddings and numeric features; binary accuracy was not tested."
+  },
+  {
+    "date": "2026-12-09",
+    "name": "Two-Step Random Forest + engineered features",
+    "model_type": "Two-Step Random Forest",
+    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
+    "input_data": "Movie metadata, encoded language and maturity ratings, engineered cast gender features, text and keyword indicators, genre flags, and director-writer success rates.",
+    "performance": [
+      [
+        "Multiclass Accuracy",
+        64.4
+      ],
+      [
+        "Binary Accuracy",
+        76.6
+      ]
+    ],
+    "comments": "Engineered cast, text, keyword, genre, director, and writer features yield 64.4% multiclass accuracy."
   }
 ]
