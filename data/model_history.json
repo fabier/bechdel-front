@@ -3,7 +3,6 @@
     "date": "2026-12-01 14:01",
     "name": "Year-only baseline",
     "model_type": "Logistic Regression",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Cleaned movie release year only; used to predict the 0–3 Bechdel rating.",
     "performance": {
       "multiclass_accuracy": 56.85
@@ -15,7 +14,6 @@
     "date": "2026-12-02 16:56",
     "name": "Scaled numeric features",
     "model_type": "Logistic Regression",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Year and numeric movie, rating, vote, cast, and crew-gender features.",
     "performance": {
       "multiclass_accuracy": 65.60
@@ -27,7 +25,6 @@
     "date": "2026-12-03 17:18",
     "name": "Numeric and categorical features",
     "model_type": "Random Forest",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Structured movie, rating, vote, cast, and crew features, plus engineered cast counts and gender ratios.",
     "performance": {
       "multiclass_accuracy": 59.95
@@ -39,7 +36,6 @@
     "date": "2026-12-04 09:17",
     "name": "PCA with Logistic Regression",
     "model_type": "Logistic Regression with PCA",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
     "performance": {
       "multiclass_accuracy": 52.5
@@ -51,7 +47,6 @@
     "date": "2026-12-04 10:48",
     "name": "Xgboost classifier simple",
     "model_type": "XGBoost Classifier",
-    "output_type": "Multiclass and binary classification",
     "input_data": "Numeric cast, crew, rating, budget, and duration features; categorical genres 2 and 3.",
     "performance": {
       "multiclass_accuracy": 62,
@@ -64,7 +59,6 @@
     "date": "2026-12-05 10:52",
     "name": "Simple Deep Learning (text)",
     "model_type": "Deep Learning (Dense neural network)",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Year, genres, origin, productions, global rating, cast gender ratios, and crew gender ratios.",
     "performance": {
       "multiclass_accuracy": 64.48
@@ -76,7 +70,6 @@
     "date": "2026-12-04 12:31",
     "name": "MultinomialNB with CountVectorizer",
     "model_type": "Multinomial Naive Bayes (CountVectorizer)",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Combined movie title and description, vectorized with CountVectorizer.",
     "performance": {
       "multiclass_accuracy": 59.17
@@ -88,7 +81,6 @@
     "date": "2026-12-04 13:47",
     "name": "MultinomialNB with TfidfVectorizer",
     "model_type": "Multinomial Naive Bayes (TfidfVectorizer)",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Combined movie title and description, vectorized with TfidfVectorizer.",
     "performance": {
       "multiclass_accuracy": 59.18
@@ -100,7 +92,6 @@
     "date": "2026-12-04 15:03",
     "name": "Two-Step Random Forest",
     "model_type": "Two-Step Random Forest",
-    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
     "performance": {
       "multiclass_accuracy": 62.0,
@@ -113,7 +104,6 @@
     "date": "2026-12-04 16:22",
     "name": "SVM",
     "model_type": "Support Vector Machine (SVM)",
-    "output_type": "Multiclass (0–3 Bechdel rating)",
     "input_data": "Scaled numeric movie, cast, crew, budget, popularity, rating, and vote features; encoded genre, language, and maturity-rating categories.",
     "performance": {
       "multiclass_accuracy": 60.3
@@ -125,7 +115,6 @@
     "date": "2026-12-04 17:38",
     "name": "Logistic Regression — TF-IDF",
     "model_type": "Logistic Regression with TF-IDF",
-    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Cast and writer gender counts plus a 10,000-feature TF-IDF vector of each movie synopsis.",
     "performance": {
       "multiclass_accuracy": 64.5,
@@ -138,7 +127,6 @@
     "date": "2026-12-04 18:51",
     "name": "MLP Classifier — Hugging Face embeddings",
     "model_type": "MLP Classifier (sentence-transformers/all-MiniLM-L6-v2)",
-    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Synopsis embeddings from MiniLM with 384 dimensions plus five numeric cast and writer features.",
     "performance": {
       "multiclass_accuracy": 63.7
@@ -150,7 +138,6 @@
     "date": "2026-12-04 20:14",
     "name": "Two-Step Random Forest + engineered features",
     "model_type": "Two-Step Random Forest",
-    "output_type": "Multiclass (0–3 Bechdel rating) and binary classification",
     "input_data": "Movie metadata, encoded language and maturity ratings, engineered cast gender features, text and keyword indicators, genre flags, and director-writer success rates.",
     "performance": {
       "multiclass_accuracy": 64.4,
