@@ -89,6 +89,10 @@ accuracy_label = "Accuracy"
 FILTERED_MODELS = [
     model for model in MODEL_HISTORY if isinstance(model["performance"], dict) and accuracy_key in model["performance"]
 ]
+FILTERED_MODELS.sort(
+    key=lambda model: model["performance"][accuracy_key],
+    reverse=True,
+)
 
 for first_index in range(0, len(FILTERED_MODELS), 3):
     card_columns = st.columns(3, gap="small")
