@@ -107,5 +107,20 @@
     ],
     "comments": "Uses concatenated title and description as text features for multiclass classification.",
     "author": "JW"
+  },
+  {
+    "date": "2026-12-05 10:54",
+    "name": "MultinomialNB with TfidfVectorizer",
+    "model_type": "Multinomial Naive Bayes (TfidfVectorizer)",
+    "output_type": "Multiclass (0–3 Bechdel rating)",
+    "input_data": "Combined movie title and description, vectorized with TfidfVectorizer.",
+    "performance": [
+      [
+        "Accuracy",
+        59.18
+      ]
+    ],
+    "comments": "Uses concatenated title and description as TF-IDF text features for classification.",
+    "author": "JW"
   }
 ]
