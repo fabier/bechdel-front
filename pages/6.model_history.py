@@ -1,6 +1,7 @@
 import json
 from html import escape
 from textwrap import dedent
+from datetime import datetime
 
 import streamlit as st
 
@@ -10,12 +11,29 @@ def greyed_out_text(text: str) -> str:
     return f'<span style="color:#777;font-size:0.9em">{escape(text)}</span>'
 
 
+def normalize_performance(performance):
+    """Convert performance data to label/value pairs."""
+    if isinstance(performance, dict):
+        labels = {
+            "multiclass_accuracy": "Multiclass Accuracy",
+            "binary_accuracy": "Binary Accuracy",
+            "accuracy": "Accuracy",
+        }
+        return [(labels.get(key, key.replace("_", " ").title()), value) for key, value in performance.items()]
+    return performance
+
+
 st.set_page_config(page_title="Model History - Bechdel Project", layout="wide")
 
 # read json from data/model_history.json
 
 with open("data/model_history.json", "r") as f:
     MODEL_HISTORY = json.load(f)
+
+MODEL_HISTORY = sorted(
+    MODEL_HISTORY,
+    key=lambda model: datetime.fromisoformat(model["date"]),
+)
 
 st.title("📚 Model History")
 st.caption("DATA SCIENCE / MODEL DEVELOPMENT")
@@ -24,24 +42,61 @@ st.write(
     "to models using richer movie and cast data."
 )
 
-for first_index in range(0, len(MODEL_HISTORY), 3):
+# st.markdown(
+#     dedent("""\
+#     <style>
+#     div[data-testid="stRadio"] {
+#         width: 100%;
+#     }
+#     div[data-testid="stRadio"] div[role="radiogroup"] {
+#         display: flex;
+#         justify-content: center;
+#         gap: 0.5rem;
+#         width: 100%;
+#     }
+#     div[data-testid="stRadio"] div[role="radiogroup"] label {
+#         border: 1px solid #A3223D;
+#         border-radius: 999px;
+#         padding: 0.35rem 1rem;
+#         background: #FAF8F5;
+#         color: #A3223D;
+#         cursor: pointer;
+#         font-family: 'Courier New', monospace;
+#         font-weight: 700;
+#     }
+#     div[data-testid="stRadio"] div[role="radiogroup"] label > div:first-child {
+#         display: none;
+#     }
+#     div[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
+#         background: #A3223D;
+#         color: #FAF8F5;
+#     }
+#     </style>
+#     """),
+#     unsafe_allow_html=True,
+# )
+
+model_type = st.radio(
+    "Model type",
+    options=["Binary (does the bechdel test pass?)", "Multiclass (what is the bechdel test result? 0, 1, 2 or 3)"],
+    index=0,
+    horizontal=True,
+    label_visibility="collapsed",
+)
+
+accuracy_key = "binary_accuracy" if model_type == "Binary (does the bechdel test pass?)" else "multiclass_accuracy"
+accuracy_label = "Accuracy"
+FILTERED_MODELS = [
+    model for model in MODEL_HISTORY if isinstance(model["performance"], dict) and accuracy_key in model["performance"]
+]
+
+for first_index in range(0, len(FILTERED_MODELS), 3):
     card_columns = st.columns(3, gap="small")
-    for offset, (column, model) in enumerate(zip(card_columns, MODEL_HISTORY[first_index : first_index + 3])):
+    for offset, (column, model) in enumerate(zip(card_columns, FILTERED_MODELS[first_index : first_index + 3])):
         with column:
             with st.container(border=True):
                 model_number = first_index + offset + 1
-                accuracy_index = next(
-                    (index for index, (label, _) in enumerate(model["performance"]) if "accuracy" in label.casefold()),
-                    None,
-                )
-                if accuracy_index is None:
-                    accuracy_label, accuracy_value = "Accuracy", "Not recorded"
-                    additional_metrics = model["performance"]
-                else:
-                    accuracy_label, accuracy_value = model["performance"][accuracy_index]
-                    additional_metrics = [
-                        metric for index, metric in enumerate(model["performance"]) if index != accuracy_index
-                    ]
+                accuracy_value = model["performance"][accuracy_key]
 
                 title_column, accuracy_column = st.columns([4, 1.5], gap="small")
                 with title_column:
@@ -82,10 +137,7 @@ for first_index in range(0, len(MODEL_HISTORY), 3):
                 st.caption(f"{model['model_type']} · {model['date']}  \n{model['output_type']}")
 
                 details = [f"**Input data:**", greyed_out_text(f"{model['input_data']}")]
-                # if additional_metrics:
-                #     other_performance = " · ".join(f"{label}: **{value}**" for label, value in additional_metrics)
-                #     details.append(f"**Other metrics:** {other_performance}")
                 details.append(f"**Comments:**")
                 details.append(greyed_out_text(model["comments"]))
-                # details.append(f"**Author:** {greyed_out_text(model.get('author', 'Not specified'))}")
+                details.append(f"**Author:** {greyed_out_text(model.get('author', 'Not specified'))}")
                 st.markdown("  \n".join(details), unsafe_allow_html=True)
