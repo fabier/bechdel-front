@@ -10,28 +10,29 @@ themes = [
         "Time",
         [
             (
-                "Pass rate over the years",
-                "The share of movies passing the test goes up over the years.",
-                "Women are more and more present in front of and behind the camera, "
-                "and their representation is more and more discussed.",
-                "We compute the pass rate for each decade.",
+                "Pass rate over time",
+                "The proportion of films passing the test increases over time.",
+                "Women are increasingly present in front of and behind the camera, "
+                "and their representation on screen is receiving greater attention.",
+                "We calculated the pass rate for each decade.",
             ),
             (
                 "Big events (WWII, Hays Code, Netflix, #MeToo)",
                 "Some big events create peaks in the pass rate.",
-                "World War II: men are at the front, so movies talk more about the women who stayed home. "
+                "World War II: men are at the front, so films portray more women who stayed home. "
                 "End of the Hays Code (1968): more freedom in the scripts. "
                 "Netflix: new producers, maybe more open to diversity. "
-                "#MeToo (2017): a strong awakening in the movie industry.",
-                "We compare the pass rate before, during and after each period, "
-                "and Netflix movies with other recent movies.",
+                "#MeToo (2017): a strong awakening in the film industry.",
+                "We examined how pass rates vary before, during and after each period. "
+                "We also compared Netflix films with other recent films.",
             ),
             (
                 "Remakes vs originals",
-                "Recent remakes pass the test more than the original movies.",
-                "A remake rewrites the story with the eyes of its time, so with more room for female characters.",
-                "We find the titles released in several different years, "
-                "then compare the first version with the latest one.",
+                "Recent remakes have higher pass rates than the original films.",
+                "Remakes often reinterpret the original story to reflect contemporary values, "
+                "potentially giving female characters more prominence.",
+                "We identified films with multiple versions released in different years, "
+                "then compared the earliest version with the most recent one.",
             ),
         ],
     ),
@@ -40,58 +41,61 @@ themes = [
         [
             (
                 "History, war, biopics",
-                "History movies, war movies and biopics don't pass the test much.",
-                "They often tell the life of kings, generals, soldiers or great men.",
-                "We compute the pass rate of each genre and compare it with the average.",
+                "Historical films, war films and biopics don't pass the test very often.",
+                "They are usually about the lives of kings, generals, soldiers or male historical figures.",
+                "We calculated the pass rate of each genre and compare it with the average.",
             ),
             (
                 "Action, adventure, thriller, crime",
-                "Action, adventure, thriller and crime movies don't pass the test much "
-                "(70 to 80% of action movies fail).",
-                "The heroes are mostly men. These movies are easily seen as “movies for men”.",
-                "We compute the pass rate of each genre, and for crime movies, "
-                "we look at which criterion they stop at.",
+                "Action, adventure, thriller and crime films don't pass the test very often "
+                "(70 to 80% of action films fail).",
+                "The heroes are mostly men. These films are easily seen as “masculine”.",
+                "We calculated the pass rate of each genre. For crime films, "
+                "we also examined which of the Bechdel Test criteria "
+                "they most frequently fail to meet.",
             ),
             (
                 "Romcoms and drama",
-                "Romantic comedies had bad results in the past and are better since the 2000s. "
-                "Drama is one of the genres that passes the most (around 65%).",
+                "Romantic comedies used to perform poorly but have improved since the 2000s. "
+                "Drama is one of the genres that passes the test the most often (around 65%).",
                 "Romcoms have many female characters, but their conversations are often about a man. "
                 "Dramas leave more room for the relationships between characters.",
-                "We compute the pass rate of romcoms for each decade, look at which criterion they fail, "
-                "and compute the pass rate of dramas.",
+                "We calculated the pass rate of romcoms for each decade, examined which criterion they most frequently fail to meet, "
+                "and calculated the pass rate of dramas.",
             ),
             (
                 "Horror, sci-fi, fantasy",
-                "Horror movies don't pass the test much. "
-                "Sci-fi and fantasy movies pass quite well, especially the recent ones.",
-                "In horror, there is little conversation: the characters run, hide and scream more than they talk. "
-                "Recent sci-fi and fantasy movies put more heroines forward.",
-                "We look at where horror movies stop in the test, "
-                "and compute the pass rate of sci-fi and fantasy over time.",
+                "Horror films don't pass the test very often. "
+                "Sci-fi and fantasy films tend to perform well on the test, particularly in recent years.",
+                "In horror, dialogue is often limited: characters spend more time running, hiding and screaming than talking. "
+                "Recent sci-fi and fantasy films feature more female protagonists.",
+                "We examined which Bechdel Test criteria horror films fail to meet "
+                "and examined how pass rates for sci-fi and fantasy films have evolved over time.",
             ),
             (
                 "Animation and Disney",
-                "Animation is an interesting genre to dig into, "
-                "and classic Disney movies probably don't pass the test very well.",
-                "In classic Disney movies, the heroine is often the only important woman among male characters, "
-                "and her story is about the prince.",
-                "We compute the pass rate of animated movies, then of Disney movies, "
-                "and compare them with the average.",
+                "Animation is a particularly interesting genre to explore, "
+                "as classic Disney films are likely to have low pass rates.",
+                "In classic Disney films, the heroine is often surrounded by male characters, "
+                "and her storyline tends to revolve around the prince.",
+                "We calculated the pass rates for animated films in general and Disney films in particular, "
+                "then compared both with the overall average.",
             ),
             (
-                "Westerns and sport",
-                "Westerns (and spaghetti westerns) and sport movies are among the worst genres.",
-                "These are very male worlds: cowboys, teams of men, stories of fathers and sons.",
-                "We compute the pass rate of each genre and compare it with the average.",
+                "Westerns and sports",
+                "Westerns (and spaghetti westerns) and sports films are among the genres with the lowest pass rates. ",
+                "These genres often depict male-dominant environments, "
+                "with cowboys, men's sports teams and father-son relationships.",
+                "We calculated the pass rate of each genre and compared it with the overall average.",
             ),
             (
                 "Documentaries",
-                "Documentaries are a special case.",
-                "The test was made for fiction. A documentary doesn't always have named characters "
-                "talking to each other: most of the time, people talk to the camera (interviews).",
-                "We compute their pass rate and the share of documentaries "
-                "with at least two named women (criterion 1).",
+                "Documentaries pose a unique challenge for the Bechdel Test.",
+                "The Bechdel Test was originally designed for fictional narratives. "
+                "Documentaries do not always feature named individuals interacting with one another, "
+                "as they often rely on interviews and direct-to-camera accounts.",
+                "We calculated the pass rate for documentaries and the proportion that meet "
+                "the first criterion: featuring at least two named women.",
             ),
         ],
     ),
@@ -100,32 +104,33 @@ themes = [
         [
             (
                 "Countries and languages",
-                "Our data is mostly American, and the spoken language follows the same trends as the country.",
-                "The bechdeltest.com website is mostly used by English speakers. "
-                "A country and its language share the same movie culture.",
-                "We compute the share of American movies, then the pass rate by country and by language "
-                "(keeping only those with enough movies).",
+                "Our dataset consists predominantly of US films, and we expect similar patterns in pass rates by country of origin and original language.",
+                "The bechdeltest.com website is likely to attract a predominantly English-speaking audience. "
+                "We also expect pass rates to reflect the cultural context in which films are produced.",
+                "We calculated the proportion of US films in our dataset, then compared pass rates by country and original language, "
+                "excluding categories with too few films to draw meaningful conclusions.",
             ),
             (
                 "Filming location",
-                "The filming location has no impact.",
-                "The location is mostly a practical choice (costs, sets, funding) made once the script is written. "
-                "The characters and dialogues are already set.",
-                "We compare movies shot in the United States with movies shot elsewhere.",
+                "Filming location is not associated with differences in pass rates.",
+                "The filming location is primarily a practical choice influenced by costs, sets, and funding. "
+                "The characters and dialogue are generally established before filming begins.",
+                "We compared films shot in the United States with films shot elsewhere.",
             ),
             (
                 "Production companies",
                 "The size of the production company changes the result of the test.",
-                "Big studios bet on “safe” movies for a wide audience, often with a male hero. "
-                "Small companies take more risks and tell other stories.",
-                "We compare the pass rate of big studios (Warner, Universal, Disney…) with other companies.",
+                "Major studios bet on “safe” films for a wide audience, often with a male hero. "
+                "Small production companies take more risks and tell other stories.",
+                "We compared the pass rates of major studios (Warner, Universal, Disney…) with those of smaller production companies.",
             ),
             (
                 "Budget and box office",
-                "Big budget movies and box office hits pass the test less.",
-                "Blockbusters are often action or superhero movies, with a male hero.",
-                "We compute the pass rate by budget range. For the box office, we compare each movie "
-                "with the movies released the same year, so inflation doesn't get in the way.",
+                "Big-budget films and box office hits are less likely to pass the test.",
+                "Blockbusters are often action or superhero films featuring male protagonists.",
+                "We calculated the pass rate by budget range. "
+                "To account for inflation, we compared each film's box office performance "
+                "with that of other films released in the same year.",
             ),
         ],
     ),
@@ -134,21 +139,22 @@ themes = [
         [
             (
                 "Ratings",
-                "The higher a movie's rating, the less it passes the test.",
-                "Many highly rated “great classics” are centered on men.",
-                "We compute the pass rate by IMDb rating range, and the correlation between the rating and the test.",
+                "The higher a film's IMDb rating, the less likely it is to pass the test.",
+                "Many highly rated classics revolve around male characters.",
+                "We calculated the pass rate by IMDb rating range "
+                "and examined the correlation between IMDb ratings and Bechdel Test scores.",
             ),
             (
                 "Popularity (number of votes)",
-                "The most popular movies (the ones with the most votes) pass the test less.",
-                "The most watched movies are often blockbusters and cult movies, mostly led by men.",
-                "We compute the pass rate by range of IMDb votes.",
+                "Films with the highest number of IMDb votes are less likely to pass the test.",
+                "Popular films are often blockbusters or cult classics featuring male protagonists.",
+                "We calculated the pass rate by grouping films according to their number of IMDb votes.",
             ),
             (
                 "Age rating (MPA)",
-                "Movies rated 18+ don't pass the test much.",
-                "They are often violent movies (action, war, gangsters).",
-                "We compute the pass rate for each rating (G, PG, PG-13, R…).",
+                "Films intended for mature audiences are less likely to pass the test.",
+                "These films often feature violence, particularly in the action, war and crime genres.",
+                "We calculated the pass rate for each MPA rating (G, PG, PG-13, R and NC-17).",
             ),
         ],
     ),
@@ -157,34 +163,39 @@ themes = [
         [
             (
                 "Women directors and writers",
-                "There are few women directors in our data, "
-                "and the pass rate is the same for movies directed by women and by men.",
-                "The movie industry is very male. We thought women directors had to adapt to its codes to succeed, "
-                "and so made movies quite close to the ones made by men.",
-                "We count the movies directed by women and by men, then compare their pass rates "
-                "(also by decade, and for writers).",
+                "Women directors are underrepresented in our dataset, "
+                "and we expect similar pass rates for films directed by women and men.",
+                "The film industry has historically been male-dominated. "
+                "We assumed that women directors had to conform to established industry norms to succeed, "
+                "potentially leading them to make films similar to those directed by men.",
+                "We calculated the number of films directed by women and men and compared their pass rates, "
+                "both overall and by decade. We applied the same approach to screenwriters.",
             ),
             (
                 "Women in the cast",
-                "The more women in the cast, the more movies pass the test.",
-                "More female characters means more chances that two of them talk to each other.",
-                "We compute the share of women among the top 10 actors of each movie, then the pass rate by range.",
+                "The higher the proportion of women in the cast, the more likely a film is to pass the test.",
+                "Having more female characters increases the likelihood of two women interacting on screen.",
+                "We calculated the proportion of women among the ten top-billed cast members of each film, "
+                "then compared pass rates across different proportion ranges.",
+
             ),
             (
                 "Actors and actresses",
-                "Some actors and actresses are almost always on the same side "
-                "(for example Brad Pitt on one side, Kate Winslet on the other). "
-                "Isabelle Huppert's movies don't pass the test much.",
-                "Actors and actresses often choose the same kind of roles throughout their career.",
-                "For each name, we compute the pass rate of the movies where they are among the top 5 billed.",
+                "Films starring certain actors tend to consistently pass or fail the test "
+                "(Brad Pitt and Kate Winslet are contrasting examples). "
+                "We expected films starring Isabelle Huppert to have a low pass rate, "
+                "as much of her career predates the recent increase in Bechdel Test pass rates.",
+                "And actors and actresses often play similar types of roles throughout their careers.",
+                "For each performer, we calculated the pass rate of films "
+                "in which they are among the five top-billed cast members.",
             ),
             (
                 "Directors",
-                "Some directors almost always make movies that pass the test, and others almost never.",
+                "Some directors almost always make films that pass the test, and others almost never.",
                 "A director often tells the same kind of stories, with the same kind of characters, "
                 "throughout their career.",
-                "For each director with 5 movies or more, we compute the pass rate, "
-                "then show the 10 whose movies pass the most and the 10 whose movies pass the least "
+                "For each director with 5 films or more, we compute the pass rate, "
+                "then show the 10 whose films pass the most and the 10 whose films pass the least "
                 "(one button for men, one for women).",
             ),
         ],
@@ -194,23 +205,24 @@ themes = [
         [
             (
                 "Synopsis and keywords",
-                "The synopsis and the keywords say a lot about the result of the test.",
-                "If the summary talks about a woman (“she”, “her”) or a female friendship, "
-                "the movie has a good chance to pass.",
-                "We compare movies whose synopsis contains “she” or “her” with the others, "
-                "and compute the pass rate of some keywords.",
+                "A film's synopsis and keywords can provide valuable clues as to whether it passes the test.",
+                "Films whose synopsis mentions a woman or a friendship between women "
+                "are more likely to pass the test.",
+                "We compared the pass rates of films whose synopsis contains the pronouns “she” or “her” "
+                "with those of other films, and calculated the pass rates associated with selected keywords.",
             ),
             (
                 "Book adaptations",
-                "Book adaptations pass the test more.",
-                "Novels leave more room for the characters and their relationships.",
-                "We compute the pass rate of movies with the keyword “based on novel or book”.",
+                "Films adapted from books are more likely to pass the test.",
+                "Novels often allow for more in-depth exploration of characters and their relationships.",
+                "We calculated the pass rate of films tagged with the keyword “based on novel or book”.",
             ),
             (
                 "Duration",
-                "The longer the movie, the more chances for two women to talk.",
-                "More time means more scenes and more dialogues.",
-                "We compute the pass rate by duration range (careful: the duration is in seconds in the dataset).",
+                "The longer a film, the more opportunities there are for two women to talk to each other.",
+                "A longer runtime allows for more scenes and dialogue, "
+                "increasing the likelihood of interactions between female characters.",
+                "We calculated the pass rate across different runtime ranges.",
             ),
         ],
     ),
@@ -223,7 +235,7 @@ themes = [
 #   "inconclusive"  the data can't settle it     -> stamp COLD CASE
 # Add an answer with the title of the hypothesis. Hypotheses without an answer are "rejected".
 ANSWERS = {
-    "Pass rate over the years": "supported",
+    "Pass rate over time": "supported",
     "Big events (WWII, Hays Code, Netflix, #MeToo)": "inconclusive",
     "Remakes vs originals": "rejected",
     "History, war, biopics": "supported",
@@ -231,7 +243,7 @@ ANSWERS = {
     "Romcoms and drama": "rejected",
     "Horror, sci-fi, fantasy": "rejected",
     "Animation and Disney": "rejected",
-    "Westerns and sport": "supported",
+    "Westerns and sports": "supported",
     "Documentaries": "supported",
     "Countries and languages": "supported",
     "Filming location": "supported",
@@ -259,7 +271,7 @@ votes = st.session_state["votes"]
 
 # -------------------- CHARTS --------------------
 # Colors of the app (.streamlit/config.toml)
-RED = "#A3223D"         # main color
+RED = "#843449"         # main color
 PINK = "#D4A0AA"        # light red
 LIGHT = "#F2E5E8"       # very light red
 PAPER = "#FAF8F5"       # page background
@@ -272,7 +284,7 @@ LAYOUT = dict(
     paper_bgcolor=PAPER,
     font=dict(family="Courier New", color=TEXT),
     hoverlabel=dict(bgcolor="white", font_family="Courier New"),
-    yaxis=dict(range=[0, 100], ticksuffix="%", title="Movies passing the test", gridcolor="#E6E0D8"),
+    yaxis=dict(range=[0, 100], ticksuffix="%", title="Films passing the test", gridcolor="#E6E0D8"),
     xaxis=dict(title="Release year"),
     showlegend=True,
     # legend under the slicer, in one row
@@ -303,7 +315,7 @@ def zoom_buttons(periods: dict) -> list:
 
 
 def chart_pass_rate(per_year):
-    """1.1 Pass rate over the years: one point per year + 5-year trend + average."""
+    """1.1 Pass rate over time: one point per year + 5-year trend + average."""
     years = per_year[per_year["movies"] >= 10].copy()          # enough movies to trust the %
     years["smooth"] = years["rate"].rolling(5, center=True, min_periods=3).mean()
     average = (per_year["rate"] * per_year["movies"]).sum() / per_year["movies"].sum()
@@ -363,7 +375,7 @@ def chart_big_events(per_year):
     fig.add_trace(legend_item("Hays Code (1934–1967)", LIGHT, square=True))
     fig.add_trace(legend_item("WWII (1939–1945)", "#D9D2D0", square=True))
     fig.add_trace(legend_item("Pre-Code (before 1934)", "#ECEAE6", square=True))
-    fig.add_trace(legend_item("1st Netflix movie (2015)", GREY, dash="dot"))
+    fig.add_trace(legend_item("1st Netflix film (2015)", GREY, dash="dot"))
     fig.add_trace(legend_item("#MeToo (2017)", RED, dash="dash"))
 
     # % and number of movies on each point, above and below in turn so they don't overlap
@@ -419,7 +431,7 @@ def chart_remakes(pairs):
         ))
 
     fig.update_layout(
-        title=dict(text=f"{len(pairs)} movies and their remake", y=0.98),
+        title=dict(text=f"{len(pairs)} films and their remake", y=0.98),
         xaxis=dict(title="Release year (left dot = original, right dot = remake)", gridcolor="#E6E0D8"),
         yaxis=dict(visible=False),                     # one row per remake: no need for an axis
         plot_bgcolor=PAPER,
@@ -471,8 +483,8 @@ def chart_genres(genres, highlight, average):
                              line=dict(color=GREY, dash="dash")))
 
     fig.update_layout(
-        title=dict(text="Share of movies passing the test, by genre", y=0.98),
-        xaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        title=dict(text="Share of films passing the test, by genre", y=0.98),
+        xaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         # keep the order of the bars (from the lowest to the highest rate)
         yaxis=dict(categoryorder="array", categoryarray=shown["genre"].tolist()),
         barmode="overlay",
@@ -498,7 +510,7 @@ STEPS = [
 
 
 def chart_stops(stops):
-    """For a few genres, where the movies stop in the test (one bar per genre, cut in 4 parts)."""
+    """Shows the distribution of Bechdel Test scores by genre, using stacked bars with four segments."""
     fig = go.Figure()
     for column, name, color in STEPS:
         fig.add_trace(go.Bar(
@@ -515,9 +527,9 @@ def chart_stops(stops):
         ))
 
     fig.update_layout(
-        title=dict(text="Where the movies stop in the test", y=0.98),
+        title=dict(text="Distribution of Bechdel Test scores by genre", y=0.98),
         barmode="stack",                                # the 4 parts one after the other, 100% in total
-        xaxis=dict(title="Share of the movies", range=[0, 100], ticksuffix="%"),
+        xaxis=dict(title="Share of the films", range=[0, 100], ticksuffix="%"),
         yaxis=dict(categoryorder="array", categoryarray=stops["genre"].tolist()[::-1]),   # same order as the table
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
@@ -531,7 +543,7 @@ def chart_stops(stops):
     return fig
 
 def chart_romcom_decades(romcom_decades):
-    """2.3 Romantic comedies: pass rate of each decade (bars), compared with all movies (line)."""
+    """2.3 Pass rates by decade for romantic comedies (bars) and all films (line)."""
     fig = go.Figure()
 
     # Bars: the romantic comedies of each decade
@@ -551,17 +563,17 @@ def chart_romcom_decades(romcom_decades):
         x=romcom_decades["decade"],
         y=romcom_decades["all_rate"],
         mode="lines+markers",
-        name="All movies",
+        name="All films",
         line=dict(color=GREY, width=2, dash="dash"),
         marker=dict(color=GREY, size=7),
-        hovertemplate="<b>%{x}s</b><br>%{y:.0f}% of all movies pass<extra></extra>",
+        hovertemplate="<b>%{x}s</b><br>%{y:.0f}% of all films pass<extra></extra>",
     ))
 
     fig.update_layout(
         title=dict(text="Romantic comedies passing the test, by decade", y=0.98),
         xaxis=dict(title="Decade", tickvals=romcom_decades["decade"],
                    ticktext=[f"{d}s" for d in romcom_decades["decade"]]),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -575,7 +587,7 @@ def chart_romcom_decades(romcom_decades):
 
 
 # One line per genre. Click an item of the legend to hide or show a line.
-LINE_COLORS = {"Horror": RED, "Sci-Fi": "#C4697B", "Fantasy": PINK, "All movies": GREY}
+LINE_COLORS = {"Horror": RED, "Sci-Fi": "#C4697B", "Fantasy": PINK, "All films": GREY}
 
 
 def chart_genre_decades(genre_decades):
@@ -588,7 +600,7 @@ def chart_genre_decades(genre_decades):
             y=part["rate"],
             mode="lines+markers",
             name=genre,                                       # text in the legend
-            line=dict(color=color, width=3, dash="dash" if genre == "All movies" else "solid"),
+            line=dict(color=color, width=3, dash="dash" if genre == "All films" else "solid"),
             marker=dict(color=color, size=8),
             customdata=part["movies"],
             hovertemplate="<b>" + genre + ", %{x}s</b><br>%{y:.0f}% pass the test<br>%{customdata} movies<extra></extra>",
@@ -596,9 +608,9 @@ def chart_genre_decades(genre_decades):
 
     decades = sorted(genre_decades["decade"].unique())
     fig.update_layout(
-        title=dict(text="Horror, sci-fi and fantasy over the decades", y=0.98),
+        title=dict(text="Bechdel Test pass rates by decade: horror, sci-fi and fantasy", y=0.98),
         xaxis=dict(title="Decade", tickvals=decades, ticktext=[f"{d}s" for d in decades]),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -615,14 +627,14 @@ def chart_genre_decades(genre_decades):
 # Red = passes the test, grey = fails. Hover a dot to see the title.
 SCORE_NAMES = {
     0: "Fewer than 2 named women",
-    1: "2 women, but no talk",
+    1: "2 named women who don't talk to each other",
     2: "They only talk about a man",
     3: "Passes the test",
 }
 
 
 def chart_disney(disney):
-    """2.5 One dot per Disney animated movie: its year and the last criterion it passes."""
+    """2.5 Each dot represents a Disney animated film, plotted by release year and Bechdel Test score."""
     fig = go.Figure()
     for passes, name, color in [(0, "Fails the test", GREY), (1, "Passes the test", RED)]:
         part = disney[disney["bechdel_pass"] == passes]
@@ -637,7 +649,7 @@ def chart_disney(disney):
         ))
 
     fig.update_layout(
-        title=dict(text="Disney animated movies and the test", y=0.98),
+        title=dict(text="Bechdel Test scores of Disney animated films over time", y=0.98),
         xaxis=dict(title="Release year", gridcolor="#E6E0D8"),
         yaxis=dict(title="", tickvals=list(SCORE_NAMES), ticktext=list(SCORE_NAMES.values()),
                    range=[-0.5, 3.5], gridcolor="#E6E0D8"),
@@ -652,7 +664,7 @@ def chart_disney(disney):
     )
 
     # Menu to choose a movie: an arrow points to its dot
-    buttons = [dict(label="Choose a movie...", method="relayout", args=[{"annotations": []}])]
+    buttons = [dict(label="Choose a film...", method="relayout", args=[{"annotations": []}])]
     for _, movie in disney.sort_values("title").iterrows():
         arrow = dict(
             x=movie["year"], y=movie["score"],
@@ -671,9 +683,9 @@ def chart_disney(disney):
 
 
 def chart_doc_compare(doc_compare):
-    """2.7 Pass rate of documentaries and all movies, with and without the movies lacking 2 named women."""
+    """2.7 Pass rates for documentaries and all films, before and after excluding films that fail the first criterion."""
     fig = go.Figure()
-    for group, color in [("Documentaries", RED), ("All movies", GREY)]:
+    for group, color in [("Documentaries", RED), ("All films", GREY)]:
         part = doc_compare[doc_compare["group"] == group]
         fig.add_trace(go.Bar(
             x=part["which"],
@@ -687,10 +699,10 @@ def chart_doc_compare(doc_compare):
         ))
 
     fig.update_layout(
-        title=dict(text="Documentaries: once there are 2 named women, they pass", y=0.98),
+        title=dict(text="Documentary pass rates before and after applying the first criterion", y=0.98),
         barmode="group",                                  # the bars side by side
         xaxis=dict(title=""),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -729,7 +741,7 @@ def chart_ranking(table, column, highlight, title, highlight_name, others_name="
 
     fig.update_layout(
         title=dict(text=title, y=0.98),
-        xaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        xaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         yaxis=dict(categoryorder="array", categoryarray=table[column].tolist()),
         barmode="overlay",
         plot_bgcolor=PAPER,
@@ -738,7 +750,7 @@ def chart_ranking(table, column, highlight, title, highlight_name, others_name="
         hoverlabel=dict(bgcolor="white", font_family="Courier New"),
         showlegend=True,
         legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom"),
-        height=max(400, 32 * len(table) + 150),
+        height=max(700, 32 * len(table) + 150),
         margin=dict(t=110, l=180),          # l = room on the left for the names of the bars
     )
     return fig
@@ -760,10 +772,10 @@ def chart_country_language(country_language):
         ))
 
     fig.update_layout(
-        title=dict(text="Each country next to its language", y=0.98),
+        title=dict(text="Bechdel Test pass rates by country of origin and original language", y=0.98),
         barmode="group",                              # the 2 bars side by side
         xaxis=dict(title="", tickangle=-30),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -793,10 +805,10 @@ def chart_location(location):
         ))
 
     fig.update_layout(
-        title=dict(text="Movies shot in the United States or elsewhere", y=0.98),
+        title=dict(text="Films shot in the United States or elsewhere", y=0.98),
         barmode="group",
         xaxis=dict(title=""),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -814,7 +826,7 @@ def chart_money(table, title, xtitle):
     fig.add_trace(go.Bar(
         x=table["range"].astype(str),
         y=table["rate"],
-        name="Movies of this range",                  # text in the legend
+        name="Films of this range",                  # text in the legend
         marker_color=RED,
         text=[f"{rate:.0f}%" for rate in table["rate"]],
         textposition="outside",
@@ -828,7 +840,7 @@ def chart_money(table, title, xtitle):
     fig.update_layout(
         title=dict(text=title, y=0.98),
         xaxis=dict(title=xtitle),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -861,10 +873,10 @@ def chart_crew(crew_rates):
                              line=dict(color=GREY, dash="dash")))
 
     fig.update_layout(
-        title=dict(text="Movies made by women or by men only", y=0.98),
+        title=dict(text="Films made by women or by men only", y=0.98),
         barmode="group",
         xaxis=dict(title=""),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -897,7 +909,7 @@ def chart_decade_lines(table, colors, title):
     fig.update_layout(
         title=dict(text=title, y=0.98),
         xaxis=dict(title="Decade", tickvals=decades, ticktext=[f"{d}s" for d in decades]),
-        yaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
+        yaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8"),
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
@@ -915,7 +927,7 @@ CREW_COLORS = {"Directed by a woman": RED, "Directed by men only": PINK}
 
 
 def directors_frame(table, group_name):
-    """The data of the chart for one group (men or women): 5 traces, always in the same order."""
+    """"Generates five chart traces in a fixed order for each group of directors (men or women)."""
     # From the bottom to the top: by pass rate, then by number of movies.
     # So when 2 directors have the same rate, the one with the most movies is higher.
     table = table.sort_values(["rate", "movies"])
@@ -958,7 +970,7 @@ def chart_directors(men_ranking, women_ranking):
     fig = go.Figure(data=groups["Men directors"],
                     frames=[go.Frame(name=name, data=data) for name, data in reversed(groups.items())])
     # Squares of color in the legend (the bars have no legend of their own)
-    for name, color in [("The 10 whose movies pass the most", RED), ("The 10 whose movies pass the least", PINK)]:
+    for name, color in [("10 directors with the highest pass rates", RED), ("10 directors with the lowest pass rates", PINK)]:
         fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
                                  marker=dict(size=12, symbol="square", color=color)))
 
@@ -966,7 +978,7 @@ def chart_directors(men_ranking, women_ranking):
                  "transition": {"duration": 900, "easing": "cubic-in-out"},
                  "mode": "immediate"}
     fig.update_layout(
-        title=dict(text="Directors with 5 movies or more: how often their movies pass the test", y=0.98),
+        title=dict(text="Directors who made 5 movies or more: how often their movies pass the test", y=0.98),
         updatemenus=[dict(
             type="buttons",
             direction="right",
@@ -977,7 +989,7 @@ def chart_directors(men_ranking, women_ranking):
             font=dict(family="Courier New", color=TEXT),
             buttons=[dict(label=name, method="animate", args=[[name], animation]) for name in groups],
         )],
-        xaxis=dict(title="Movies passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8",
+        xaxis=dict(title="Films passing the test", range=[0, 100], ticksuffix="%", gridcolor="#E6E0D8",
                    zeroline=False),
         yaxis=dict(range=[0.5, rows + 1.2], visible=False),
         barmode="overlay",
@@ -1041,7 +1053,7 @@ def chart_word_cloud(word_hover, folder="images"):
 
 @st.cache_data
 def load_pass_rate_per_year():
-    """Pass rate and number of movies of each year since 1920 (made in the notebook)."""
+    """Pass rate and number of films of each year since 1920 (made in the notebook)."""
     return pd.read_json("data/pass_rate_per_year.json")
 
 
@@ -1146,185 +1158,244 @@ word_hover = load_table("word_hover.json")
 def build_evidence():
     """All the charts of the page, made only once (not at every click)."""
     evidence = {
-        "Pass rate over the years": (
-            "Supported, but slowly. From the 1930s to the 1970s, the pass rate stays around 45 to 50%. "
-            "It only starts to rise in the 1980s: 52% in the 1980s, 59% in the 2000s and 68% in the 2020s.",
+        "Pass rate over time": (
+            "Supported, although progress has been gradual. "
+            "From the 1930s to the 1970s, the pass rate remained between 45% and 50%. "
+            "It began to rise in the 1980s, reaching 52%, followed by 59% in the 2000s "
+            "and 68% in the 2020s.",
             [chart_pass_rate(per_year)],
         ),
         "Big events (WWII, Hays Code, Netflix, #MeToo)": (
-            "Only partly. WWII does create a peak: 71% of the movies of 1945 pass, then only 41% in 1946. "
-            "The end of the Hays Code in 1968 changes nothing (48% during the code, 45% from 1968 to 1980). "
-            "After #MeToo, the rate goes from 62% (2010–2016) to 68% (2018–2026), but it was already going up. "
-            "And with only 58 Netflix movies in our data, we can't conclude for Netflix.",
+            "Partially supported. A peak occurred at the end of World War II: "
+            "71% of films released in 1945 pass the test, compared with only 41% in 1946. "
+            "The end of the Hays Code in 1968 did not coincide with an increase in the pass rate "
+            "(48% during its enforcement, compared with 45% between 1968 and 1980). "
+            "Following the #MeToo movement, the pass rate rose from 62% (2010–2016) "
+            "to 68% (2018–2026), although it was already trending upwards. "
+            "With only 58 Netflix films in our dataset, the sample is too small to draw meaningful conclusions.",
             [chart_big_events(per_year)],
         ),
         "Remakes vs originals": (
             "Not really. In 56 of the 77 pairs, the remake keeps the result of its original. "
-            "12 remakes pass where the original failed, but 9 do the opposite: "
+            "12 remakes pass when the original failed, but 9 do the opposite: "
             "in the end, 66% of the remakes pass, against 62% of the originals.",
             [chart_remakes(pairs)],
         ),
         "History, war, biopics": (
-            "Supported. The three genres pass less than the average of all movies (58%): "
-            "biopics 54%, history movies 48% and war movies 37%. "
-            "War epics are among the worst of all genres: only 16% of them pass.",
+            "Supported. The three genres have pass rates below the overall average (58%). "
+            "54% for biopics, 48% for historical films and 37% for war films. "
+            "War epics have one of the lowest pass rates across all genres, at just 16%. ",
             [chart_genres(genres, ["History", "War", "War Epic", "Biography"], AVERAGE)],
         ),
         "Action, adventure, thriller, crime": (
-            "Supported, but less than we thought. The four genres pass less than the average (58%): "
-            "action 45%, crime 46%, adventure 50% and thriller 52%. "
-            "But 55% of action movies fail, not 70 to 80%. "
-            "Crime movies don't stop where we expected: they often have two named women, "
-            "but in 31% of them the women never talk to each other (21% for all movies).",
+            "Supported, although the gap is smaller than expected. "
+            "All four genres have pass rates below the overall average (58%): "
+            "45% for action, 46% for crime, 50% for adventure and 52% for thrillers. "
+            "The failure rate for action films is 55%, rather than the 70–80% we anticipated. "
+            "Although crime films often feature two named women, 31% fail to meet the second criterion "
+            "(a conversation between them), compared with 21% of films overall.",
             [chart_genres(genres, ["Action", "Adventure", "Thriller", "Crime"], AVERAGE),
-             chart_stops(stops_action_crime)],
+            chart_stops(stops_action_crime)],
         ),
         "Romcoms and drama": (
-            "Mostly wrong. Romantic comedies were never bad: they pass more than the average in every decade "
-            "(62% before 2000), and even more since 2000 (74%). "
-            "Their weak point is the one we expected: when they fail, it is often because the women only talk "
-            "about a man (17% of romcoms before 2000, against 10% of all movies). "
-            "Dramas pass 59%, just like the average (58%), not 65%.",
+            "Mostly rejected. Contrary to our expectations, romantic comedies have "
+            "above-average pass rates in every decade, with 62% before 2000 "
+            "and 74% since 2000. "
+            "However, the third criterion proves particularly challenging, as expected: "
+            "17% of romantic comedies released before 2000 fail because their female characters "
+            "only talk about men, compared with 10% of films overall. "
+            "The pass rate for dramas (59%) is close to the overall average (58%), "
+            "rather than the 65% we expected.",
             [chart_romcom_decades(romcom_decades), chart_stops(stops_romcom_drama)],
         ),
         "Horror, sci-fi, fantasy": (
-            "Rejected. Horror is in fact one of the genres that pass the most: 67%, against 58% for all movies. "
-            "And its women talk to each other more than in other movies: only 16% of horror movies have "
-            "two named women who never talk, against 21% of all movies. "
-            "Sci-fi and fantasy do improve a lot (sci-fi: 38% before 2000, 57% since; fantasy: 46%, then 64%), "
-            "but they only catch up with the average: sci-fi still passes less than most movies.",
+            "Rejected. Contrary to our expectations, horror films have one of the highest pass rates "
+            "across all genres (67%, compared with 58% overall). "
+            "Female characters are also more likely to interact with each other: "
+            "only 16% of horror films fail to meet the second criterion, compared with 21% of films overall. "
+            "Pass rates for sci-fi and fantasy films have increased considerably since the 2000s "
+            "(from 38% to 57% for sci-fi and from 46% to 64% for fantasy). "
+            "However, sci-fi remains slightly below the overall average, while fantasy now exceeds it.",
             [chart_stops(stops_horror_scifi), chart_genre_decades(genre_decades)],
         ),
         "Animation and Disney": (
-            "Rejected. Animation passes 59%, just like the average (58%), "
-            "and so do the 74 Disney animated movies of our data (58%). "
-            "The classic princesses do pass: Snow White, Cinderella, Sleeping Beauty, The Little Mermaid, "
-            "Beauty and the Beast, Pocahontas, Mulan. The Disney movies that fail are rather stories of boys "
-            "and animals: Pinocchio, Bambi, The Jungle Book, The Lion King, Aladdin. "
-            "Since 2008, 21 of the 23 Disney movies pass.",
+            "Rejected. Animated films have a pass rate of 59%, close to the overall average (58%), "
+            "as do the 74 Disney animated films in our dataset (58%). "
+            "Contrary to our expectations, classic Disney princess films pass the test: "
+            "Snow White, Cinderella, Sleeping Beauty, The Little Mermaid, "
+            "Beauty and the Beast, Pocahontas and Mulan. "
+            "Films that fail tend to revolve around male protagonists or animal characters, "
+            "such as Pinocchio, Bambi, The Jungle Book, The Lion King and Aladdin. "
+            "Out of the 23 Disney films released since 2008 in our dataset, 21 pass the test.",
             [chart_genres(genres, ["Animation", "Hand-Drawn Animation", "Computer Animation"], AVERAGE),
              chart_disney(disney)],
         ),
-        "Westerns and sport": (
-            "Supported. Westerns are the worst of the main genres: only 25% pass, against 58% for all movies. "
-            "Sport movies are not far behind, with 37%, like war movies. "
-            "Spaghetti westerns are even worse: only 1 of our 21 spaghetti westerns passes. "
-            "These are very male worlds: 22% of westerns and 48% of spaghetti westerns "
-            "don't even have two named women, against 11% of all movies.",
+        "Westerns and sports": (
+            "Supported. Westerns have the lowest pass rate among the main genres "
+            "(25%, compared with 58% overall). "
+            "Sports films and war films also have particularly low pass rates (37%). "
+            "Spaghetti westerns have an even lower pass rate, with only one of the 21 films "
+            "in our dataset passing the test. "
+            "These genres tend to feature predominantly male characters: "
+            "22% of westerns and 48% of spaghetti westerns fail to meet the first criterion "
+            "(featuring at least two named women), compared with 11% of films overall.",
             [chart_genres(genres, ["Western", "Sport"], AVERAGE), chart_stops(stops_westerns_sport)],
         ),
         "Documentaries": (
-            "Supported. Documentaries pass less than the average: 41%, against 58% for all movies. "
-            "But that's because 43% of them don't even have two named women, against 11% of all movies: "
-            "people talk to the camera, and they are often not named. "
-            "Once a documentary has two named women, it passes more than other movies: 72%, against 64%. "
-            "Docudramas, which are acted like fiction, almost always have two named women (93%).",
+            "Supported. Documentaries have a lower pass rate than the overall average "
+            "(41%, compared with 58%). "
+            "This can largely be explained by the fact that 43% fail to meet the first criterion, "
+            "compared with 11% of films overall. "
+            "Documentaries often rely on direct-to-camera interviews, "
+            "and the people featured are not always named. "
+            "Among films that meet the first criterion, documentaries have a higher pass rate "
+            "than other films (72%, compared with 64%). "
+            "Docudramas, which incorporate dramatized scenes, almost always meet "
+            "the first criterion (93%).",
             [chart_stops(stops_documentaries), chart_doc_compare(doc_compare)],
         ),
         "Countries and languages": (
-            "Supported. Our data is mostly American: 57% of the movies come from the United States "
-            "(73% if we count co-productions), and 77% are in English. "
-            "A country and its language do follow the same trend: France 52% and French 54%, "
-            "Italy 46% and Italian 43%, Japan 61% and Japanese 61%. "
-            "Hong Kong, Italian, Chinese and French movies pass the least; Australian, Irish and Canadian movies pass the most.",
+            "Supported. Films from the United States account for 57% of our dataset "
+            "(73% when including co-productions), and 77% of all films are in English. "
+            "Pass rates by country and by language are similar: "
+            "52% for France and 54% for French-language films, "
+            "46% for Italy and 43% for Italian-language films, "
+            "61% for both Japan and Japanese-language films. "
+            "Films from Hong Kong, Italy, China and France have the lowest pass rates, "
+            "while those from Australia, Ireland and Canada have the highest.",
             [chart_ranking(countries, "country", ["United States"],
-                           "Share of movies passing the test, by country (at least 50 movies)", "United States"),
-             chart_country_language(country_language)],
+                            "Pass rate by country (at least 50 films)", "United States"),
+            chart_country_language(country_language)],
         ),
         "Filming location": (
-            "Supported. The filming location changes nothing: 57% of the movies shot in the United States pass, "
-            "against 56% of the movies shot elsewhere. It's the same for American movies only (57% and 56%).",
+           "Supported. Pass rates vary little by filming location: "
+            "57% for films shot in the United States, compared with 56% for films shot elsewhere. "
+            "The same figures are observed when restricting the analysis to US productions.",
             [chart_location(location)],
         ),
         "Production companies": (
-            "Supported. Big studios pass less: 53% of their movies pass, against 60% for the other companies, "
-            "and 61% for the small companies (3 movies or less in our data). "
-            "Warner, MGM and Columbia are the lowest (about 50%); Disney is the only big studio above the average (60%). "
-            "Small companies are well represented: 66% of the 15,105 companies made only one movie of our data.",
+            "Supported. Films produced by major studios have a lower pass rate (53%) "
+            "than those produced by other companies (60%). "
+            "The rate rises to 61% for smaller production companies "
+            "(those with three or fewer films in our dataset). "
+            "Warner, MGM and Columbia have the lowest pass rates (around 50%), "
+            "while Disney is the only major studio above the overall average, at 60%. "
+            "Smaller production companies are well represented in our dataset: "
+            "66% of the 15,105 companies are credited with just one film.",
             [chart_ranking(studios, "studio", ["All big studios", "All other companies", "Small companies only"],
                            "Big studios and smaller companies",
                            "Groups of companies", "Each big studio")],
         ),
         "Budget and box office": (
-            "Supported, especially for the box office. Compared with the movies of the same year, the bigger the "
-            "success, the less the movie passes: 61% for the bottom 25%, 51% for the top 10%. "
-            "For the budget it is less clear: the movies from $50M to $100M pass the least (46%), "
-            "but the biggest budgets (over $100M) are back to 54%.",
+            "Supported, particularly in terms of box office performance. "
+            "When comparing films released in the same year, higher box office revenues "
+            "are associated with lower pass rates: 61% for the bottom 25% "
+            "and 51% for the top 10%. "
+            "The relationship with production budgets is less clear-cut: "
+            "films with budgets between $50 million and $100 million have the lowest pass rate (46%), "
+            "while the figure rises to 54% for budgets exceeding $100 million.",
             [chart_money(budget_rates, "Pass rate by budget", "Budget of the movie"),
              chart_money(box_office, "Pass rate by box office, compared with the movies of the same year",
                          "Box office rank in its year")],
         ),
         "Ratings": (
-            "Supported. The better the IMDb rating, the less the movie passes: 66% of the movies rated under 5 "
-            "pass, against 54% of those rated 7 to 8, and only 46% of those rated 8 or more. "
-            "The link is steady but weak (correlation of -0.08): the rating alone doesn't decide the test.",
+            "Supported. Films with higher IMDb ratings tend to have lower pass rates: "
+            "66% for films rated below 5, compared with 54% for those rated between 7 and 8, "
+            "and just 46% for those rated 8 or above. "
+            "However, the correlation is very weak (-0.08), "
+            "suggesting that IMDb ratings alone have little predictive value.",
             [chart_money(ratings, "Pass rate by IMDb rating", "IMDb rating (out of 10)")],
         ),
         "Popularity (number of votes)": (
-            "Supported. The more votes, the less the movie passes: 62% of the movies with under 1,000 votes pass, "
-            "against 52% from 100,000 votes, and 49% for the most famous ones (500,000 votes or more).",
+            "Supported. Films with more IMDb votes tend to have lower pass rates: "
+            "62% for films with fewer than 1,000 votes, "
+            "compared with 52% for those with at least 100,000 votes "
+            "and 49% for those with 500,000 votes or more.",
             [chart_money(imdb_votes, "Pass rate by number of IMDb votes", "Number of IMDb votes")],
         ),
         "Age rating (MPA)": (
-            "Rejected. R-rated movies (under 17 with an adult) pass just like the average: 57%, against 58%. "
-            "The 32 NC-17 movies (18+) even pass the most (66%). "
-            "PG-13 movies pass a bit more than the others (61%): there is no real link between the age rating and the test.",
+            "Rejected. R-rated films have a pass rate of 57%, close to the overall average (58%). "
+            "Contrary to our expectations, the 32 NC-17 films in our dataset have the highest pass rate (66%). "
+            "PG-13 films also have a slightly above-average pass rate (61%). "
+            "Overall, there is no clear relationship between age ratings and pass rates.",
             [chart_money(mpa, "Pass rate by age rating (MPA)", "Age rating, from all ages (G) to 18+ (NC-17)")],
         ),
         "Women directors and writers": (
-            "Rejected. The first half is true: only 12% of our movies are directed by at least one woman "
-            "(and 30% are written by at least one woman). But the pass rate is not the same at all: "
-            "85% of the movies directed by a woman pass, against 54% of those directed by men only. "
-            "Same thing for the writers: 77% against 50%. The gap is there in every decade since the 1980s.",
+            "Rejected. The first part of our hypothesis is supported: "
+            "only 12% of films in our dataset are directed by at least one woman, "
+            "and 30% are written by at least one woman. "
+            "However, contrary to our expectations, pass rates differ considerably: "
+            "85% for films directed by at least one woman, compared with 54% for films directed exclusively by men. "
+            "A similar pattern emerges for screenwriters, with pass rates of 77% and 50%, respectively. "
+            "This disparity is observed in every decade since the 1980s.",
             [chart_crew(crew_rates),
              chart_decade_lines(crew_decades, CREW_COLORS, "Movies directed by women or by men only, by decade")],
         ),
         "Women in the cast": (
-            "Supported, and it is the strongest link we found. With less than 10% of women in the top 10 actors, "
-            "only 13% of the movies pass; with 50% of women or more, 89% pass. "
-            "The pass rate goes up at every step (correlation of 0.47).",
+            "Supported. This is the strongest association identified in our analysis. "
+            "Only 13% of films in which women account for less than 10% of the ten top-billed cast members "
+            "pass the test, compared with 89% when women account for at least 50%. "
+            "Pass rates increase consistently as the proportion of women in the cast rises "
+            "(correlation coefficient of 0.47).",
             [chart_money(cast_women, "Pass rate by share of women in the cast", "Share of women among the top 10 actors")],
         ),
         "Actors and actresses": (
-            "Supported, except for Isabelle Huppert. Among the 430 names with 15 movies or more (top 5 billed), "
-            "the movies of actresses pass 73% of the time on average, against 47% for actors. "
-            "Brad Pitt is on the failing side (30% of his 40 movies pass) and Kate Winslet on the passing side (79%). "
-            "But Isabelle Huppert's movies pass a lot: 81% of her 21 movies.",
+            "Supported overall. Among the 430 performers appearing in at least 15 films "
+            "as one of the five top-billed cast members, "
+            "the average pass rate is 73% for actresses, compared with 47% for actors. "
+            "Individual examples illustrate this disparity: "
+            "30% of Brad Pitt's 40 films in our dataset pass the test, "
+            "compared with 79% for Kate Winslet and 81% for Isabelle Huppert. "
+            "These figures reflect the films in which these performers appear, "
+            "rather than their individual contribution to female representation.",
             [chart_ranking(actors, "name", ["Brad Pitt", "Kate Winslet", "Isabelle Huppert"],
                            "Actors and actresses (15 movies or more, top 5 billed)", "Our examples", "The most extreme")],
         ),
          "Directors": (
-            "Supported. Among the 497 men directors with 5 movies or more, 23 always pass the test "
-            "(James Cameron, Robert Altman, Yorgos Lanthimos…) and 23 never pass "
-            "(Michael Mann, Sylvester Stallone, and pioneers of the 1890s like Louis Lumière). "
-            "Women directors are rarer: only 27 have 5 movies or more, and none has 10. "
-            "They are almost all on the passing side (84% on average): only Kathryn Bigelow is under the average (29%).",
+            "Supported. Among the 497 male directors with at least five films in our dataset, "
+            "23 have a 100% pass rate (including James Cameron, Robert Altman and Yorgos Lanthimos), "
+            "while 23 have a 0% pass rate (including Michael Mann, Sylvester Stallone "
+            "and early filmmakers such as Louis Lumière). "
+            "Female directors are considerably underrepresented in our sample: "
+            "only 27 have at least five films, and none has ten or more. "
+            "Their average pass rate is 84%, with Kathryn Bigelow being the only female director in this group "
+            "below the overall average (29%). "
+            "These findings should be interpreted with caution, given the substantial "
+            "imbalance in sample sizes and the limited number of films per director.",
             [chart_directors(men_ranking, women_ranking)],
         ),
         "Synopsis and keywords": (
-            "Supported. 79% of the movies whose synopsis says “she” or “her” pass, against 45% of the others. "
-            "When the synopsis only says “she” or “her” (and never “he” or “his”), 89% pass; "
-            "when it only says “he” or “his”, 35% pass. The keywords tell the same story: "
-            "“female friendship” passes 97% of the time, “male friendship” only 26%.",
+            "Supported. Films whose synopsis contains the pronouns “she” or “her” "
+            "have a pass rate of 79%, compared with 45% for other films. "
+            "The disparity is even greater when the synopsis contains “she” or “her” "
+            "but neither “he” nor “his” (89%), compared with the reverse (35%). "
+            "A similar pattern emerges from the keyword analysis: "
+            "films tagged with “female friendship” have a pass rate of 97%, "
+            "compared with just 26% for those tagged with “male friendship”.",
                         [chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
              chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
-                           "The keywords that pass the most and the least (80 movies or more)",
-                           "Pass the most", "Pass the least"),
+                           "Keywords associated with the highest and lowest pass rates (at least 80 films)",
+                            "Highest pass rates", "Lowest pass rates"),
             chart_word_cloud(word_hover)],
         ),
         "Book adaptations": (
-            "Rejected. The 1,221 movies with the keyword “based on novel or book” pass 54% of the time, "
-            "a bit less than the average (58%). Other adaptations pass much more: "
-            "young adult novels (80%), children's books (70%), plays and musicals (67%).",
+            "Rejected. The 1,221 films tagged with “based on novel or book” "
+            "have a pass rate of 54%, slightly below the overall average (58%). "
+            "Other types of adaptations have considerably higher pass rates: "
+            "80% for adaptations of young adult novels, 70% for children's books "
+            "and 67% for plays and musicals.",
             [chart_ranking(adaptations, "keyword", ["based on novel or book"], "Adaptations: based on…",
                            "Book adaptations", "Other adaptations")],
         ),
         "Duration": (
-            "Rejected. A longer movie doesn't pass more: the movies from 80 to 110 minutes pass the most (60%), "
-            "then the longer the movie, the less it passes (51% from 140 minutes). "
-            "Only the very short movies (under 80 minutes, often old silent movies) pass less (48%). "
-            "There is almost no link (correlation of 0.04).",
-            [chart_money(duration, "Pass rate by duration", "Duration of the movie (minutes)")],
+           "Rejected. Longer films do not necessarily have higher pass rates. "
+            "Films with a runtime of 80 to 110 minutes have the highest pass rate (60%), "
+            "which then gradually declines to 51% for films lasting 140 minutes or more. "
+            "Films under 80 minutes, many of which are early silent films, "
+            "have the lowest pass rate (48%). "
+            "Overall, the correlation between runtime and Bechdel Test results "
+            "is negligible (0.04).",
+            [chart_money(duration, "Pass rate by duration", "Duration of the film (in minutes)")],
         ),
     }
     return evidence
@@ -1333,7 +1404,7 @@ def build_evidence():
 EVIDENCE = build_evidence()
 
 # -------------------- STYLE --------------------
-MAROON = "#6B2A33"
+MAROON = "#843449"
 KRAFT = "#C9B48E"
 
 STYLE = """
@@ -1361,7 +1432,7 @@ STYLE = """
     font-size: 4.2rem;
     line-height: 1.05;
     text-transform: uppercase;
-    color: #6B2A33;
+    color: #843449;
 }
 .files-header .subtitle {
     margin-top: 10px;
@@ -1455,7 +1526,7 @@ STYLE = """
     font-size: 2.7rem;
     line-height: 1.1;
     text-transform: uppercase;
-    color: #6B2A33;
+    color: #843449;
 }
 
 /* THE HYPOTHESIS, THE MOTIVE, THE INVESTIGATION, THE EVIDENCE */
@@ -1465,7 +1536,7 @@ STYLE = """
     font-size: 0.95rem;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #6B2A33;
+    color: #843449;
 }
 .case-rule { margin: 24px 0 10px 0; border-top: 1px solid #C9B48E; }
 
@@ -1497,6 +1568,16 @@ STYLE = """
     font-family: "Courier New", monospace;
     font-weight: 700;
     color: #8B7355;
+}
+
+/* Filet vertical des titres de dossiers */
+.case-head > div {
+    border-left: 3px solid #843449;
+    padding-left: 16px;
+}
+
+.case-head {
+    border-bottom: 1px solid #C9B48E;
 }
 </style>
 """
@@ -1572,6 +1653,9 @@ def case_file(title: str, hypothesis: str, why: str, how: str, number: str, them
 # -------------------- PAGE --------------------
 
 st.markdown(STYLE, unsafe_allow_html=True)
+st.image("images/phantom_lady.png", width="stretch")
+st.caption("Phantom Lady (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
+st.space("medium")
 st.markdown(
     '<div class="files-header">'
     '<div class="department">Department of Cinematic Investigations</div>'
