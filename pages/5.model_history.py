@@ -34,7 +34,7 @@ MODEL_HISTORY = sorted(
     key=lambda model: datetime.fromisoformat(model["date"]),
 )
 
-st.title("📚 Model History")
+st.title("Model Experiments :material/science:")
 st.caption("DATA SCIENCE / MODEL DEVELOPMENT")
 st.write(
     "Follow the models explored during our investigation, from a year-only baseline "
