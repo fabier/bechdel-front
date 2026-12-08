@@ -234,7 +234,7 @@ themes = [
 #   "inconclusive"  the data can't settle it     -> stamp COLD CASE
 # Add an answer with the title of the hypothesis. Hypotheses without an answer are "rejected".
 ANSWERS = {
-    "Pass rate over the years": "supported",
+    "Pass rate over time": "supported",
     "Big events (WWII, Hays Code, Netflix, #MeToo)": "inconclusive",
     "Remakes vs originals": "rejected",
     "History, war, biopics": "supported",
@@ -242,7 +242,7 @@ ANSWERS = {
     "Romcoms and drama": "rejected",
     "Horror, sci-fi, fantasy": "rejected",
     "Animation and Disney": "rejected",
-    "Westerns and sport": "supported",
+    "Westerns and sports": "supported",
     "Documentaries": "supported",
     "Countries and languages": "supported",
     "Filming location": "supported",
@@ -314,7 +314,7 @@ def zoom_buttons(periods: dict) -> list:
 
 
 def chart_pass_rate(per_year):
-    """1.1 Pass rate over the years: one point per year + 5-year trend + average."""
+    """1.1 Pass rate over time: one point per year + 5-year trend + average."""
     years = per_year[per_year["movies"] >= 10].copy()          # enough movies to trust the %
     years["smooth"] = years["rate"].rolling(5, center=True, min_periods=3).mean()
     average = (per_year["rate"] * per_year["movies"]).sum() / per_year["movies"].sum()
@@ -1157,7 +1157,7 @@ word_hover = load_table("word_hover.json")
 def build_evidence():
     """All the charts of the page, made only once (not at every click)."""
     evidence = {
-        "Pass rate over the years": (
+        "Pass rate over time": (
             "Supported, although progress has been gradual. "
             "From the 1930s to the 1970s, the pass rate remained between 45% and 50%. "
             "It began to rise in the 1980s, reaching 52% in the 1980s, followed by 59% in the 2000s "
