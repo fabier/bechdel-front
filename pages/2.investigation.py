@@ -997,9 +997,25 @@ def chart_directors(men_ranking, women_ranking):
 from PIL import Image
 
 
-def chart_word_cloud(folder="images"):
-    """folder = where the 2 images are (in the page: "images", in the notebook: "../../bechdel-front/images")."""
+# The 2 images made in the notebook, side by side in a Plotly chart, with a title above each one.
+from PIL import Image
+
+
+def chart_word_cloud(word_hover, folder="images"):
+    """word_hover = the middle of each word (for the hover).
+    folder = where the 2 images are (in the page: "images", in the notebook: "../../bechdel-front/images")."""
     fig = go.Figure()
+    # Invisible points in the middle of each word: hover near a word to see its numbers
+    fig.add_trace(go.Scatter(
+        x=word_hover["x"],
+        y=word_hover["y"],
+        mode="markers",
+        marker=dict(size=20, opacity=0),
+        customdata=word_hover[["keyword", "rate", "movies"]],
+        hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]:.0f}% pass the test"
+                      "<br>%{customdata[2]} movies<extra></extra>",
+        showlegend=False,
+    ))
     for x, file, title, color in [(0, "wordcloud_pass.png", "Keywords of movies that pass the test most", RED),
                                   (1.05, "wordcloud_fail.png", "Keywords of movies that fail the test most", TEXT)]:
         fig.add_layout_image(source=Image.open(f"{folder}/{file}"), x=x, y=1, sizex=1, sizey=2 / 3,
@@ -1013,10 +1029,13 @@ def chart_word_cloud(folder="images"):
         plot_bgcolor=PAPER,
         paper_bgcolor=PAPER,
         font=dict(family="Courier New", color=TEXT),
+        hoverlabel=dict(bgcolor="white", font_family="Courier New"),
+        hoverdistance=40,                      # the hover box appears when the mouse is near a word
         height=450,
         margin=dict(t=50, l=10, r=10, b=10),
     )
     return fig
+
 
 
 
@@ -1119,6 +1138,7 @@ adaptations = load_table("adaptations.json")
 duration = load_table("duration.json")
 men_ranking = load_table("men_directors.json")
 women_ranking = load_table("women_directors.json")
+word_hover = load_table("word_hover.json")
 
 
 # -------------------- EVIDENCE --------------------
@@ -1290,7 +1310,7 @@ def build_evidence():
              chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
                            "The keywords that pass the most and the least (80 movies or more)",
                            "Pass the most", "Pass the least"),
-             chart_word_cloud()],
+            chart_word_cloud(word_hover)],
         ),
         "Book adaptations": (
             "Rejected. The 1,221 movies with the keyword “based on novel or book” pass 54% of the time, "
