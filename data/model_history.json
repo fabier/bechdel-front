@@ -168,5 +168,16 @@
     },
     "comments": "Applies (Frank & Hall, 2001) ordinal classification using 3 sequential binary classifiers (HistGradientBoostingClassifier) to estimate P(y > k) and derive class probabilities.",
     "author": "JW"
-  }
+  },
+  {
+  "date": "2026-12-08",
+  "name": "Vision model features",
+  "model_type": "Vision model",
+  "input_data": "Scaled numeric features combined with visual features extracted from movie posters using a vision model.",
+  "performance": {
+    "binary_accuracy": 54.6
+  },
+  "comments": "Adding visual features reduces binary accuracy from 72.1% to 54.6%, due to an incorrect classification when two women do not appear on the poster.",
+  "author": "AF"
+}
 ]
