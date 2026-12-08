@@ -14,7 +14,7 @@ themes = [
                 "The proportion of films passing the test increases over time.",
                 "Women are increasingly present in front of and behind the camera, "
                 "and their representation on screen is receiving greater attention.",
-                "We compute the pass rate for each decade.",
+                "We calculated the pass rate for each decade.",
             ),
             (
                 "Big events (WWII, Hays Code, Netflix, #MeToo)",
@@ -23,15 +23,16 @@ themes = [
                 "End of the Hays Code (1968): more freedom in the scripts. "
                 "Netflix: new producers, maybe more open to diversity. "
                 "#MeToo (2017): a strong awakening in the film industry.",
-                "We examine how pass rates vary before, during and after each period. "
-                "We also compare Netflix films with other recent films.",
+                "We examined how pass rates vary before, during and after each period. "
+                "We also compared Netflix films with other recent films.",
             ),
             (
                 "Remakes vs originals",
-                "Recent remakes pass the test more than the original movies.",
-                "A remake rewrites the story with the eyes of its time, so with more room for female characters.",
-                "We find the titles released in several different years, "
-                "then compare the first version with the latest one.",
+                "Recent remakes have higher pass rates than the original films.",
+                "Remakes often reinterpret the original story to reflect contemporary values, "
+                "potentially giving female characters more prominence.",
+                "We identified films with multiple versions released in different years, "
+                "then compared the earliest version with the most recent one.",
             ),
         ],
     ),
@@ -50,7 +51,7 @@ themes = [
                 "(70 to 80% of action films fail).",
                 "The heroes are mostly men. These films are easily seen as “masculine”.",
                 "We calculate the pass rate of each genre. For crime films, "
-                "we also examine which of the Bechdel Test criteria "
+                "we also examined which of the Bechdel Test criteria "
                 "they most frequently fail to meet.",
             ),
             (
@@ -59,32 +60,33 @@ themes = [
                 "Drama is one of the genres that passes the test the most often (around 65%).",
                 "Romcoms have many female characters, but their conversations are often about a man. "
                 "Dramas leave more room for the relationships between characters.",
-                "We calculate the pass rate of romcoms for each decade, look at which criterion they fail, "
-                "and calculate the pass rate of dramas.",
+                "We calculated the pass rate of romcoms for each decade, examined which criterion they most frequently fail to meet, "
+                "and calculated the pass rate of dramas.",
             ),
             (
                 "Horror, sci-fi, fantasy",
                 "Horror films don't pass the test very often. "
                 "Sci-fi and fantasy films tend to perform well on the test, particularly in recent years.",
-                "In horror, dialogue is often limited: characters spend more time running, hiding and screaming than talking."
+                "In horror, dialogue is often limited: characters spend more time running, hiding and screaming than talking. "
                 "Recent sci-fi and fantasy films feature more female protagonists.",
-                "We examine which Bechdel Test criteria horror films fail to meet "
-                "and track how pass rates for sci-fi and fantasy films have evolved over time.",
+                "We examined which Bechdel Test criteria horror films fail to meet "
+                "and examined how pass rates for sci-fi and fantasy films have evolved over time.",
             ),
             (
                 "Animation and Disney",
-                "Animation is an interesting genre to dig into, "
+                "Animation is a particularly interesting genre to explore, "
                 "as classic Disney films are likely to have low pass rates.",
-                "In classic Disney movies, the heroine is often surrounded by male characters, "
+                "In classic Disney films, the heroine is often surrounded by male characters, "
                 "and her storyline tends to revolve around the prince.",
-                "We calculate the pass rates for animated films in general and Disney films in particular, "
-                "then compare both with the overall average.",
+                "We calculated the pass rates for animated films in general and Disney films in particular, "
+                "then compared both with the overall average.",
             ),
             (
-                "Westerns and sport",
-                "Westerns (and spaghetti westerns) and sport movies are among the worst genres.",
-                "These are very male worlds: cowboys, teams of men, stories of fathers and sons.",
-                "We compute the pass rate of each genre and compare it with the average.",
+                "Westerns and sports",
+                "Westerns (and spaghetti westerns) and sports films are among the genres with the lowest pass rates. ",
+                "These genres often depict male-dominant environments, "
+                "with cowboys, men's sports teams and father-son relationships.",
+                "We calculated the pass rate of each genre and compared it with the overall average.",
             ),
             (
                 "Documentaries",
@@ -105,29 +107,29 @@ themes = [
                 "Our dataset consists predominantly of US films, and we expect similar patterns in pass rates by country of origin and original language.",
                 "The bechdeltest.com website is likely to attract a predominantly English-speaking audience. "
                 "We also expect pass rates to reflect the cultural context in which films are produced.",
-                "We calculate the proportion of US films in our dataset, then compare pass rates by country and original language, "
+                "We calculated the proportion of US films in our dataset, then compared pass rates by country and original language, "
                 "excluding categories with too few films to draw meaningful conclusions.",
             ),
             (
                 "Filming location",
-                "The filming location has no impact.",
-                "The location is mostly a practical choice (costs, sets, funding) made once the script is written. "
-                "The characters and dialogues are already set.",
-                "We compare movies shot in the United States with movies shot elsewhere.",
+                "Filming location is not associated with differences in pass rates.",
+                "The filming location is primarily a practical choice influenced by costs, sets, and funding. "
+                "The characters and dialogue are generally established before filming begins.",
+                "We compared films shot in the United States with movies shot elsewhere.",
             ),
             (
                 "Production companies",
                 "The size of the production company changes the result of the test.",
                 "Major studios bet on “safe” films for a wide audience, often with a male hero. "
                 "Small production companies take more risks and tell other stories.",
-                "We compare the pass rate of major studios (Warner, Universal, Disney…) with those of smaller production companies.",
+                "We compared the pass rates of major studios (Warner, Universal, Disney…) with those of smaller production companies.",
             ),
             (
                 "Budget and box office",
                 "Big-budget films and box office hits are less likely to pass the test.",
                 "Blockbusters are often action or superhero films featuring male protagonists.",
-                "We calculate the pass rate by budget range."
-                "To account for inflation, we compare each film's box office performance "
+                "We calculated the pass rate by budget range. "
+                "To account for inflation, we compared each film's box office performance "
                 "with that of other films released in the same year.",
             ),
         ],
@@ -137,21 +139,22 @@ themes = [
         [
             (
                 "Ratings",
-                "The higher a film's rating, the less it passes the test.",
-                "Many highly rated “great classics” are centered on men.",
-                "We compute the pass rate by IMDb rating range, and the correlation between the rating and the test.",
+                "The higher a film's IMDb rating, the less lilely it is to pass the test.",
+                "Many highly rated classics revolve around male characters.",
+                "We calculate the pass rate by IMDb rating range "
+                "and examined the correlation between IMDb ratings and Bechdel Test scores.",
             ),
             (
                 "Popularity (number of votes)",
-                "The most popular movies (the ones with the most votes) pass the test less.",
-                "The most watched movies are often blockbusters and cult movies, mostly led by men.",
-                "We compute the pass rate by range of IMDb votes.",
+                "Films with the highest number of IMDb votes are less likely to pass the test.",
+                "Popular films are often blockbusters or cult classics featuring male protagonists.",
+                "We calculate the pass rate by grouping films according to their number of IMDb votes.",
             ),
             (
                 "Age rating (MPA)",
-                "Movies rated 18+ don't pass the test much.",
-                "They are often violent movies (action, war, gangsters).",
-                "We compute the pass rate for each rating (G, PG, PG-13, R…).",
+                "Films intended for mature audiences are less likely to pass the test.",
+                "These films often feature violence, particularly in the action, war and crime genres.",
+                "We calculate the pass rate for each MPA rating (G, PG, PG-13, R and NC-17).",
             ),
         ],
     ),
@@ -160,26 +163,30 @@ themes = [
         [
             (
                 "Women directors and writers",
-                "There are few women directors in our data, "
-                "and the pass rate is the same for movies directed by women and by men.",
-                "The movie industry is very male. We thought women directors had to adapt to its codes to succeed, "
-                "and so made movies quite close to the ones made by men.",
-                "We count the movies directed by women and by men, then compare their pass rates "
-                "(also by decade, and for writers).",
+                "Women directors are underrepresented in our dataset, "
+                "and we expect similar pass rates for films directed by women and men.",
+                "The film industry has historically been male-dominated. "
+                "We assumed that women directors had to conform to established industry norms to succeed, "
+                "potentially leading them to make films similar to those directed by men.",
+                "We calculated the number of films directed by women and men and compared their pass rates, "
+                "both overall and by decade. We applied the same approach to screenwriters.",
             ),
             (
                 "Women in the cast",
-                "The more women in the cast, the more movies pass the test.",
-                "More female characters means more chances that two of them talk to each other.",
-                "We compute the share of women among the top 10 actors of each movie, then the pass rate by range.",
+                "The higher the proportion of women in the cast, the more likely a film is to pass the test.",
+                "Having more female characters increases the likelihood of two women interacting on screen.",
+                "We calculate the proportion of women among the ten top-billed cast members of each film, "
+                "then compared pass rates across different proportion ranges.",
+
             ),
             (
                 "Actors and actresses",
-                "Some actors and actresses are almost always on the same side "
-                "(for example Brad Pitt on one side, Kate Winslet on the other). "
-                "Isabelle Huppert's movies don't pass the test much.",
-                "Actors and actresses often choose the same kind of roles throughout their career.",
-                "For each name, we compute the pass rate of the movies where they are among the top 5 billed.",
+                "Films starring certain actors tend to consistently pass or fail the test "
+                "(Brad Pitt and Kate Winslet are contrasting examples). "
+                "We expect films starring Isabelle Huppert to have a low pass rate.",
+                "Actors and actresses often play similar types of roles throughout their careers.",
+                "For each performer, we calculate the pass rate of films "
+                "in which they are among the five top-billed cast members.",
             ),
         ],
     ),
@@ -188,23 +195,24 @@ themes = [
         [
             (
                 "Synopsis and keywords",
-                "The synopsis and the keywords say a lot about the result of the test.",
-                "If the summary talks about a woman (“she”, “her”) or a female friendship, "
-                "the movie has a good chance to pass.",
-                "We compare movies whose synopsis contains “she” or “her” with the others, "
-                "and compute the pass rate of some keywords.",
+                "A film's synopsis and keywords can provide valuable clues as to whether it passes the test.",
+                "Films whose synopsis mentions a woman or a friendship between women "
+                "are more likely to pass the test.",
+                "We compared the pass rates of films whose synopsis contains the pronouns “she” or “her” "
+                "with those of other films, and calculated the pass rates associated with selected keywords.",
             ),
             (
                 "Book adaptations",
-                "Book adaptations pass the test more.",
-                "Novels leave more room for the characters and their relationships.",
-                "We compute the pass rate of movies with the keyword “based on novel or book”.",
+                "Films adapted from books are more likely to pass the test.",
+                "Novels often allow for more in-depth exploration of characters and their relationships.",
+                "We calculated the pass rate of films tagged with the keyword “based on novel or book”.",
             ),
             (
                 "Duration",
-                "The longer the movie, the more chances for two women to talk.",
-                "More time means more scenes and more dialogues.",
-                "We compute the pass rate by duration range (careful: the duration is in seconds in the dataset).",
+                "The longer a film, the more opportunities there are for two women to talk to each other.",
+                "A longer runtime allows for more scenes and dialogue, "
+                "increasing the likelihood of interactions between female characters.",
+                "We calculated the pass rate across different runtime ranges.",
             ),
         ],
     ),
@@ -1007,78 +1015,99 @@ def build_evidence():
     """All the charts of the page, made only once (not at every click)."""
     evidence = {
         "Pass rate over the years": (
-            "Supported, but slowly. From the 1930s to the 1970s, the pass rate stays around 45 to 50%. "
-            "It only starts to rise in the 1980s: 52% in the 1980s, 59% in the 2000s and 68% in the 2020s.",
+            "Supported, although progress has been gradual. "
+            "From the 1930s to the 1970s, the pass rate remained between 45% and 50%. "
+            "It began to rise in the 1980s, reaching 52% in the 1980s, followed by 59% in the 2000s "
+            "and 68% in the 2020s.",
             [chart_pass_rate(per_year)],
         ),
         "Big events (WWII, Hays Code, Netflix, #MeToo)": (
-            "Only partly. WWII does create a peak: 71% of the movies of 1945 pass, then only 41% in 1946. "
-            "The end of the Hays Code in 1968 changes nothing (48% during the code, 45% from 1968 to 1980). "
-            "After #MeToo, the rate goes from 62% (2010–2016) to 68% (2018–2026), but it was already going up. "
-            "And with only 58 Netflix movies in our data, we can't conclude for Netflix.",
+            "Partially supported. A peak occurred at the end of World War II: "
+            "71% of films released in 1945 pass the test, compared with only 41% in 1946. "
+            "The end of the Hays Code in 1968 did not coincide with an increase in the pass rate "
+            "(48% during its enforcement, compared with 45% between 1968 and 1980). "
+            "Following the #MeToo movement, the pass rate rose from 62% (2010–2016) "
+            "to 68% (2018–2026), although it was already trending upwards. "
+            "With only 58 Netflix films in our dataset, the sample is too small to draw meaningful conclusions.",
             [chart_big_events(per_year)],
         ),
         "Remakes vs originals": (
             "Not really. In 56 of the 77 pairs, the remake keeps the result of its original. "
-            "12 remakes pass where the original failed, but 9 do the opposite: "
+            "12 remakes pass when the original failed, but 9 do the opposite: "
             "in the end, 66% of the remakes pass, against 62% of the originals.",
             [chart_remakes(pairs)],
         ),
         "History, war, biopics": (
-            "Supported. The three genres pass less than the average of all movies (58%): "
-            "biopics 54%, history movies 48% and war movies 37%. "
+            "Supported. The three genres have pass rates below the overall average (58%). "
+            "54% for biopics, 48% for historic films and 37% for war films. "
             "War epics are among the worst of all genres: only 16% of them pass.",
             [chart_genres(genres, ["History", "War", "War Epic", "Biography"], AVERAGE)],
         ),
         "Action, adventure, thriller, crime": (
-            "Supported, but less than we thought. The four genres pass less than the average (58%): "
-            "action 45%, crime 46%, adventure 50% and thriller 52%. "
-            "But 55% of action movies fail, not 70 to 80%. "
-            "Crime movies don't stop where we expected: they often have two named women, "
-            "but in 31% of them the women never talk to each other (21% for all movies).",
+            "Supported, although the gap is smaller than expected. "
+            "All four genres have pass rates below the overall average (58%): "
+            "45% for action, 46% for crime, 50% for adventure and 52% for thrillers. "
+            "However, 55% of action films fail the test, rather than the anticipated 70–80%. "
+            "Crime films often feature two named women, but 31% fail to meet the second criterion: "
+            "a conversation between them, compared with 21% of films overall.",
             [chart_genres(genres, ["Action", "Adventure", "Thriller", "Crime"], AVERAGE),
              chart_stops(stops_action_crime)],
         ),
         "Romcoms and drama": (
-            "Mostly wrong. Romantic comedies were never bad: they pass more than the average in every decade "
-            "(62% before 2000), and even more since 2000 (74%). "
-            "Their weak point is the one we expected: when they fail, it is often because the women only talk "
-            "about a man (17% of romcoms before 2000, against 10% of all movies). "
-            "Dramas pass 59%, just like the average (58%), not 65%.",
+            "Mostly rejected. Contrary to our expectations, romantic comedies have "
+            "above-average pass rates in every decade, with 62% before 2000 "
+            "and 74% since 2000. "
+            "However, the third criterion proves particularly challenging, as expected: "
+            "17% of romantic comedies released before 2000 fail because their female characters "
+            "only talk about men, compared with 10% of films overall. "
+            "The pass rate for dramas (59%) is close to the overall average (58%), "
+            "rather than the expected 65%.",
             [chart_romcom_decades(romcom_decades), chart_stops(stops_romcom_drama)],
         ),
         "Horror, sci-fi, fantasy": (
-            "Rejected. Horror is in fact one of the genres that pass the most: 67%, against 58% for all movies. "
-            "And its women talk to each other more than in other movies: only 16% of horror movies have "
-            "two named women who never talk, against 21% of all movies. "
-            "Sci-fi and fantasy do improve a lot (sci-fi: 38% before 2000, 57% since; fantasy: 46%, then 64%), "
-            "but they only catch up with the average: sci-fi still passes less than most movies.",
+            "Rejected. Contrary to our expectations, horror has one of the highest pass rates "
+            "across all genres (67%, compared with 58% overall). "
+            "Female characters are also more likely to interact with each other: "
+            "only 16% of horror films fail to meet the second criterion, compared with 21% of films overall. "
+            "Pass rates for sci-fi and fantasy films have increased considerably since 2000 "
+            "(from 38% to 57% for sci-fi and from 46% to 64% for fantasy). "
+            "However, sci-fi remains slightly below the overall average, while fantasy now exceeds it.",
             [chart_stops(stops_horror_scifi), chart_genre_decades(genre_decades)],
         ),
         "Animation and Disney": (
-            "Rejected. Animation passes 59%, just like the average (58%), "
-            "and so do the 74 Disney animated movies of our data (58%). "
-            "The classic princesses do pass: Snow White, Cinderella, Sleeping Beauty, The Little Mermaid, "
-            "Beauty and the Beast, Pocahontas, Mulan. The Disney movies that fail are rather stories of boys "
-            "and animals: Pinocchio, Bambi, The Jungle Book, The Lion King, Aladdin. "
-            "Since 2008, 21 of the 23 Disney movies pass.",
+            "Rejected. Animated films have a pass rate of 59%, close to the overall average (58%), "
+            "as do the 74 Disney animated films in our dataset (58%). "
+            "Contrary to our expectations, classic Disney princess films pass the test: "
+            "Snow White, Cinderella, Sleeping Beauty, The Little Mermaid, "
+            "Beauty and the Beast, Pocahontas and Mulan. "
+            "Films that fail tend to revolve around male protagonists or animal characters, "
+            "such as Pinocchio, Bambi, The Jungle Book, The Lion King and Aladdin. "
+            "Of the 23 Disney films released since 2008 in our dataset, 21 pass the test.",
             [chart_genres(genres, ["Animation", "Hand-Drawn Animation", "Computer Animation"], AVERAGE),
              chart_disney(disney)],
         ),
-        "Westerns and sport": (
-            "Supported. Westerns are the worst of the main genres: only 25% pass, against 58% for all movies. "
-            "Sport movies are not far behind, with 37%, like war movies. "
-            "Spaghetti westerns are even worse: only 1 of our 21 spaghetti westerns passes. "
-            "These are very male worlds: 22% of westerns and 48% of spaghetti westerns "
-            "don't even have two named women, against 11% of all movies.",
+        "Westerns and sports": (
+            "Supported. Westerns have the lowest pass rate among the main genres "
+            "(25%, compared with 58% overall). "
+            "Sports films and war films also have particularly low pass rates (37%). "
+            "Spaghetti westerns perform even more poorly, with only one of the 21 films "
+            "in our dataset passing the test. "
+            "These genres tend to feature predominantly male characters: "
+            "22% of westerns and 48% of spaghetti westerns fail to meet the first criterion "
+            "(featuring at least two named women), compared with 11% of films overall.",
             [chart_genres(genres, ["Western", "Sport"], AVERAGE), chart_stops(stops_westerns_sport)],
         ),
         "Documentaries": (
-            "Supported. Documentaries pass less than the average: 41%, against 58% for all movies. "
-            "But that's because 43% of them don't even have two named women, against 11% of all movies: "
-            "people talk to the camera, and they are often not named. "
-            "Once a documentary has two named women, it passes more than other movies: 72%, against 64%. "
-            "Docudramas, which are acted like fiction, almost always have two named women (93%).",
+            "Supported. Documentaries have a lower pass rate than the overall average "
+            "(41%, compared with 58%). "
+            "This can largely be explained by the fact that 43% fail to meet the first criterion, "
+            "compared with 11% of films overall. "
+            "Documentaries often rely on direct-to-camera interviews, "
+            "and the people featured are not always named. "
+            "Among films that meet the first criterion, documentaries have a higher pass rate "
+            "than other films (72%, compared with 64%). "
+            "Docudramas, which incorporate dramatized scenes, almost always meet "
+            "the first criterion (93%).",
             [chart_stops(stops_documentaries), chart_doc_compare(doc_compare)],
         ),
         "Countries and languages": (
