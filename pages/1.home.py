@@ -2,6 +2,26 @@ import streamlit as st
 from pathlib import Path
 import base64
 
+st.markdown("""
+<style>
+h1 {
+    font-weight: 700 !important;
+}
+
+h2, h3 {
+    color: #843449 !important;
+    font-weight: 700 !important;
+}
+
+h3#two-women,
+h3#a-conversation,
+h3#another-topic {
+    color: #171717 !important;
+    font-weight: 400 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # Define the project root directory to access local image files
 BASE_DIR = Path(__file__).resolve().parent.parent
 
