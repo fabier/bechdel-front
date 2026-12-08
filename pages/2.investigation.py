@@ -667,12 +667,12 @@ def chart_disney(disney):
     return fig
 
 def disney_arrow(fig):
-    """Streamlit menu above the Disney chart: an arrow points to the chosen movie."""
+    """Streamlit menu above the Disney chart: an arrow points to the chosen film."""
     titles = disney.sort_values("title")
     choice = st.selectbox(
-        "Find a Disney movie",
+        "Find a Disney film",
         options=[None] + list(titles.index),
-        format_func=lambda i: "Choose a movie..." if i is None
+        format_func=lambda i: "Choose a film..." if i is None
         else f"{titles.loc[i, 'title']} ({titles.loc[i, 'year']})",
         key="disney-movie",
     )
