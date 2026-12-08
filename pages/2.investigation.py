@@ -651,24 +651,31 @@ def chart_disney(disney):
         margin=dict(t=110, l=200),          # l = room on the left for the names of the criteria
     )
 
-    # Menu to choose a movie: an arrow points to its dot
-    buttons = [dict(label="Choose a movie...", method="relayout", args=[{"annotations": []}])]
-    for _, movie in disney.sort_values("title").iterrows():
-        arrow = dict(
-            x=movie["year"], y=movie["score"],
-            text=f"<b>{movie['title']}</b> ({movie['year']})<br>{SCORE_NAMES[movie['score']]}",
-            showarrow=True, arrowhead=2, arrowcolor=TEXT,
-            ax=0, ay=45 if movie["score"] == 3 else -45,      # below the top row, above the others
-            bgcolor="white", bordercolor=RED, borderpad=4,
-        )
-        buttons.append(dict(label=f"{movie['title']} ({movie['year']})", method="relayout",
-                            args=[{"annotations": [arrow]}]))
-    fig.update_layout(updatemenus=[dict(
-        type="dropdown", buttons=buttons, x=1, y=1.02, xanchor="right", yanchor="bottom",
-        bgcolor="white", font=dict(family="Courier New"),
-    )])
+    fig.update_layout(meta="disney")    # the movie menu is added above the chart (see disney_arrow)
     return fig
 
+def disney_arrow(fig):
+    """Streamlit menu above the Disney chart: an arrow points to the chosen movie."""
+    titles = disney.sort_values("title")
+    choice = st.selectbox(
+        "Find a Disney movie",
+        options=[None] + list(titles.index),
+        format_func=lambda i: "Choose a movie..." if i is None
+        else f"{titles.loc[i, 'title']} ({titles.loc[i, 'year']})",
+        key="disney-movie",
+    )
+    if choice is None:
+        return fig
+    movie = titles.loc[choice]
+    fig = go.Figure(fig)    # a copy: the chart in memory stays clean
+    fig.add_annotation(
+        x=movie["year"], y=movie["score"],
+        text=f"<b>{movie['title']}</b> ({movie['year']})<br>{SCORE_NAMES[movie['score']]}",
+        showarrow=True, arrowhead=2, arrowcolor=TEXT,
+        ax=0, ay=45 if movie["score"] == 3 else -45,      # below the top row, above the others
+        bgcolor="white", bordercolor=RED, borderpad=4,
+    )
+    return fig
 
 def chart_doc_compare(doc_compare):
     """2.7 Pass rate of documentaries and all movies, with and without the movies lacking 2 named women."""
@@ -1541,6 +1548,8 @@ def verdict(title: str, number: str) -> None:
         text, charts = EVIDENCE[title]
         st.markdown(text)
         for fig in charts:
+            if fig.layout.meta == "disney":
+                fig = disney_arrow(fig)
             st.plotly_chart(fig, width="stretch", theme=None)    # theme=None: keep our colors and fonts
     else:
         st.markdown('<div class="evidence-soon">The evidence (charts) is coming soon.</div>', unsafe_allow_html=True)
