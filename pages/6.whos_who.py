@@ -7,16 +7,39 @@ import plotly.graph_objects as go
 import streamlit as st
 
 DATA_FILE = "data/actor_profiles.json"
-# Buttons of the page: name -> (job, TMDB gender codes, singular word)
-# Later: add "Studios" here with their own data.
-# Tabs of the page: name -> job. Later: add "Studios" here with their own data.
-TABS = {"Actors & actresses": "actor", "Directors": "director"}
+# Tabs of the page: name -> job (the "job" field of the JSON)
+TABS = {"Actors & actresses": "actor", "Directors": "director", "Screenwriters": "writer",
+        "Producers": "producer", "Studios": "studio"}
 # Filter under "The Top 50": label -> (TMDB gender codes, singular word)
 FILTERS = {
     "actor": {"Both": ((1, 2), "actor or actress"), "Actors": ((2,), "actor"),
               "Actresses": ((1,), "actress")},
     "director": {"Both": ((1, 2), "director"), "Men": ((2,), "male director"),
                  "Women": ((1,), "female director")},
+    "writer": {"Both": ((1, 2), "screenwriter"), "Men": ((2,), "male screenwriter"),
+               "Women": ((1,), "female screenwriter")},
+    "producer": {"Both": ((1, 2), "producer"), "Men": ((2,), "male producer"),
+                 "Women": ((1,), "female producer")},
+    "studio": {"All": ((0,), "studio")},      # a studio has no gender: no filter
+}
+# Texts of the crew tabs (everything except actors)
+WOMAN_WRITER = ("woman_writer", "Films with a woman writer",
+                "Share of their films with at least one woman in the writing team.")
+WOMAN_DIRECTOR = ("woman_director", "Films directed by a woman",
+                  "Share of their films with at least one woman director.")
+CREW = {
+    "director": {"films_of": "the films directed by", "intro": "directors who made at least 5",
+                 "co_stars": "Favorite actors", "writers": "Favorite screenwriters",
+                 "metric": WOMAN_WRITER},
+    "writer": {"films_of": "the films written by", "intro": "screenwriters who wrote at least 5",
+               "co_stars": "Favorite directors", "writers": "Frequent co-writers",
+               "metric": WOMAN_DIRECTOR, "credits": True},
+    "producer": {"films_of": "the films produced by", "intro": "producers of at least 5",
+                 "co_stars": "Favorite directors", "writers": "Frequent co-producers",
+                 "metric": WOMAN_DIRECTOR},
+    "studio": {"films_of": "the films made by", "intro": "production companies with at least 10",
+               "co_stars": "Favorite directors", "writers": "Favorite stars",
+               "metric": WOMAN_DIRECTOR},
 }
 DATASET_PASS_RATE = 57.5  # % of the 11,027 rated movies that pass the test
 
@@ -65,8 +88,8 @@ st.markdown("""
 [class*="st-key-idtab-"] button p {
     font-family: "Courier New", monospace !important;
     font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 1px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     color: #2B2523 !important;
 }
@@ -157,7 +180,7 @@ def role_mix(person):
     if not total:
         return "Not available in our data"
     parts = sorted(types.items(), key=lambda item: -item[1])
-    return " · ".join(f"{n / total:.0%} {ROLE_NAMES[kind]}" for kind, n in parts)
+    return " · ".join(f"{n / total:.0%} {ROLE_NAMES.get(kind, kind.lower())}" for kind, n in parts)
 
 
 st.caption("CAST & CREW / WHO'S WHO")
@@ -180,8 +203,9 @@ st.markdown(
 )
 category = names[open_tab]
 job = TABS[category]
-is_director = job == "director"
-everyone, movies = load_data(job, (1, 2))
+is_director = job != "actor"     # crew layout (directors, writers, producers, studios): no lead roles
+crew = CREW.get(job, {})
+everyone, movies = load_data(job, tuple(g for genders, _ in FILTERS[job].values() for g in genders))
 if not everyone:
     st.warning("No data for this tab yet. Run rebuild_actor_profiles.py in your notebook, "
                "then restart the front.")
@@ -190,11 +214,26 @@ if not everyone:
 
 # Display helpers
 
-def show_field(label, value):
+def show_field(label, value, html=False):
+    """A small label + its value. html=True: the value is already safe HTML (italic titles)."""
+    text = (value or "Unknown") if html else escape(str(value or "Unknown"))
     st.markdown(f"""
 <div class="movie-label">{escape(label)}</div>
-<div class="movie-value">{escape(str(value or "Unknown"))}</div>
+<div class="movie-value">{text}</div>
 """, unsafe_allow_html=True)
+
+
+def film_title(imdb):
+    """Title in italics + year, e.g. <i>Scream</i> (1996)."""
+    return f"<i>{escape(movies[imdb]['title'])}</i> ({movies[imdb]['year']})"
+
+
+def character_html(example):
+    """'Miranda Priestly (The Devil Wears Prada)' -> the film title in italics."""
+    character, _, title = example.rpartition(" (")
+    if not character:
+        return escape(example)
+    return f"{escape(character)} (<i>{escape(title.rstrip(')'))}</i>)"
 
 
 def small_layout(fig, height=260):
@@ -325,7 +364,7 @@ def show_poster(column, movie):
         status = "✓ Pass" if movie["score"] == 3 else "✕ Fail"
         color = GREEN if movie["score"] == 3 else RED
         st.markdown(
-            f"<div class='poster-score'><b>{escape(movie['title'])}</b> ({movie['year']})<br>"
+            f"<div class='poster-score'><b><i>{escape(movie['title'])}</i></b> ({movie['year']})<br>"
             f"<span style='color:{color}'>{status} · {movie['score']}/3</span></div>",
             unsafe_allow_html=True,
         )
@@ -340,7 +379,7 @@ def verdict(person):
     else:
         compare = f"{-gap:.0f} points below the average {word}"
     name = f"<b>{escape(person['name'])}</b>"
-    films_of = f"the films directed by {name}" if is_director else f"the films {name} appeared in"
+    films_of = f"{crew['films_of']} {name}" if is_director else f"the films {name} appeared in"
     return (
         f"Of {films_of}, <b>{person['pass_rate']:.0f}%</b> pass the Bechdel test, "
         f"{compare} ({average_rate:.0f}%)."
@@ -351,8 +390,8 @@ def verdict(person):
 
 if is_director:
     st.write(
-        f"Do their films pass the Bechdel test? Explore {len(everyone):,} directors "
-        f"who made at least 5 rated films: pick a name in the Top 50 or search for it."
+        f"Do their films pass the Bechdel test? Explore {len(everyone):,} {crew['intro']} "
+        f"rated films: pick a name in the Top 50 or search for it."
     )
 else:
     st.write(
@@ -366,7 +405,10 @@ st.divider()
 st.caption("01 / TOP 50")
 st.subheader("The Top 50")
 
-show = st.segmented_control("Show", list(FILTERS[job]), default="Both", key=f"show_{job}") or "Both"
+choices = list(FILTERS[job])
+show = choices[0]
+if len(choices) > 1:
+    show = st.segmented_control("Show", choices, default=choices[0], key=f"show_{job}") or choices[0]
 gender, word = FILTERS[job][show]
 article = "an" if word[0] in "aeiou" else "a"
 people = [p for p in everyone if p["gender"] in gender]
@@ -414,6 +456,8 @@ top_table = pd.DataFrame({
 })
 if is_director:
     top_table = top_table.drop(columns="Lead roles")
+if not any(top_table["Photo"]):          # no photos (studios): no empty column
+    top_table = top_table.drop(columns="Photo")
 
 event = st.dataframe(
     paper_table(top_table),
@@ -478,7 +522,7 @@ with left:
         st.caption(person["name"])
     elif poster:
         st.image(poster, use_container_width=True)
-        st.caption(f"Best known for: {movies[famous[0]]['title']}")
+        st.caption(f"Best known for: *{movies[famous[0]]['title']}*")
 
 with right:
     st.markdown(f"""
@@ -493,21 +537,21 @@ with right:
     if is_director:
         show_field("In our catalog", f"{person['first_year']}–{person['last_year']} · "
                    f"{person['movies']} rated films")
-        show_field("Best known for", ", ".join(
-            f"{movies[i]['title']} ({movies[i]['year']})" for i in famous[:3]))
-        show_field("Favorite actors", ", ".join(
+        show_field("Best known for", ", ".join(film_title(i) for i in famous[:3]), html=True)
+        if crew.get("credits"):
+            show_field("Type of credits", role_mix(person))
+        show_field(crew["co_stars"], ", ".join(
             f"{name} ({n} film{'s' if n > 1 else ''})" for name, n in person["co_stars"][:4]))
-        show_field("Favorite screenwriters", ", ".join(
+        show_field(crew["writers"], ", ".join(
             f"{name} ({n} film{'s' if n > 1 else ''})" for name, n in person.get("writers", [])[:3])
             or "Not available in our data")
     else:
         show_field("Type of roles", role_mix(person))
-        show_field("Example characters", ", ".join(person.get("examples") or [])
-                   or "Not available in our data")
+        show_field("Example characters", ", ".join(character_html(e) for e in person.get("examples") or [])
+                   or "Not available in our data", html=True)
         show_field("In our catalog", f"{person['first_year']}–{person['last_year']} · "
                    f"{person['movies']} rated films · {person['lead']} lead roles")
-        show_field("Best known for", ", ".join(
-            f"{movies[i]['title']} ({movies[i]['year']})" for i in famous[:3]))
+        show_field("Best known for", ", ".join(film_title(i) for i in famous[:3]), html=True)
         show_field("Favorite director", ", ".join(
             f"{name} ({n} film{'s' if n > 1 else ''})" for name, n in directors.most_common(2)))
         show_field("Frequent co-stars", ", ".join(
@@ -520,9 +564,9 @@ a.metric("Pass rate", f"{person['pass_rate']:.0f}%",
          f"{person['pass_rate'] - average_rate:+.0f} pts vs avg {word}")
 b.metric("Average score", f"{person['mean_score']:.1f} / 3")
 if is_director:
-    known = [movies[i].get("woman_writer") for i in films if movies[i].get("woman_writer") is not None]
-    c.metric("Films with a woman writer", f"{sum(known) / len(known):.0%}" if known else "–",
-             help="Share of their films with at least one woman in the writing team.")
+    field, label, help_text = crew["metric"]
+    known = [movies[i].get(field) for i in films if movies[i].get(field) is not None]
+    c.metric(label, f"{sum(known) / len(known):.0%}" if known else "–", help=help_text)
 else:
     c.metric("Lead roles", f"{person['lead_share']:.0%}")
 d.metric("Women in top 5 cast", f"{sum(women) / len(women):.0%}" if women else "–",
