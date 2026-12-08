@@ -179,5 +179,17 @@
   },
   "comments": "Adding visual features reduces binary accuracy from 72.1% to 54.6%, due to an incorrect classification when two women do not appear on the poster.",
   "author": "AF"
+},
+{
+  "date": "2026-12-08",
+  "name": "Hybrid ML + NLP + TensorFlow",
+  "model_type": "CatBoost + HistGradientBoostingClassifier + LogisticRegression + TensorFlow",
+  "input_data": "Year, duration, global rating, budget, genres, original language, cast and crew gender features, synopsis and keywords encoded with MiniLM and TF-IDF.",
+  "performance": {
+    "multiclass_accuracy": 68.59,
+    "binary_accuracy": 77.52
+  },
+  "comments": "Combines hierarchical ML classifiers and NLP predictions with an ordinal TensorFlow residual network.",
+  "author": "AF"
 }
 ]
