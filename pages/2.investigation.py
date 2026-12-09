@@ -449,7 +449,7 @@ def chart_remakes(pairs):
 # The main genres of IMDb (the dataset also has many sub-genres, like "War Epic" or "Teen Horror")
 MAIN_GENRES = [
     "Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama",
-    "Family", "Fantasy", "Film-Noir", "History", "Horror", "Music", "Musical", "Mystery",
+    "Family", "Fantasy", "Film-Noir", "Historical", "Horror", "Music", "Musical", "Mystery",
     "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western",
 ]
 
@@ -1193,7 +1193,7 @@ def build_evidence():
             "Supported. The three genres have pass rates below the overall average (58%). "
             "54% for biopics, 48% for historical films and 37% for war films. "
             "War epics have one of the lowest pass rates across all genres, at just 16%. ",
-            [chart_genres(genres, ["History", "War", "War Epic", "Biography"], AVERAGE)],
+            [chart_genres(genres, ["Historical", "War", "War Epic", "Biography"], AVERAGE)],
         ),
         "Action, adventure, thriller, crime": (
             "Supported, although the gap is smaller than expected. "
