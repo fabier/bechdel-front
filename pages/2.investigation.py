@@ -40,7 +40,7 @@ themes = [
         "Genres",
         [
             (
-                "History, war, biopics",
+                "Historical films, war films, biopics",
                 "Historical films, war films and biopics don't pass the test very often.",
                 "They are usually about the lives of kings, generals, soldiers or male historical figures.",
                 "We calculated the pass rate of each genre and compare it with the average.",
@@ -67,10 +67,11 @@ themes = [
                 "Horror, sci-fi, fantasy",
                 "Horror films don't pass the test very often. "
                 "Sci-fi and fantasy films tend to perform well on the test, particularly in recent years.",
-                "In horror, dialogue is often limited: characters spend more time running, hiding and screaming than talking. "
+                "We assumed that dialogue in horror film would be limited, "
+                "as characters often spend more time running, hiding and screaming than talking. "
                 "Recent sci-fi and fantasy films feature more female protagonists.",
                 "We examined which Bechdel Test criteria horror films fail to meet "
-                "and examined how pass rates for sci-fi and fantasy films have evolved over time.",
+                "and how pass rates for sci-fi and fantasy films have evolved over time.",
             ),
             (
                 "Animation and Disney",
@@ -238,7 +239,7 @@ ANSWERS = {
     "Pass rate over time": "supported",
     "Big events (WWII, Hays Code, Netflix, #MeToo)": "inconclusive",
     "Remakes vs originals": "rejected",
-    "History, war, biopics": "supported",
+    "Historical films, war films, biopics": "supported",
     "Action, adventure, thriller, crime": "supported",
     "Romcoms and drama": "rejected",
     "Horror, sci-fi, fantasy": "rejected",
@@ -1188,7 +1189,7 @@ def build_evidence():
             "in the end, 66% of the remakes pass, against 62% of the originals.",
             [chart_remakes(pairs)],
         ),
-        "History, war, biopics": (
+        "Historical films, war films, biopics": (
             "Supported. The three genres have pass rates below the overall average (58%). "
             "54% for biopics, 48% for historical films and 37% for war films. "
             "War epics have one of the lowest pass rates across all genres, at just 16%. ",
