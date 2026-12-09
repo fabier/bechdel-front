@@ -251,6 +251,14 @@ def small_layout(fig, height=260):
     return fig
 
 
+def lines_between_bars(fig, n):
+    """Horizontal bars: grid lines BETWEEN the bars (not through them), so they never cross the labels."""
+    for k in range(n - 1):
+        fig.add_hline(y=k + 0.5, line_color="#C9B48E", line_width=1, layer="below")
+    fig.update_yaxes(showgrid=False)
+    return fig
+
+
 def paper_table(table):
     """Same paper color as the page for the cells of a table."""
     return table.style.set_properties(**{"background-color": "#F8F0E3", "color": "#2B2523"})
@@ -290,7 +298,8 @@ def chart_scores(films):
     ))
     fig.update_layout(title="Bechdel score of the films", xaxis_title="Number of films")
     fig.update_yaxes(autorange="reversed")
-    return small_layout(fig)
+    fig.update_xaxes(range=[0, max(values) * 1.15])  # room for the number at the end of the longest bar
+    return lines_between_bars(small_layout(fig), len(values))
 
 
 def chart_genres(films):
@@ -313,7 +322,7 @@ def chart_genres(films):
     ))
     fig.update_layout(title="Pass rate by genre", xaxis_title="Pass rate (%)")
     fig.update_xaxes(range=[0, 135])
-    return small_layout(fig, 300)
+    return lines_between_bars(small_layout(fig, 300), len(table))
 
 
 def chart_lead(person):
@@ -335,6 +344,7 @@ def chart_lead(person):
     ))
     fig.update_layout(title="Pass rate: lead vs supporting roles", yaxis_title="Pass rate (%)")
     fig.update_yaxes(range=[0, 115])
+    fig.update_xaxes(showgrid=False)  # no vertical line through the bars and their labels
     return small_layout(fig, 300)
 
 
@@ -354,6 +364,7 @@ def chart_decades(films):
     ))
     fig.update_layout(title="Career by decade (label = pass rate)", yaxis_title="Number of films")
     fig.update_yaxes(range=[0, table["size"].max() * 1.25])
+    fig.update_xaxes(showgrid=False)  # no vertical line through the bars and their labels
     return small_layout(fig, 280)
 
 
