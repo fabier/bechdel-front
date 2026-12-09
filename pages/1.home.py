@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # -------------------- CINEMA BANNER --------------------
 
-st.image("images/alice_guy.jpg", width="stretch")
+st.image("images/alice_guy.png", width="stretch")
 
 st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
 

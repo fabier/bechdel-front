@@ -34,7 +34,11 @@ MODEL_HISTORY = sorted(
     key=lambda model: datetime.fromisoformat(model["date"]),
 )
 
-st.title("Model Experiments :material/science:")
+# -------------------- CINEMA BANNER --------------------
+st.image("images/colossus.jpg", width="stretch")
+st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent - Bechdel Test: Failed ✗ (0 out of 3 criteria met)")
+st.space("medium")
+st.title("Model Experiments")
 st.caption("DATA SCIENCE / MODEL DEVELOPMENT")
 st.write(
     "Follow the models explored during our investigation, from a year-only baseline "
