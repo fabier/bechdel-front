@@ -43,8 +43,8 @@ CREW = {
 }
 DATASET_PASS_RATE = 57.5  # % of the 11,027 rated movies that pass the test
 
-RED, GREEN, INK = "#A3223D", "#326448", "#2B2523"
-SCORE_COLORS = ["#A3223D", "#C9604A", "#D9A25B", "#326448"]
+RED, GREEN, INK = "#843449", "#326448", "#2B2523"
+SCORE_COLORS = ["#843449", "#C9604A", "#D9A25B", "#326448"]
 SCORE_LABELS = [
     "0 · Fewer than two women",
     "1 · Women don't talk",
@@ -72,7 +72,7 @@ st.markdown("""
 
 /* Folder tabs under the title (one per category) */
 .st-key-idtabs {
-    border-bottom: 4px solid #A3223D;
+    border-bottom: 4px solid #843449;
     gap: 0;
 }
 .st-key-idtabs [data-testid="stHorizontalBlock"] { gap: 8px; }
@@ -93,10 +93,10 @@ st.markdown("""
     text-transform: uppercase;
     color: #2B2523 !important;
 }
-[class*="st-key-idtab-"] button:hover { background: #FAF5EA; border-color: #A3223D; }
+[class*="st-key-idtab-"] button:hover { background: #FAF5EA; border-color: #843449; }
 [class*="st-key-idtab-"] button:focus:not(:active) { border-color: #C9B48E; }
 .movie-label {
-    color: #A3223D;
+    color: #843449;
     font: 12px "Courier New", monospace;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -115,8 +115,8 @@ st.markdown("""
 .id-card h2 { margin: 0 0 4px 0; }
 .badge {
     display: inline-block;
-    border: 1px solid #A3223D;
-    color: #A3223D;
+    border: 1px solid #843449;
+    color: #843449;
     border-radius: 3px;
     padding: 1px 8px;
     font: 12px "Courier New", monospace;
@@ -196,8 +196,8 @@ with st.container(key="idtabs"):
             st.rerun()
 open_tab = min(st.session_state["id_tab"], len(names) - 1)
 st.markdown(
-    f"<style>.st-key-idtab-{open_tab} button {{ background: #A3223D; border-color: #A3223D; }}"
-    f".st-key-idtab-{open_tab} button:hover {{ background: #A3223D; }}"
+    f"<style>.st-key-idtab-{open_tab} button {{ background: #843449; border-color: #843449; }}"
+    f".st-key-idtab-{open_tab} button:hover {{ background: #843449; }}"
     f".st-key-idtab-{open_tab} button p {{ color: #FFFFFF !important; }}</style>",
     unsafe_allow_html=True,
 )
