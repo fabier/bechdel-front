@@ -40,7 +40,7 @@ themes = [
         "Genres",
         [
             (
-                "History, war, biopics",
+                "Historical, war, biopics",
                 "Historical films, war films and biopics don't pass the test very often.",
                 "They are usually about the lives of kings, generals, soldiers or male historical figures.",
                 "We calculated the pass rate of each genre and compare it with the average.",
@@ -238,7 +238,7 @@ ANSWERS = {
     "Pass rate over time": "supported",
     "Big events (WWII, Hays Code, Netflix, #MeToo)": "inconclusive",
     "Remakes vs originals": "rejected",
-    "History, war, biopics": "supported",
+    "Historical, war, biopics": "supported",
     "Action, adventure, thriller, crime": "supported",
     "Romcoms and drama": "rejected",
     "Horror, sci-fi, fantasy": "rejected",
@@ -448,7 +448,7 @@ def chart_remakes(pairs):
 # The main genres of IMDb (the dataset also has many sub-genres, like "War Epic" or "Teen Horror")
 MAIN_GENRES = [
     "Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama",
-    "Family", "Fantasy", "Film-Noir", "History", "Horror", "Music", "Musical", "Mystery",
+    "Family", "Fantasy", "Film-Noir", "Historical", "Horror", "Music", "Musical", "Mystery",
     "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western",
 ]
 
@@ -1188,11 +1188,11 @@ def build_evidence():
             "in the end, 66% of the remakes pass, against 62% of the originals.",
             [chart_remakes(pairs)],
         ),
-        "History, war, biopics": (
+        "Historical, war, biopics": (
             "Supported. The three genres have pass rates below the overall average (58%). "
             "54% for biopics, 48% for historical films and 37% for war films. "
             "War epics have one of the lowest pass rates across all genres, at just 16%. ",
-            [chart_genres(genres, ["History", "War", "War Epic", "Biography"], AVERAGE)],
+            [chart_genres(genres, ["Historical", "War", "War Epic", "Biography"], AVERAGE)],
         ),
         "Action, adventure, thriller, crime": (
             "Supported, although the gap is smaller than expected. "
