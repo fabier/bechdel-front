@@ -131,6 +131,53 @@ with col3:
 
 st.divider()
 
+# -------------------- HOW FILMS SCORE --------------------
+# Numbers computed once on the 11,027 rated films of the dataset (no data loaded here)
+SCORES = [
+    # (score, label, what it means, % of films, colour of the bar, colour of the text)
+    (0, "Fail at step 1", "Fewer than two named women", 10.8, "#F6D9DF", "#171717"),
+    (1, "Fail at step 2", "They never talk to each other", 21.4, "#EBB3BE", "#171717"),
+    (2, "Fail at step 3", "They only talk about a man", 10.3, "#D47787", "#171717"),
+    (3, "Pass", "They talk about something else", 57.5, "#A3223D", "#FFFFFF"),
+]
+
+st.subheader("How Do Films Score?")
+
+st.write(
+    "Out of 11,027 rated films, a bit more than half pass the test. "
+    "Here is where the others stop."
+)
+
+# One horizontal bar split into the 4 scores (shades of the main red),
+# with a legend under it (the colour is never the only clue)
+bar, legend = "", ""
+for score, label, meaning, pct, colour, text in SCORES:
+    bar += (f'<div style="width:{pct}%; background:{colour}; color:{text}; '
+            f'display:flex; align-items:center; justify-content:center; '
+            f'font-family:\'Courier New\', monospace; font-weight:700; font-size:15px;">'
+            f'{pct:.1f}%</div>')
+    legend += (f'<div style="display:flex; align-items:center; gap:8px; font-size:14px;">'
+               f'<span style="width:14px; height:14px; border-radius:2px; background:{colour}; '
+               f'border:1px solid #D8C6A4; flex-shrink:0;"></span>'
+               f'<span><b style="color:#843449;">{label}</b> '
+               f'<span style="color:#555555;">· {meaning.lower()}</span></span></div>')
+
+st.markdown(
+    f'''
+<div style="display:flex; height:42px; border-radius:4px; overflow:hidden;
+            border:1px solid #D8C6A4; margin-top:8px;">{bar}</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; margin-top:12px;">{legend}</div>
+''',
+    unsafe_allow_html=True,
+)
+
+st.divider()
+
+
+
+
+
+
 # -------------------- LIMITATIONS --------------------
 
 st.markdown("""
@@ -151,3 +198,55 @@ a film is sexist.
 Nevertheless, the test provides a useful indicator
 for studying the representation of women in cinema.
 """, unsafe_allow_html=True)
+
+
+st.divider()
+
+# -------------------- HOW REPRESENTATIVE IS OUR DATA? --------------------
+# Share of the IMDb tops that have a Bechdel score in our data
+# (computed once on our 108,780-film catalogue, 11,027 with a Bechdel score)
+TOPS = [100, 200, 500, 1000]
+COVERAGE = {
+    "Most-voted films on IMDb": [100.0, 100.0, 99.8, 99.4],
+    "Best-rated films on IMDb (25,000+ votes)": [80.0, 74.5, 75.4, 78.8],
+}
+
+st.subheader("How Representative Is Our Data?")
+
+st.write(
+    "The Bechdel scores come from bechdeltest.com, where volunteers rate the films they watch. "
+    "So we checked how many of the most-watched and best-rated films on IMDb have a score."
+)
+
+header = "".join(f'<th style="text-align:center; padding:6px 10px;">Top {n:,}</th>' for n in TOPS)
+rows = ""
+for name, shares in COVERAGE.items():
+    cells = "".join(
+        f'<td style="padding:6px 10px; text-align:center;">'
+        f'<div style="font-family:\'Courier New\', monospace; font-weight:700;">{share:.1f}%</div>'
+        f'<div style="height:6px; background:#F2E5E8; border-radius:3px; margin-top:4px;">'
+        f'<div style="width:{share}%; height:6px; background:#A3223D; border-radius:3px;"></div></div>'
+        f'</td>'
+        for share in shares
+    )
+    rows += f'<tr style="border-top:1px solid #D8C6A4;"><td style="padding:6px 10px;">{name}</td>{cells}</tr>'
+
+st.markdown(
+    f'''
+<table style="width:100%; border-collapse:collapse; font-size:14px; margin-top:8px;">
+<caption style="caption-side:bottom; text-align:left; color:#555555; font-size:13px; padding-top:8px;">
+Share of each IMDb top that has a Bechdel score in our data.
+</caption>
+<thead><tr><th style="text-align:left; padding:6px 10px;">IMDb list</th>{header}</tr></thead>
+<tbody>{rows}</tbody>
+</table>
+''',
+    unsafe_allow_html=True,
+)
+
+st.write(
+    "Almost all of the most-watched films are in our data, so our results speak for the films "
+    "people actually see. Highly rated films are a bit less covered (about 3 out of 4): "
+    "almost half of the missing ones are Indian films, and many others are documentaries, "
+    "which are rarely rated on bechdeltest.com."
+)
