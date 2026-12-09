@@ -1663,7 +1663,7 @@ def case_file(title: str, hypothesis: str, why: str, how: str, number: str, them
 
 st.markdown(STYLE, unsafe_allow_html=True)
 st.image("images/phantom_lady.png", width="stretch")
-st.caption("Phantom Lady (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
+st.caption("*Phantom Lady* (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
 st.space("medium")
 st.markdown(
     '<div class="files-header">'
