@@ -479,8 +479,7 @@ def what_if_board(data, base):
 
     st.caption(
         "An estimate, not a prediction: right about pass or fail about 2 times out of 3 on our films. "
-        "Same people as the Who's Who page: actors and actresses with 15+ rated films, directors, "
-        "screenwriters and producers with 5+, studios with 10+."
+
     )
 
 
