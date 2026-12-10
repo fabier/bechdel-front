@@ -35,8 +35,18 @@ MODEL_HISTORY = sorted(
 )
 
 # -------------------- CINEMA BANNER --------------------
-st.image("images/colossus.jpg", width="stretch")
-st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent - Bechdel Test: Failed ✗ (0 out of 3 criteria met)")
+with st.container(horizontal_alignment="center", key="colossus_banner"):
+    st.markdown("""
+        <style>
+        .st-key-colossus_banner [data-testid="stCaptionContainer"] {
+            text-align: center;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.image("images/colossus.jpg", width="stretch", alt="Colossus: The Forbin Project (1970)")
+    st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent  \nBechdel Test: Failed ✗ (0 out of 3 criteria met)")
+
 st.space("medium")
 st.title("Model Experiments")
 st.write(
@@ -47,7 +57,7 @@ st.write(
 with st.container(horizontal=True, horizontal_alignment="center"):
     model_type = st.radio(
         "Model type",
-        options=["Binary", "Multiclass"],
+        options=["Multiclass", "Binary"],
         index=0,
         horizontal=True,
         label_visibility="collapsed",
