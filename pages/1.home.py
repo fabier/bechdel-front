@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # -------------------- CINEMA BANNER --------------------
 
-st.image("images/alice_guy.png", width="stretch")
+st.image("images/alice_guy.png", width=500)
 
 st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
 
@@ -211,10 +211,10 @@ COVERAGE = {
     "Best-rated films on IMDb (25,000+ votes)": [80.0, 74.5, 75.4, 78.8],
 }
 
-st.subheader("How Representative Is Our Data?")
+st.subheader("A biased sample?")
 
 st.write(
-    "The Bechdel scores come from bechdeltest.com, where volunteers rate the films they watch. "
+    "The Bechdel scores come from bechdeltest.com, where volunteers rate the films they've watched. "
     "So we checked how many of the most-watched and best-rated films on IMDb have a score."
 )
 
@@ -245,8 +245,9 @@ Share of each IMDb top that has a Bechdel score in our data.
 )
 
 st.write(
-    "Almost all of the most-watched films are in our data, so our results speak for the films "
-    "people actually see. Highly rated films are a bit less covered (about 3 out of 4): "
-    "almost half of the missing ones are Indian films, and many others are documentaries, "
-    "which are rarely rated on bechdeltest.com."
+    "Our dataset covers almost all of the most-voted films on IMDb, "
+    "suggesting strong coverage of popular cinema."
+    "Coverage of highly rated films is slightly lower (about 3 out of 4). "
+    "Almost half of the missing titles are Indian films, while many others are documentaries, "
+    "highlighting potential biases in the Bechdel Test database."
 )
