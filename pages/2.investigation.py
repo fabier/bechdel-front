@@ -1703,7 +1703,7 @@ with st.container(horizontal_alignment="center", key="phantom_banner"):
         </style>
     """, unsafe_allow_html=True)
 
-    st.image("images/phantom_lady.png", width="stretch", alt="Ella Raines on the phone in Phantom Lady (1944)")
+    st.image("images/phantom_lady.png", width=650, alt="Ella Raines on the phone in Phantom Lady (1944)")
     st.caption("*Phantom Lady* (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
 
 st.space("medium")
