@@ -35,8 +35,18 @@ MODEL_HISTORY = sorted(
 )
 
 # -------------------- CINEMA BANNER --------------------
-st.image("images/colossus.jpg", width="stretch")
-st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent - Bechdel Test: Failed ✗ (0 out of 3 criteria met)")
+with st.container(horizontal_alignment="center", key="colossus_banner"):
+    st.markdown("""
+        <style>
+        .st-key-colossus_banner [data-testid="stCaptionContainer"] {
+            text-align: center;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.image("images/colossus.jpg", width=650)
+    st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent  \nBechdel Test: Failed ✗ (0 out of 3 criteria met)")
+
 st.space("medium")
 st.title("Model Experiments")
 st.caption("DATA SCIENCE / MODEL DEVELOPMENT")

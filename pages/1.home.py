@@ -30,7 +30,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 with st.container(horizontal_alignment="center"):
     st.image("images/alice_guy.png", width=550)
 
-st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
+with st.container(horizontal_alignment="center", key="alice_banner", gap="xxsmall"):
+    st.markdown("""
+        <style>
+        .st-key-alice_banner [data-testid="stCaptionContainer"] {
+            text-align: center;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
 
 st.markdown('<div style="height: 30px;"></div>', unsafe_allow_html=True)
 
