@@ -29,8 +29,11 @@ with open("style.css") as f:
 st.markdown(
     """
     <style>
-    .block-container, [data-testid="stMainBlockContainer"] {
+    .stApp [data-testid="stMainBlockContainer"].block-container {
+        max-width: 100% !important;
         padding-top: 2rem !important;
+        padding-left: 3rem !important;
+        padding-right: 3rem !important;
     }
     </style>
     """,
