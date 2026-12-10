@@ -1382,8 +1382,8 @@ def build_evidence():
                                     [chart_word_cloud(word_hover),
              chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
              chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
-                           "The keywords that pass the most and the least (80 movies or more)",
-                           "Pass the most", "Pass the least")],
+                          "Keywords associated with the highest and lowest pass rates (at least 80 films)",
+                            "Highest pass rates", "Lowest pass rates")],
         ),
         "Book adaptations": (
             "Rejected. The 1,221 films tagged with “based on novel or book” "
