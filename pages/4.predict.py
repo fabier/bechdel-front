@@ -119,7 +119,7 @@ def show_result(score, predicted=False):
 # Main page
 
 st.caption("MOVIE EXPLORER / BECHDEL PREDICTION")
-st.title("Prediction")
+st.title("Predictions")
 st.write("Explore a movie and discover its known and predicted Bechdel score.")
 
 selected = st_searchbox(

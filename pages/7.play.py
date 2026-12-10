@@ -490,7 +490,6 @@ GAMES = {
     "What If?": what_if,
 }
 
-st.caption("GAMES / YOUR TURN")
 st.title("Your Turn to Play")
 st.write("Put your Bechdel instinct to the test with real films from our data.")
 

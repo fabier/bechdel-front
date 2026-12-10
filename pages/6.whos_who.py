@@ -183,7 +183,6 @@ def role_mix(person):
     return " · ".join(f"{n / total:.0%} {ROLE_NAMES.get(kind, kind.lower())}" for kind, n in parts)
 
 
-st.caption("CAST & CREW / WHO'S WHO")
 st.title("Who's Who")
 
 # Folder tabs: clicking a tab opens its category
