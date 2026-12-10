@@ -58,9 +58,7 @@ st.markdown("""
 
 @st.cache_data(ttl=300, show_spinner=False)
 def fetch(endpoint, params=None):
-    response = requests.get(
-        f"{BASE_URL}/{endpoint}", params=params, timeout=30
-    )
+    response = requests.get(f"{BASE_URL}/{endpoint}", params=params, timeout=30)
     response.raise_for_status()
     return response.json()
 
