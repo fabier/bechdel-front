@@ -47,8 +47,17 @@ with st.container(horizontal_alignment="center", key="colossus_banner"):
     st.image("images/colossus.jpg", width=650, alt="Colossus: The Forbin Project (1970)")
     st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent  \nBechdel Test: Failed ✗ (0 out of 3 criteria met)")
 
-st.space("medium")
-st.title("Model Experiments")
+with st.container(key="model_title"):
+    st.markdown("""
+        <style>
+        .st-key-model_title h1 {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.title("Model Experiments")
 st.write(
     "Follow the models explored during our investigation, from a year-only baseline "
     "to models using richer movie and cast data."
