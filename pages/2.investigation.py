@@ -1661,8 +1661,18 @@ def case_file(title: str, hypothesis: str, why: str, how: str, number: str, them
 # -------------------- PAGE --------------------
 
 st.markdown(STYLE, unsafe_allow_html=True)
-st.image("images/phantom_lady.png", width="stretch")
-st.caption("*Phantom Lady* (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
+with st.container(horizontal_alignment="center", key="phantom_banner"):
+    st.markdown("""
+        <style>
+        .st-key-phantom_banner [data-testid="stCaptionContainer"] {
+            text-align: center;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.image("images/phantom_lady.png", width=650)
+    st.caption("*Phantom Lady* (1944) by Robert Siodmak starring Ella Raines  \nBechdel Test: Passed ✓")
+
 st.space("medium")
 st.markdown(
     '<div class="files-header">'
