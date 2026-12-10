@@ -48,7 +48,7 @@ st.write(
 with st.container(horizontal=True, horizontal_alignment="center"):
     model_type = st.radio(
         "Model type",
-        options=["Binary", "Multiclass"],
+        options=["Multiclass", "Binary"],
         index=0,
         horizontal=True,
         label_visibility="collapsed",
