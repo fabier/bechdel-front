@@ -58,7 +58,7 @@ st.markdown("""
     min-height: 74px;
 }
 [class*="st-key-guess-"] button:hover {
-    background: #A3223D !important;
+    background: #843449 !important;
     color: #FFFFFF !important;
 }
 [class*="st-key-guess-"] button p {
@@ -68,7 +68,7 @@ st.markdown("""
 }
 /* Next / play again buttons */
 .st-key-next-film button, .st-key-play-again button, .st-key-wi-random button {
-    background: #A3223D !important;
+    background: #843449 !important;
     color: #FFFFFF !important;
     border: none !important;
 }
@@ -78,7 +78,7 @@ st.markdown("""
 }
 /* Folder tabs (same as the Who's Who page) */
 .st-key-gametabs {
-    border-bottom: 4px solid #A3223D;
+    border-bottom: 4px solid #843449;
     gap: 0;
 }
 .st-key-gametabs [data-testid="stHorizontalBlock"] { gap: 8px; }
@@ -99,7 +99,7 @@ st.markdown("""
     text-transform: uppercase;
     color: #2B2523 !important;
 }
-[class*="st-key-gametab-"] button:hover { background: #FAF5EA; border-color: #A3223D; }
+[class*="st-key-gametab-"] button:hover { background: #FAF5EA; border-color: #843449; }
 [class*="st-key-gametab-"] button:focus:not(:active) { border-color: #C9B48E; }
 </style>
 """, unsafe_allow_html=True)
@@ -239,7 +239,7 @@ def guess_the_score():
             checks = ""
             for number, criterion in enumerate(CRITERIA, start=1):
                 met = number <= real
-                colour = "#2F6B4F" if met else "#A3223D"
+                colour = "#2F6B4F" if met else "#843449"
                 checks += (
                     f'<div style="font-size:15px; margin:4px 0;">'
                     f'<span style="color:{colour}; font-weight:700;">{"✓" if met else "✗"}</span> '
@@ -267,7 +267,7 @@ WI_PEOPLE = {  # menu name -> job in actor_profiles.json
 }
 WI_FEATURES = ["Decade", "Genre"] + list(WI_PEOPLE)
 SHRINK, DAMP = 10, 0.7
-GREEN, RED = "#326448", "#A3223D"
+GREEN, RED = "#326448", "#843449"
 
 
 @st.cache_resource(show_spinner=False)  # read once for everyone (big file), no loading message
@@ -490,7 +490,6 @@ GAMES = {
     "What If?": what_if,
 }
 
-st.caption("GAMES / YOUR TURN")
 st.title("Your Turn to Play")
 st.write("Put your Bechdel instinct to the test with real films from our data.")
 
@@ -505,8 +504,8 @@ with st.container(key="gametabs"):
             st.rerun()
 open_tab = min(st.session_state["game_tab"], len(names) - 1)
 st.markdown(
-    f"<style>.st-key-gametab-{open_tab} button {{ background: #A3223D; border-color: #A3223D; }}"
-    f".st-key-gametab-{open_tab} button:hover {{ background: #A3223D; }}"
+    f"<style>.st-key-gametab-{open_tab} button {{ background: #843449; border-color: #843449; }}"
+    f".st-key-gametab-{open_tab} button:hover {{ background: #843449; }}"
     f".st-key-gametab-{open_tab} button p {{ color: #FFFFFF !important; }}</style>",
     unsafe_allow_html=True,
 )

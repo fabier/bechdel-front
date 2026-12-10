@@ -1380,11 +1380,11 @@ def build_evidence():
             "A similar pattern emerges from the keyword analysis: "
             "films tagged with “female friendship” have a pass rate of 97%, "
             "compared with just 26% for those tagged with “male friendship”.",
-                        [chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
+                                    [chart_word_cloud(word_hover),
+             chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
              chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
-                           "Keywords associated with the highest and lowest pass rates (at least 80 films)",
-                            "Highest pass rates", "Lowest pass rates"),
-            chart_word_cloud(word_hover)],
+                          "Keywords associated with the highest and lowest pass rates (at least 80 films)",
+                            "Highest pass rates", "Lowest pass rates")],
         ),
         "Book adaptations": (
             "Rejected. The 1,221 films tagged with “based on novel or book” "
