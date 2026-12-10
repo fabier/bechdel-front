@@ -28,9 +28,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # -------------------- CINEMA BANNER --------------------
 
 with st.container(horizontal_alignment="center"):
-    st.image("images/alice_guy.png", width=550)
+    st.image("images/alice_guy.png", width=550, alt="Alice Guy-Blaché looking through a film camera")
 
-st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
+with st.container(horizontal_alignment="center", key="alice_banner", gap="xxsmall"):
+    st.markdown("""
+        <style>
+        .st-key-alice_banner [data-testid="stCaptionContainer"] {
+            text-align: center;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.caption("Alice Guy-Blaché — Source: Wallimage (photographer unknown).")
 
 st.markdown('<div style="height: 30px;"></div>', unsafe_allow_html=True)
 
@@ -48,7 +57,7 @@ with open(gif_path, "rb") as f:
 st.markdown(
     f"""
     <div style="display: flex; align-items: center; gap: 15px;">
-        <img src="data:image/gif;base64,{gif_base64}" width="65">
+        <img src="data:image/gif;base64,{gif_base64}" width="65", alt="">
         <h1 style="margin: 0;">The Bechdel Test</h1>
     </div>
     """,
@@ -77,7 +86,8 @@ col1, col2 = st.columns([1, 2], gap="medium")
 with col1:
     st.image(
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Alison_Bechdel_8.jpg/1280px-Alison_Bechdel_8.jpg",
-        width=220
+        width=220,
+        alt="Portrait of Alison Bechdel"
     )
 
     st.caption(
