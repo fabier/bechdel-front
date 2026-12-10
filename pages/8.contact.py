@@ -5,7 +5,7 @@ st.title("Try the App!")
 
 # -------------------- QR CODE & LINK --------------------
 with st.container(horizontal_alignment="center"):
-    st.image("images/vectorized_qr_code.webp", width=220)
+    st.image("images/qrcode.svg", width=300)
     st.markdown(
         '<p style="text-align: center; font-family: \'Courier New\', monospace !important; '
         'color: #843449; letter-spacing: 1px; font-size: 0.9rem; margin-top: 0.5rem;">'
