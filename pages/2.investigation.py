@@ -1380,11 +1380,11 @@ def build_evidence():
             "A similar pattern emerges from the keyword analysis: "
             "films tagged with “female friendship” have a pass rate of 97%, "
             "compared with just 26% for those tagged with “male friendship”.",
-                        [chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
+                                    [chart_word_cloud(word_hover),
+             chart_money(synopsis_rates, "Pass rate by words used in the synopsis", "The synopsis contains…"),
              chart_ranking(top_keywords, "keyword", top_keywords.nlargest(8, "rate")["keyword"].tolist(),
-                           "Keywords associated with the highest and lowest pass rates (at least 80 films)",
-                            "Highest pass rates", "Lowest pass rates"),
-            chart_word_cloud(word_hover)],
+                          "Keywords associated with the highest and lowest pass rates (at least 80 films)",
+                            "Highest pass rates", "Lowest pass rates")],
         ),
         "Book adaptations": (
             "Rejected. The 1,221 films tagged with “based on novel or book” "
@@ -1430,7 +1430,6 @@ STYLE = """
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: 1px;
-    text-transform: uppercase;
     color: #8B7355;
 }
 .files-header .title {
@@ -1439,8 +1438,7 @@ STYLE = """
     font-weight: 700;
     font-size: 4.2rem;
     line-height: 1.05;
-    text-transform: uppercase;
-    color: #843449;
+    color: #2b211d;
 }
 .files-header .subtitle {
     margin-top: 10px;
@@ -1450,7 +1448,7 @@ STYLE = """
     font-family: "Courier New", monospace;
     font-weight: 700;
     font-size: 1.6rem;
-    color: #2b211d;
+    color: #843449;
 }
 .files-header .stamp {
     position: absolute;

@@ -515,7 +515,6 @@ def arrows_html(n: int) -> str:
 st.markdown("# Fun facts 🍿")
 st.caption(
     "Click on a card to center it, then use the arrows to browse. "
-    "Keyboard: Press Tab to reach the cards, then use the arrow keys to browse."
 )
 
 n = len(cards)
