@@ -215,19 +215,20 @@ if selected:
     predicted_score, confidence = None, None
     prediction_error = None
 
-    try:
-        result = fetch("predict", {"imdb_id": imdb_id})
-        predicted_score = result.get("bechdel_score_predicted")
-        confidence = result.get("probability_prediction")
-        if predicted_score not in range(4):
-            predicted_score = None
-    except requests.HTTPError as error:
-        if error.response is not None and error.response.status_code == 422:
-            prediction_error = "The model cannot predict this movie with the available data."
-        else:
+    with st.spinner("Generating prediction... Please wait..."):
+        try:
+            result = fetch("predict", {"imdb_id": imdb_id})
+            predicted_score = result.get("bechdel_score_predicted")
+            confidence = result.get("probability_prediction")
+            if predicted_score not in range(4):
+                predicted_score = None
+        except requests.HTTPError as error:
+            if error.response is not None and error.response.status_code == 422:
+                prediction_error = "The model cannot predict this movie with the available data."
+            else:
+                prediction_error = "Prediction service temporarily unavailable."
+        except (requests.RequestException, ValueError):
             prediction_error = "Prediction service temporarily unavailable."
-    except (requests.RequestException, ValueError):
-        prediction_error = "Prediction service temporarily unavailable."
 
     with st.container(key="compare"):
         left, right = st.columns(2)
