@@ -11,7 +11,7 @@ with col_qr:
     with st.container(horizontal_alignment="center"):
         st.image("images/qrcode.svg", width=280)
         st.markdown(
-            '<p style="text-align: center; font-family: \'Courier New\', monospace !important; '
+            "<p style=\"text-align: center; font-family: 'Courier New', monospace !important; "
             'color: #843449; letter-spacing: 1px; font-size: 0.9rem; margin-top: 0.5rem;">'
             '🔗 <a href="https://bechdel-project.streamlit.app" target="_blank" '
             'style="color: #843449; text-decoration: underline;">bechdel-project.streamlit.app</a></p>',
@@ -48,19 +48,25 @@ with col_credits:
         },
     ]
 
-    teachers_and_ta = [
+    teachers_and_ta_line_1 = [
         "Adrien Krinitzky",
         "Arthur Sion",
         "Ben Auzanneau",
+    ]
+    teachers_and_ta_line_2 = [
         "Julie Hallez",
         "Pierre Tricotteaux",
         "Wisal Dhakouani",
     ]
 
     # On remplace l'espace entre le prénom et le nom par un espace insécable (&nbsp;)
-    teachers_html = " • ".join(
+    teachers_html_1 = " • ".join(
         f'<span style="white-space: nowrap !important; display: inline-block;">{name.replace(" ", "\u00A0")}</span>'
-        for name in teachers_and_ta
+        for name in teachers_and_ta_line_1
+    )
+    teachers_html_2 = " • ".join(
+        f'<span style="white-space: nowrap !important; display: inline-block;">{name.replace(" ", "\u00A0")}</span>'
+        for name in teachers_and_ta_line_2
     )
 
     team_items = []
@@ -79,30 +85,32 @@ with col_credits:
         )
 
     team_html = "".join(team_items)
-    teachers_html = " • ".join(teachers_and_ta)
+    teachers_html = teachers_html_1
+    teachers_html += "<br>"
+    teachers_html += teachers_html_2
 
     credits_html = (
         '<div style="width: 100%; padding: 1.8rem 2.2rem; '
-        'background: radial-gradient(ellipse at center, #FAF5EA 20%, #F4EDDF 75%, #E3D4BC 100%); '
-        'border: 1px solid rgba(132, 52, 73, 0.35); border-radius: 4px; '
+        "background: radial-gradient(ellipse at center, #FAF5EA 20%, #F4EDDF 75%, #E3D4BC 100%); "
+        "border: 1px solid rgba(132, 52, 73, 0.35); border-radius: 4px; "
         'box-shadow: inset 0 0 15px rgba(139, 110, 70, 0.12);">'
-        '<div style="font-family: \'Courier New\', monospace; font-size: 1.35rem; font-weight: 700; margin-bottom: 0.15rem;">'
-        'End Credits</div>'
-        '<div style="font-family: \'Courier New\', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 1.2rem;">'
-        'LE WAGON 🚂 BATCH #2377 PRODUCTION</div>'
-        '<div style="font-family: \'Courier New\', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.4rem;">'
-        'DIRECTED &amp; ENGINEERED BY</div>'
+        "<div style=\"font-family: 'Courier New', monospace; font-size: 1.35rem; font-weight: 700; margin-bottom: 0.15rem;\">"
+        "End Credits</div>"
+        "<div style=\"font-family: 'Courier New', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 1.2rem;\">"
+        "LE WAGON 🚂 BATCH #2377 PRODUCTION</div>"
+        "<div style=\"font-family: 'Courier New', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.4rem;\">"
+        "DIRECTED &amp; ENGINEERED BY</div>"
         f'<ul style="margin-top: 0; margin-bottom: 1.2rem; padding-left: 1.2rem; line-height: 1.7;">{team_html}</ul>'
-        '<div style="font-family: \'Courier New\', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.3rem;">'
-        'EXECUTIVE PRODUCERS</div>'
+        "<div style=\"font-family: 'Courier New', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.3rem;\">"
+        "EXECUTIVE PRODUCERS</div>"
         f'<p style="margin-top: 0; margin-bottom: 1.2rem; font-size: 0.95rem;">{teachers_html}</p>'
-        '<div style="font-family: \'Courier New\', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.3rem;">'
-        'SPECIAL THANKS</div>'
+        "<div style=\"font-family: 'Courier New', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.3rem;\">"
+        "SPECIAL THANKS</div>"
         '<p style="margin-top: 0; margin-bottom: 1rem; font-size: 0.95rem;">'
-        'Alison Bechdel — <em>Dykes to Watch Out For</em> (1985)</p>'
-        '<div style="text-align: right; font-family: \'Courier New\', monospace; color: #843449; font-weight: 700; letter-spacing: 1px; font-size: 0.9rem;">'
-        'FADE OUT.</div>'
-        '</div>'
+        "Alison Bechdel — <em>Dykes to Watch Out For</em> (1985)</p>"
+        "<div style=\"text-align: right; font-family: 'Courier New', monospace; color: #843449; font-weight: 700; letter-spacing: 1px; font-size: 0.9rem;\">"
+        "FADE OUT.</div>"
+        "</div>"
     )
 
     st.markdown(credits_html, unsafe_allow_html=True)
