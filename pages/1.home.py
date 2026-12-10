@@ -29,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 with st.container(horizontal_alignment="center"):
     st.image("images/alice_guy.png", width=550)
-
+    
 with st.container(horizontal_alignment="center", key="alice_banner", gap="xxsmall"):
     st.markdown("""
         <style>
