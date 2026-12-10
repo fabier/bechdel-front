@@ -1430,7 +1430,6 @@ STYLE = """
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: 1px;
-    text-transform: uppercase;
     color: #8B7355;
 }
 .files-header .title {
@@ -1439,8 +1438,7 @@ STYLE = """
     font-weight: 700;
     font-size: 4.2rem;
     line-height: 1.05;
-    text-transform: uppercase;
-    color: #843449;
+    color: #2b211d;
 }
 .files-header .subtitle {
     margin-top: 10px;
@@ -1450,7 +1448,7 @@ STYLE = """
     font-family: "Courier New", monospace;
     font-weight: 700;
     font-size: 1.6rem;
-    color: #2b211d;
+    color: #843449;
 }
 .files-header .stamp {
     position: absolute;
