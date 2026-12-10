@@ -44,7 +44,7 @@ with st.container(horizontal_alignment="center", key="colossus_banner"):
         </style>
     """, unsafe_allow_html=True)
 
-    st.image("images/colossus.jpg", width="stretch", alt="Colossus: The Forbin Project (1970)")
+    st.image("images/colossus.jpg", width=650, alt="Colossus: The Forbin Project (1970)")
     st.caption("*Colossus: The Forbin Project* (1970) — Directed by Joseph Sargent  \nBechdel Test: Failed ✗ (0 out of 3 criteria met)")
 
 st.space("medium")
