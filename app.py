@@ -26,4 +26,16 @@ pg = st.navigation(
 with open("style.css") as f:
     st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
+# Remove the big empty margin at the top of every page
+st.markdown(
+    """
+    <style>
+    .block-container, [data-testid="stMainBlockContainer"] {
+        padding-top: 2rem !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 pg.run()
