@@ -48,16 +48,10 @@ st.markdown('<div style="height: 30px;"></div>', unsafe_allow_html=True)
 # Load the animated camera GIF
 gif_path = BASE_DIR / "images" / "camera.gif"
 
-# Encode the GIF in base64 to embed it directly in HTML
-# This preserves the animation, unlike st.image()
-with open(gif_path, "rb") as f:
-    gif_base64 = base64.b64encode(f.read()).decode("utf-8")
-
 # Display the animated camera next to the page title
 st.markdown(
     f"""
     <div style="display: flex; align-items: center; gap: 15px;">
-        <img src="data:image/gif;base64,{gif_base64}" width="65", alt="">
         <h1 style="margin: 0;">The Bechdel Test</h1>
     </div>
     """,
