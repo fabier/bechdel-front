@@ -80,7 +80,7 @@ credits_html = (
     '<div style="font-family: \'Courier New\', monospace; font-size: 1.35rem; font-weight: 700; margin-bottom: 0.15rem;">'
     'End Credits</div>'
     '<div style="font-family: \'Courier New\', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 1.2rem;">'
-    'A LE WAGON 🚂 BATCH #2377 PRODUCTION</div>'
+    'LE WAGON 🚂 BATCH #2377 PRODUCTION</div>'
     '<div style="font-family: \'Courier New\', monospace; color: #843449; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 0.4rem;">'
     'DIRECTED &amp; ENGINEERED BY</div>'
     f'<ul style="margin-top: 0; margin-bottom: 1.2rem; padding-left: 1.2rem; line-height: 1.7;">{team_html}</ul>'
