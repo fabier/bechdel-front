@@ -229,6 +229,26 @@ STYLE = """
     color: #ccc;
 }
 
+@media (max-width: 640px) {
+    .stage { height: auto; min-height: 0; overflow: visible; padding: 60px 14px 14px 14px; perspective: none; }
+    .stage:has(#fact-none) .hanger.hanger {
+        position: relative; left: auto !important; top: auto !important; width: 100% !important;
+        margin-bottom: 14px; transform: none !important; opacity: 1 !important;
+        filter: none !important; animation: none !important; cursor: default;
+    }
+    .stage:has(#fact-none) .hanger.hanger .panel { animation: none !important; transform: none !important; }
+    .stage:has(#fact-none) .hanger.hanger .more { display: block; }
+    .stage .rig, .stage .arrow, .stage .close, .stage .backdrop { display: none !important; }
+    .stat { font-size: 1.5rem; }
+    .title { font-size: 0.9rem; }
+    .text { font-size: 0.9rem; color: #ccc; }
+    .tag, .more summary { font-size: 0.75rem; }
+    .group-name { font-size: 0.7rem; }
+    .film { font-size: 0.8rem; }
+    .groups { flex-direction: column; max-height: none; }
+}
+
+
 /* people who turn off animations in their system settings get a calm page */
 @media (prefers-reduced-motion: reduce) {
     .hanger, .rig, .panel { animation: none !important; transition: none !important; }
