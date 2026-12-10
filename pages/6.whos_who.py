@@ -370,7 +370,7 @@ def chart_decades(films):
 def show_poster(column, movie):
     with column:
         if movie["poster"]:
-            st.image(movie["poster"], use_container_width=True)
+            st.image(movie["poster"], use_container_width=True, alt=f"Poster of {movie['title']}")
         status = "✓ Pass" if movie["score"] == 3 else "✕ Fail"
         color = GREEN if movie["score"] == 3 else RED
         st.markdown(
@@ -494,7 +494,7 @@ st.divider()
 st.caption("02 / IDENTITY CARD")
 st.subheader(f"Find {article} {word}")
 
-ordered = sorted(people, key=lambda p: -p["movies"])
+ordered = sorted(people, key=RANKINGS[ranking])
 labels = {p["id"]: f"{p['name']} ({p['movies']} films)" for p in ordered}
 
 rows = event.selection.rows
@@ -528,10 +528,10 @@ left, right = st.columns([1, 2.2])
 with left:
     poster = next((movies[i]["poster"] for i in famous if movies[i]["poster"]), "")
     if person.get("photo"):
-        st.image(person["photo"], use_container_width=True)
+        st.image(person["photo"], use_container_width=True, alt=f"Photo of {person['name']}")
         st.caption(person["name"])
     elif poster:
-        st.image(poster, use_container_width=True)
+        st.image(poster, use_container_width=True, alt=f"Poster of {movies[famous[0]]['title']}")
         st.caption(f"Best known for: *{movies[famous[0]]['title']}*")
 
 with right:

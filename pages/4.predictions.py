@@ -38,6 +38,18 @@ st.markdown("""
     border-radius: 5px;
     box-shadow: 0 4px 12px #0002;
 }
+
+@media (max-width: 640px) {
+    [data-testid="stImage"] img { max-width: 220px; margin: 0 auto; display: block; }
+    .st-key-compare [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 8px !important; }
+    .st-key-compare [data-testid="stColumn"] { min-width: 0 !important; width: 50% !important; flex: 1 1 0 !important; }
+    .st-key-compare h3 { font-size: 1.05rem !important; }
+    .criterion { min-height: 0; padding: 10px; }
+    .criterion h3 { font-size: 15px !important; }
+    .criterion p { font-size: 12px; }
+    .st-key-compare [data-testid="stMetricValue"] { font-size: 1.6rem; }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -118,7 +130,6 @@ def show_result(score, predicted=False):
 
 # Main page
 
-st.caption("MOVIE EXPLORER / BECHDEL PREDICTION")
 st.title("Predictions")
 st.write("Explore a movie and discover its known and predicted Bechdel score.")
 
@@ -144,7 +155,7 @@ if selected:
 
     with left:
         if movie.get("poster_url"):
-            st.image(movie["poster_url"], use_container_width=True)
+            st.image(movie["poster_url"], use_container_width=True, alt=f"Poster of {selected['title']}")
         else:
             st.info("Poster unavailable.")
 
@@ -212,31 +223,32 @@ if selected:
     except (requests.RequestException, ValueError):
         prediction_error = "Prediction service temporarily unavailable."
 
-    left, right = st.columns(2)
-    left.subheader("Bechdel Test")
-    right.subheader("Our Prediction")
+    with st.container(key="compare"):
+        left, right = st.columns(2)
+        left.subheader("Bechdel Test")
+        right.subheader("Our Prediction")
 
-    for index, (title, description) in enumerate(CRITERIA, start=1):
+        for index, (title, description) in enumerate(CRITERIA, start=1):
+            left, right = st.columns(2)
+            with left:
+                show_criterion(index, title, description, known_score)
+            with right:
+                show_criterion(index, title, description, predicted_score, predicted=True)
+
         left, right = st.columns(2)
         with left:
-            show_criterion(index, title, description, known_score)
+            show_result(known_score)
+            if movie.get("dubious") == 1:
+                st.warning("The recorded rating has been flagged as disputed.")
+
         with right:
-            show_criterion(index, title, description, predicted_score, predicted=True)
-
-    left, right = st.columns(2)
-    with left:
-        show_result(known_score)
-        if movie.get("dubious") == 1:
-            st.warning("The recorded rating has been flagged as disputed.")
-
-    with right:
-        if prediction_error:
-            st.warning(prediction_error)
-        else:
-            show_result(predicted_score, predicted=True)
-        if predicted_score is not None and isinstance(confidence, (int, float)) and 0 <= confidence <= 1:
-            st.metric("Model confidence", f"{confidence:.1%}")
-            st.progress(float(confidence))
-            st.caption("Estimated probability of the predicted score.")
+            if prediction_error:
+                st.warning(prediction_error)
+            else:
+                show_result(predicted_score, predicted=True)
+            if predicted_score is not None and isinstance(confidence, (int, float)) and 0 <= confidence <= 1:
+                st.metric("Model confidence", f"{confidence:.1%}")
+                st.progress(float(confidence))
+                st.caption("Estimated probability of the predicted score.")
 
     st.caption("Criterion statuses are derived from the overall Bechdel score, not independent criterion predictions.")

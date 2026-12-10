@@ -1430,7 +1430,6 @@ STYLE = """
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: 1px;
-    text-transform: uppercase;
     color: #8B7355;
 }
 .files-header .title {
@@ -1439,8 +1438,7 @@ STYLE = """
     font-weight: 700;
     font-size: 4.2rem;
     line-height: 1.05;
-    text-transform: uppercase;
-    color: #843449;
+    color: #2b211d;
 }
 .files-header .subtitle {
     margin-top: 10px;
@@ -1450,7 +1448,7 @@ STYLE = """
     font-family: "Courier New", monospace;
     font-weight: 700;
     font-size: 1.6rem;
-    color: #2b211d;
+    color: #843449;
 }
 .files-header .stamp {
     position: absolute;
@@ -1587,6 +1585,38 @@ STYLE = """
 .case-head {
     border-bottom: 1px solid #C9B48E;
 }
+
+@media (max-width: 640px) {
+    .files-header .title { font-size: 2.5rem; }
+    .files-header .subtitle { width: 100%; font-size: 1.15rem; padding-bottom: 14px; }
+    .files-header .stamp { position: static; display: inline-block; margin-top: 18px; }
+    .files-intro { margin-top: 24px; }
+    .stamp { font-size: 1rem; padding: 6px 14px; border-width: 3px; transform: rotate(-4deg); }
+    .st-key-dividers [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 6px !important; }
+    .st-key-dividers [data-testid="stColumn"] { min-width: 0 !important; width: calc(33.3% - 4px) !important; flex: 0 0 calc(33.3% - 4px) !important; }
+    [class*="st-key-divider-"] button { height: 52px; margin-bottom: 0; padding: 0 4px; }
+    [class*="st-key-divider-"] button p { font-size: 0.95rem; }
+    [class*="st-key-case-"] { padding: 18px 16px !important; }
+    [class*="st-key-case-"] p { font-size: 1rem; }
+    .case-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .case-head .num { font-size: 1rem; }
+    .case-head .name { font-size: 1.6rem; }
+    [class*="st-key-vote-"] button { height: 56px; }
+    [class*="st-key-charts"] { overflow-x: auto; }
+    [class*="st-key-charts"] > [data-testid="stElementContainer"] {
+        min-width: 700px !important;
+        width: 700px !important;
+    }
+    [class*="st-key-charts"] .modebar-container { display: none; }
+    [class*="st-key-charts"]::before {
+        content: "← Slide the charts sideways →";
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+        color: #843449;
+    }
+}
+
+
 </style>
 """
 
@@ -1629,10 +1659,11 @@ def verdict(title: str, number: str) -> None:
     if title in EVIDENCE:
         text, charts = EVIDENCE[title]
         st.markdown(text)
-        for fig in charts:
-            if fig.layout.meta == "disney":
-                fig = disney_arrow(fig)
-            st.plotly_chart(fig, width="stretch", theme=None)    # theme=None: keep our colors and fonts
+        with st.container(key=f"charts-{number}"):
+            for fig in charts:
+                if fig.layout.meta == "disney":
+                    fig = disney_arrow(fig)
+                st.plotly_chart(fig, width="stretch", theme=None)    # theme=None: keep our colors and fonts
     else:
         st.markdown('<div class="evidence-soon">The evidence (charts) is coming soon.</div>', unsafe_allow_html=True)
 
@@ -1672,8 +1703,8 @@ with st.container(horizontal_alignment="center", key="phantom_banner"):
         </style>
     """, unsafe_allow_html=True)
 
-    st.image("images/phantom_lady.png", width=650)
-    st.caption("*Phantom Lady* (1944) by Robert Siodmak starring Ella Raines  \nBechdel Test: Passed ✓")
+    st.image("images/phantom_lady.png", width=650, alt="Ella Raines on the phone in Phantom Lady (1944)")
+    st.caption("*Phantom Lady* (1944) by Robert Siodmak starring Ella Raines — Bechdel Test: Passed ✓")
 
 st.space("medium")
 st.markdown(
