@@ -532,10 +532,8 @@ def arrows_html(n: int) -> str:
 
 # -------------------- PAGE --------------------
 
-st.markdown("# Fun facts 🍿")
-st.caption(
-    "Click on a card to center it, then use the arrows to browse. "
-)
+st.markdown("# Fun facts")
+st.caption("Click on a card to center it, then use the arrows to browse. ")
 
 n = len(cards)
 radios = '<input type="radio" name="fact" id="fact-none" class="fact-radio none" aria-label="No fact selected">'

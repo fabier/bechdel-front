@@ -71,15 +71,16 @@ def search_movies(query):
 
     options = []
 
-    for movie in fetch("findMoviesByTitle", {"title": query}):
-        original = movie.get("original_title") or movie["title"]
-        title = movie.get("title") or original
-        label = f"{original} ({movie['year']})"
+    with search_status.spinner(""):
+        for movie in fetch("findMoviesByTitle", {"title": query}):
+            original = movie.get("original_title") or movie["title"]
+            title = movie.get("title") or original
+            label = f"{original} ({movie['year']})"
 
-        if title.casefold() != original.casefold():
-            label += f" — {title}"
+            if title.casefold() != original.casefold():
+                label += f" — {title}"
 
-        options.append((label, movie))
+            options.append((label, movie))
 
     return options
 
@@ -130,13 +131,22 @@ def show_result(score, predicted=False):
 
 # Main page
 
-st.title("Predictions")
+st.markdown("# Predictions")
 st.write("Explore a movie and discover its known and predicted Bechdel score.")
 
+search_status = st.empty()
+
+searchbox_options = st.session_state.get("searchbox", {}).get("options_js", [])
 selected = st_searchbox(
     search_movies,
     placeholder="Search by movie title or IMDb ID...",
-    debounce=400
+    style_overrides={
+        "searchbox": {
+            "optionEmpty": "hidden",
+            "menuList": {"display": "none"} if not searchbox_options else None,
+        }
+    },
+    debounce=250,
 )
 
 if selected:
@@ -149,8 +159,6 @@ if selected:
         st.stop()
 
     # Movie details
-
-    st.divider()
     left, right = st.columns([1, 2.2])
 
     with left:
