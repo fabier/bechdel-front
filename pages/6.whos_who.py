@@ -494,7 +494,7 @@ st.divider()
 st.caption("02 / IDENTITY CARD")
 st.subheader(f"Find {article} {word}")
 
-ordered = sorted(people, key=lambda p: -p["movies"])
+ordered = sorted(people, key=RANKINGS[ranking])
 labels = {p["id"]: f"{p['name']} ({p['movies']} films)" for p in ordered}
 
 rows = event.selection.rows
