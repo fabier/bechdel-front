@@ -191,5 +191,17 @@
   },
   "comments": "Combines hierarchical ML classifiers and NLP predictions with an ordinal TensorFlow residual network.",
   "author": "AF"
+},
+{
+  "date": "2026-12-09",
+  "name": "NLP with MiniLM and more cast features",
+  "model_type": "CatBoost + HistGradientBoostingClassifier + Ordinal Cascade Classifier + LogisticRegression + MiniLM",
+  "input_data": "Year, duration, global rating, budget, genres, original language, cast and crew gender features, synopsis and keywords encoded with MiniLM and TF-IDF.",
+  "performance": {
+    "multiclass_accuracy": 69.40,
+    "binary_accuracy": 77.52
+  },
+  "comments": "Best model so far. To be continued in the next installment.",
+  "author": "AF"
 }
 ]
