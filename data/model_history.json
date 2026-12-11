@@ -7,7 +7,7 @@
     "performance": {
       "multiclass_accuracy": 56.85
     },
-    "comments": "Simple baseline using cross-validation. It always predicts the most common Bechdel rating (0).",
+    "comments": "Simple baseline using cross-validation. It always predicts the most common Bechdel rating (3).",
     "author": "JW"
   },
   {
