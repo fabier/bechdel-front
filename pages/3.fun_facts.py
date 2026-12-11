@@ -344,7 +344,7 @@ cards = [
         "🔐",
         "0 / 3",
         "The Shawshank Redemption",
-        "The film with the most IMDb votes (3.3M) among those failing the test "
+        "The film with the best IMDb rating (9.3/10) with 3.3M votes "
         "doesn't even feature two named female characters.",
         "fail",
         [],
